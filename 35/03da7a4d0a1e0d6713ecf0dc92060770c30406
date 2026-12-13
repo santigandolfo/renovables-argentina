@@ -1,0 +1,59 @@
+.claude/skills/update-data/SKILL.md
+  s_f673e017bde59d::t_97b58be2a42baa 1-112
+.claude/skills/update-data/extract_capacity_series.py
+  s_f673e017bde59d::t_d2cbaaee2b4184 1-69
+AGENTS.md
+  s_f673e017bde59d::t_9f970bc27f22cb 73-76
+e2e/smoke.spec.ts
+  s_f673e017bde59d::t_c595ec5615ad99 39-45
+messages/es.json
+  s_f673e017bde59d::t_678db1ef3be563 23-24,45,47,49,52,63,104,110-111,125,134-135,151-190
+scripts/fetch-data.ts
+  s_f673e017bde59d::t_1d26cc8c2bf9bc 141,166-173,230-231,262
+src/app/acerca/page.tsx
+  s_f673e017bde59d::t_3d29a4810e40ca 23-29
+src/app/almacenamiento/page.tsx
+  s_f673e017bde59d::t_87b62f54c5d5e5 1-155
+src/app/evolucion/page.tsx
+  s_f673e017bde59d::t_68773d6f683fac 24-26,28-53,97,105
+src/app/page.tsx
+  s_f673e017bde59d::t_b3ed9656a79df6 17-18,32-36,56,64,69,79,130-131
+src/app/sitemap.ts
+  s_f673e017bde59d::t_ad254c42ab6303 4
+src/components/layout/nav-links.tsx
+  s_f673e017bde59d::t_49750a606cde94 12
+src/components/maps/bess-map-loader.tsx
+  s_f673e017bde59d::t_0c655f6d31dc30 1-13
+src/components/maps/bess-map.tsx
+  s_f673e017bde59d::t_52537b71312dec 1-104
+src/components/ui/bar-list.tsx
+  s_f673e017bde59d::t_44e99cd8a030ff 1-30
+src/data/curated/bess-projects.json
+  s_f673e017bde59d::t_cc5c87783e47ec 1-223
+src/data/curated/cammesa-annual-capacity.json
+  s_f673e017bde59d::t_6fcdf812d5f5fd 2-227,230-231,246-247,259-274
+src/lib/data/index.ts
+  s_f673e017bde59d::t_b5b842459664bc 2,12,34-36
+src/lib/data/schemas.ts
+  s_f673e017bde59d::t_0432ff2372f225 72,74-85,104-142
+tests/bess.test.ts
+  s_f673e017bde59d::t_b64c0a916dd4f5 1-36
+tests/official-capacity.test.ts
+  s_f673e017bde59d::t_9c941766d4043a 6,10-11,15-17,20-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3503da7a4d0a1e0d6713ecf0dc92060770c30406",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "unknown"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
