@@ -13,17 +13,17 @@ are in English.
 
 Package manager and runtime: **bun** (never npm/pnpm/yarn).
 
-| Command | Purpose |
-| --- | --- |
-| `bun install` | Install dependencies (also installs git hooks via lefthook) |
-| `bun run dev` | Dev server on http://localhost:3000 |
-| `bun run build` / `bun run start` | Production build / serve it |
-| `bun run lint` / `bun run lint:fix` | Biome lint + format check / autofix |
-| `bun run typecheck` | `next typegen` + `tsc --noEmit` |
-| `bun run test` | Vitest unit tests (`tests/`) |
-| `bun run test:e2e` | Playwright smoke tests (`e2e/`), builds and serves the app itself |
-| `bun run data:fetch` | Re-download and normalize the open datasets into `src/data/generated/` |
-| `bun run check` | lint + typecheck + unit tests; run before every commit |
+| Command                             | Purpose                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------- |
+| `bun install`                       | Install dependencies (also installs git hooks via lefthook)            |
+| `bun run dev`                       | Dev server on http://localhost:3000                                    |
+| `bun run build` / `bun run start`   | Production build / serve it                                            |
+| `bun run lint` / `bun run lint:fix` | Biome lint + format check / autofix                                    |
+| `bun run typecheck`                 | `next typegen` + `tsc --noEmit`                                        |
+| `bun run test`                      | Vitest unit tests (`tests/`)                                           |
+| `bun run test:e2e`                  | Playwright smoke tests (`e2e/`), builds and serves the app itself      |
+| `bun run data:fetch`                | Re-download and normalize the open datasets into `src/data/generated/` |
+| `bun run check`                     | lint + typecheck + unit tests; run before every commit                 |
 
 Do not use ESLint or Prettier: Biome is the only linter/formatter.
 
@@ -81,7 +81,7 @@ are typed through `src/global.d.ts`.
 - Tailwind v4 utility classes; theme tokens are CSS variables in `src/app/globals.css`
   (light/dark via `prefers-color-scheme`). Tech colors come from `TECH_COLOR`.
 - Charts and maps must expose an accessible name (`aria-label`) and respect dark mode.
-- Comments are short and describe what the code *is*, not what changed.
+- Comments are short and describe what the code _is_, not what changed.
 
 ## Definition of done
 

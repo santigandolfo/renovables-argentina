@@ -9,14 +9,14 @@ Argentine government's open data.
 
 ## Features
 
-| Route | What it shows |
-| --- | --- |
-| `/` | Headline numbers, capacity by technology, top provinces |
-| `/mapa` | Every plant and renewable project on a map, filterable by technology |
-| `/provincias` | Choropleth + ranking of renewable capacity and share by province |
-| `/evolucion` | Capacity and generation history, renewable share, project pipeline |
-| `/acerca` | Data sources and methodology |
-| `/api/centrales` | Open JSON with the normalized plant list |
+| Route            | What it shows                                                        |
+| ---------------- | -------------------------------------------------------------------- |
+| `/`              | Headline numbers, capacity by technology, top provinces              |
+| `/mapa`          | Every plant and renewable project on a map, filterable by technology |
+| `/provincias`    | Choropleth + ranking of renewable capacity and share by province     |
+| `/evolucion`     | Capacity and generation history, renewable share, project pipeline   |
+| `/acerca`        | Data sources and methodology                                         |
+| `/api/centrales` | Open JSON with the normalized plant list                             |
 
 ## Stack
 
@@ -26,7 +26,7 @@ GitHub Actions · Vercel.
 
 ## Getting started
 
-Requirements: [bun](https://bun.sh) ≥ 1.1 and Node.js ≥ 20.9 (Next.js requirement).
+Requirements: [bun](https://bun.sh) ≥ 1.1 and Node.js ≥ 22.12 (see `.nvmrc`).
 
 ```bash
 bun install

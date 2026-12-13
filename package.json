@@ -32,18 +32,18 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.2",
+    "@biomejs/biome": "^2.6.11",
     "@playwright/test": "^1.66.0",
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/turbopack": "^4.3.5",
     "@turf/simplify": "^7.5.1",
     "@turf/truncate": "^7.5.1",
     "@types/geojson": "^7946.0.16",
-    "@types/node": "^20",
+    "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "lefthook": "^2.3.2",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "packageManager": "bun@1.4.4",
@@ -57,7 +57,8 @@
     "lefthook"
   ],
   "engines": {
-    "bun": ">=1.1"
+    "bun": ">=1.1",
+    "node": ">=22.12"
   },
   "description": "Capacidad eléctrica instalada en Argentina con foco en renovables",
   "license": "MIT",
