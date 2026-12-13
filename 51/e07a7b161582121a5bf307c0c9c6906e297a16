@@ -1,0 +1,19 @@
+scripts/fetch-data.ts
+  s_f673e017bde59d::t_afe17e0a95f428 44-46,48-62,65-70,78-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "51e07a7b161582121a5bf307c0c9c6906e297a16",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
