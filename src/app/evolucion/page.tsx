@@ -5,6 +5,7 @@ import { StackedChart } from "@/components/charts/stacked-chart";
 import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
 import {
+  curatedGeneration,
   generationHistory,
   officialCapacity,
   officialGeneration,
@@ -22,8 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 /** One entry per year-end (plus the latest month); 2023 has no readable source and stays empty. */
-const capacityLabel = (e: { year: number; asOf: string }) =>
-  e.asOf.endsWith("-12") ? String(e.year) : e.asOf;
+const capacityLabel = (e: { year: number }) => String(e.year);
 
 const withGap = <T extends { x: string }>(rows: T[]): ({ x: string } | T)[] => {
   const out: ({ x: string } | T)[] = [];
@@ -64,18 +64,30 @@ const generationShare = [
       clean: round1(((renewable + y.byTech.nuclear) / total) * 100),
     };
   }),
-  ...officialGeneration.map((y) => ({
-    x: y.year,
-    renewable: round1((y.renewableGwh / y.totalGwh) * 100),
-    nuclear: round1((y.nuclearGwh / y.totalGwh) * 100),
-    clean: round1(((y.renewableGwh + y.nuclearGwh) / y.totalGwh) * 100),
-  })),
+  ...officialGeneration.map((y) => {
+    // The published 2024 total is 3,000 GWh below the sum of its parts, so the parts are summed.
+    const total = y.thermalGwh + y.nuclearGwh + y.renewableGwh;
+    return {
+      x: y.year,
+      renewable: round1((y.renewableGwh / total) * 100),
+      nuclear: round1((y.nuclearGwh / total) * 100),
+      clean: round1(((y.renewableGwh + y.nuclearGwh) / total) * 100),
+    };
+  }),
 ];
 
-const generationData = generationHistory.map((y) => ({
-  x: y.year,
-  ...Object.fromEntries(TECH_KEYS.map((t) => [t, Math.round(y.byTech[t] / 100) / 10])),
-}));
+const toTwh = (gwh: number) => Math.round(gwh / 100) / 10;
+
+/** Annual TWh by technology: 2012-2019 from the open CAMMESA dataset, later years curated; 2023 stays empty. */
+const generationData = withGap(
+  [
+    ...generationHistory.map((y) => ({ year: y.year, byTech: y.byTech })),
+    ...curatedGeneration.entries.map((e) => ({ year: e.year, byTech: e.byTech })),
+  ].map((y) => ({
+    x: String(y.year),
+    ...Object.fromEntries(TECH_KEYS.map((t) => [t, toTwh(y.byTech[t])])),
+  })),
+);
 
 const mixData = renewableMix.years.map((year, i) => ({
   x: year,

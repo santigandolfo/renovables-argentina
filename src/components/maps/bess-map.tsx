@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import MapGL, { Layer, NavigationControl, Popup, Source } from "react-map-gl/maplibre";
 import type { BessProject } from "@/lib/data/schemas";
 import { useColorScheme } from "@/lib/use-color-scheme";
-import { AMBA_BOUNDS, AMBA_MAX_BOUNDS } from "./bounds";
+import { AMBA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 
 export const BESS_COLOR = "#0d9488";
@@ -50,10 +50,10 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
 
   return (
     <MapGL
-      initialViewState={{ bounds: AMBA_BOUNDS, fitBoundsOptions: { padding: 40 } }}
-      maxBounds={AMBA_MAX_BOUNDS}
-      minZoom={8}
-      maxZoom={15}
+      initialViewState={{
+        bounds: AMBA_VIEW.bounds,
+        fitBoundsOptions: { padding: AMBA_VIEW.padding },
+      }}
       mapStyle={STYLES[scheme]}
       interactiveLayerIds={["bess"]}
       cursor="pointer"
@@ -65,7 +65,7 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
       }}
     >
       <NavigationControl position="top-right" showCompass={false} />
-      <MapResetButton bounds={AMBA_BOUNDS} padding={40} />
+      <MapResetButton view={AMBA_VIEW} />
       <Source id="bess" type="geojson" data={data}>
         <Layer
           id="bess"

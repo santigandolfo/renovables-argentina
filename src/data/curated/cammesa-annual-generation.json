@@ -1,0 +1,101 @@
+{
+  "sources": [
+    {
+      "id": "monthly-2020-12",
+      "name": "CAMMESA, Informe Mensual diciembre 2020 (generación neta mensual por tecnología, p. 21)",
+      "url": "https://cammesaweb.cammesa.com/historico-sintesis-mensual-2020/"
+    },
+    {
+      "id": "monthly-2021-12",
+      "name": "CAMMESA, Informe Mensual diciembre 2021 (generación neta mensual por tecnología, p. 22)",
+      "url": "https://cammesaweb.cammesa.com/historico-sintesis-mensual-2021/"
+    },
+    {
+      "id": "monthly-2022-12",
+      "name": "CAMMESA, Informe Mensual diciembre 2022 (generación neta mensual por tecnología, p. 22)",
+      "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Sintesis%20Mensual/Informe%20Mensual_2022-12.pdf"
+    },
+    {
+      "id": "annual-2025",
+      "name": "CAMMESA, Informe Anual 2025 (generación por fuente, pp. 30-36) y Secretaría de Ambiente (participación por tecnología renovable)",
+      "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2026/Informe%20Anual%202025.pdf"
+    }
+  ],
+  "entries": [
+    {
+      "year": 2020,
+      "sourceId": "monthly-2020-12",
+      "estimatedTechs": [],
+      "byTech": {
+        "wind": 9406,
+        "solar": 1344,
+        "hydro_small": 1257,
+        "biomass": 419,
+        "biogas": 303,
+        "hydro_large": 29094,
+        "nuclear": 10011,
+        "thermal": 82331
+      }
+    },
+    {
+      "year": 2021,
+      "sourceId": "monthly-2021-12",
+      "estimatedTechs": [],
+      "byTech": {
+        "wind": 12936,
+        "solar": 2196,
+        "hydro_small": 1174,
+        "biomass": 735,
+        "biogas": 393,
+        "hydro_large": 24116,
+        "nuclear": 10170,
+        "thermal": 90072
+      }
+    },
+    {
+      "year": 2022,
+      "sourceId": "monthly-2022-12",
+      "estimatedTechs": [],
+      "byTech": {
+        "wind": 14165,
+        "solar": 2929,
+        "hydro_small": 1060,
+        "biomass": 769,
+        "biogas": 416,
+        "hydro_large": 30187,
+        "nuclear": 7469,
+        "thermal": 81749
+      }
+    },
+    {
+      "year": 2024,
+      "sourceId": "annual-2025",
+      "estimatedTechs": ["wind", "solar", "hydro_small", "biomass", "biogas"],
+      "byTech": {
+        "wind": 16165,
+        "solar": 3942,
+        "hydro_small": 1512,
+        "biomass": 748,
+        "biogas": 512,
+        "hydro_large": 33424,
+        "nuclear": 10449,
+        "thermal": 75388
+      }
+    },
+    {
+      "year": 2025,
+      "sourceId": "annual-2025",
+      "estimatedTechs": ["wind", "solar", "hydro_small", "biomass", "biogas"],
+      "byTech": {
+        "wind": 18632,
+        "solar": 5106,
+        "hydro_small": 1373,
+        "biomass": 1029,
+        "biogas": 523,
+        "hydro_large": 30144,
+        "nuclear": 10761,
+        "thermal": 75225
+      }
+    }
+  ]
+}

@@ -86,6 +86,22 @@ export const officialCapacitySchema = z.object({
     .min(1),
 });
 
+/** Annual net generation (GWh) by technology, hand-curated from CAMMESA reports. */
+export const curatedGenerationSchema = z.object({
+  sources: z.array(z.object({ id: z.string(), name: z.string(), url: z.string() })).min(1),
+  entries: z
+    .array(
+      z.object({
+        year: z.number().int(),
+        sourceId: z.string(),
+        /** Technologies whose value is derived rather than read from a report. */
+        estimatedTechs: z.array(techKeySchema),
+        byTech: byTechSchema,
+      }),
+    )
+    .min(1),
+});
+
 export const metaSchema = z.object({
   generatedAt: z.string(),
   sources: z.array(z.object({ id: z.string(), name: z.string(), url: z.string() })),

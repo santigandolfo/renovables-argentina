@@ -1,6 +1,7 @@
 import "server-only";
 import bessJson from "@/data/curated/bess-projects.json";
 import officialCapacityJson from "@/data/curated/cammesa-annual-capacity.json";
+import curatedGenerationJson from "@/data/curated/cammesa-annual-generation.json";
 import generationHistoryJson from "@/data/generated/generation-history.json";
 import metaJson from "@/data/generated/meta.json";
 import officialGenerationJson from "@/data/generated/official-generation.json";
@@ -10,6 +11,7 @@ import provincesJson from "@/data/generated/provinces.json";
 import renewableMixJson from "@/data/generated/renewable-mix.json";
 import {
   bessSchema,
+  curatedGenerationSchema,
   generationYearSchema,
   metaSchema,
   officialCapacitySchema,
@@ -34,3 +36,6 @@ export const officialCapacity = officialCapacitySchema.parse(officialCapacityJso
 export const latestOfficialCapacity = officialCapacity.entries[officialCapacity.entries.length - 1];
 
 export const bess = bessSchema.parse(bessJson);
+
+/** Annual generation (GWh) by technology for 2020 onwards; 2012-2019 is in `generationHistory`. */
+export const curatedGeneration = curatedGenerationSchema.parse(curatedGenerationJson);
