@@ -101,6 +101,13 @@ are typed through `src/global.d.ts`.
 - Server components by default; add `"use client"` only where state/effects/browser APIs are needed.
 - Tailwind v4 utility classes; theme tokens are CSS variables in `src/app/globals.css`
   (light/dark via `prefers-color-scheme`). Tech colors come from `TECH_COLOR`.
+- UI primitives come from shadcn/ui (Radix): add them with `bunx --bun shadcn@latest add <name>`
+  into `src/components/ui`. Colors follow shadcn's semantic tokens (`card`, `primary`,
+  `muted-foreground`, `accent` as hover background...); never hardcode hex values in components.
+- Every page starts with `PageHeader` (one title size). Chart explanations go in `Section info`
+  (tooltip), visible body text in `description`. Use `numberFormats()` and `BarList` instead of
+  re-implementing number formatting or bars; chart data prep belongs in `src/lib/series.ts`.
+- Keep maps on the shared `BASEMAP_STYLE` and put a recenter button (`MapResetButton`) on each.
 - Charts and maps must expose an accessible name (`aria-label`) and respect dark mode.
 - Comments are short and describe what the code _is_, not what changed.
 

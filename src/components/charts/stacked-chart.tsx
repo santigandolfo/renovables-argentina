@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { TechLegend } from "@/components/ui/tech-legend";
+import { numberFormats } from "@/lib/format";
 import { TECH_COLOR, type TechKey } from "@/lib/technologies";
 import { ChartDataTable } from "./chart-data-table";
 import { ChartFrame } from "./chart-frame";
@@ -34,11 +35,9 @@ export function StackedChart({ kind, data, techs, label, unit, percent, height =
   const tt = useTranslations("Tech");
   const tc = useTranslations("Common");
   const format = useFormatter();
+  const { int, points } = numberFormats(format);
 
-  const fmt = (v: number) =>
-    percent
-      ? `${format.number(v, { maximumFractionDigits: 1 })} %`
-      : `${format.number(v, { maximumFractionDigits: 0 })} ${unit}`;
+  const fmt = (v: number) => (percent ? points(v) : `${int(v)} ${unit}`);
 
   const common = (
     <>
@@ -46,7 +45,7 @@ export function StackedChart({ kind, data, techs, label, unit, percent, height =
       <XAxis dataKey="x" tick={{ fontSize: 12 }} minTickGap={32} />
       <YAxis
         tick={{ fontSize: 12 }}
-        tickFormatter={(v: number) => format.number(v, { maximumFractionDigits: 0 })}
+        tickFormatter={int}
         width={56}
         domain={percent ? [0, 100] : undefined}
         ticks={percent ? [0, 25, 50, 75, 100] : undefined}

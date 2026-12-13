@@ -17,6 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { bess } from "@/lib/data";
+import { numberFormats } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,7 +42,7 @@ const mapped = bess.projects.filter((p): p is MappedBess => p.lat !== null && p.
 export default async function StoragePage() {
   const t = await getTranslations("Storage");
   const format = await getFormatter();
-  const n = (v: number) => format.number(v, { maximumFractionDigits: 1 });
+  const { decimal: n } = numberFormats(format);
 
   return (
     <div className="space-y-6">
@@ -120,7 +121,7 @@ export default async function StoragePage() {
         <Section title={t("sadiTitle")} info={t("sadiDescription")}>
           <BarList
             rows={bess.sadiRegions.map((r) => ({
-              label: t(`region_${r.region}` as "region_noa"),
+              label: t(`region_${r.region}`),
               value: r.mw,
               display: `${n(r.mw)} MW`,
               color: "#64748b",

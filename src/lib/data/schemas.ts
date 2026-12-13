@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { TECH_KEYS } from "@/lib/technologies";
 
-export const techKeySchema = z.enum(TECH_KEYS);
+const techKeySchema = z.enum(TECH_KEYS);
 
 const byTechSchema = z.record(techKeySchema, z.number());
 
@@ -18,12 +18,7 @@ export const plantSchema = z.object({
   operator: z.string().nullable(),
 });
 
-export const projectStatusSchema = z.enum([
-  "under_construction",
-  "completed",
-  "not_started",
-  "unknown",
-]);
+const projectStatusSchema = z.enum(["under_construction", "completed", "not_started", "unknown"]);
 
 export const projectSchema = z.object({
   id: z.string(),
@@ -115,8 +110,8 @@ export type GenerationYear = z.infer<typeof generationYearSchema>;
 export type OfficialGeneration = z.infer<typeof officialGenerationSchema>;
 export type RenewableMix = z.infer<typeof renewableMixSchema>;
 export type ProvinceCollection = z.infer<typeof provinceCollectionSchema>;
-export type OfficialCapacity = z.infer<typeof officialCapacitySchema>;
-export type Meta = z.infer<typeof metaSchema>;
+export type CapacityEntry = z.infer<typeof officialCapacitySchema>["entries"][number];
+export type CuratedGenerationEntry = z.infer<typeof curatedGenerationSchema>["entries"][number];
 
 /** Hand-curated battery storage (BESS) awards; there is no open dataset for them yet. */
 export const bessSchema = z.object({
@@ -132,7 +127,20 @@ export const bessSchema = z.object({
       note: z.string(),
     }),
   ),
-  sadiRegions: z.array(z.object({ region: z.string(), mw: z.number() })),
+  sadiRegions: z.array(
+    z.object({
+      region: z.enum([
+        "buenos_aires",
+        "nea_chaco_formosa",
+        "noa",
+        "pampeana",
+        "nea_misiones_corrientes",
+        "entre_rios",
+        "santa_fe",
+      ]),
+      mw: z.number(),
+    }),
+  ),
   sadiCompanies: z.array(z.object({ company: z.string(), projects: z.number().int() })),
   projects: z.array(
     z.object({
@@ -154,5 +162,5 @@ export const bessSchema = z.object({
   ),
 });
 
-export type Bess = z.infer<typeof bessSchema>;
+type Bess = z.infer<typeof bessSchema>;
 export type BessProject = Bess["projects"][number];

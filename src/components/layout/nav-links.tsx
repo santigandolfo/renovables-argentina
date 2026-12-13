@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
-export const NAV_LINKS = [
+const NAV_LINKS = [
   { href: "/", key: "home" },
   { href: "/mapa", key: "map" },
   { href: "/provincias", key: "provinces" },

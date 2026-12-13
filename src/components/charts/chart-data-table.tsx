@@ -24,8 +24,7 @@ export function ChartDataTable({ columns, rows }: { columns: string[]; rows: str
           <TableHeader>
             <TableRow>
               {columns.map((c, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: static column list
-                <TableHead key={i} className={i > 0 ? "text-right" : undefined}>
+                <TableHead key={c} className={i > 0 ? "text-right" : undefined}>
                   {c}
                 </TableHead>
               ))}
@@ -35,8 +34,10 @@ export function ChartDataTable({ columns, rows }: { columns: string[]; rows: str
             {rows.map((row) => (
               <TableRow key={row[0]}>
                 {row.map((cell, i) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: static cell list
-                  <TableCell key={i} className={i > 0 ? "text-right tabular-nums" : "font-medium"}>
+                  <TableCell
+                    key={columns[i]}
+                    className={i > 0 ? "text-right tabular-nums" : "font-medium"}
+                  >
                     {cell}
                   </TableCell>
                 ))}

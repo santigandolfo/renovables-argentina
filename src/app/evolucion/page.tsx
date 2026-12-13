@@ -13,8 +13,15 @@ import {
   projects,
   renewableMix,
 } from "@/lib/data";
-import { pipelineByTech, renewableMw, totalMw } from "@/lib/data/aggregate";
+import { pipelineByTech } from "@/lib/data/aggregate";
 import { pageMetadata } from "@/lib/seo";
+import {
+  capacityShareSeries,
+  generationShareSeries,
+  generationTwhSeries,
+  renewableCapacitySeries,
+  renewableMixSeries,
+} from "@/lib/series";
 import { RENEWABLE_TECHS, TECH_KEYS } from "@/lib/technologies";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,80 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({ title: t("title"), description: t("description"), path: "/evolucion" });
 }
 
-const round1 = (n: number) => Math.round(n * 10) / 10;
-
-/** One entry per year-end (plus the latest month); 2023 has no readable source and stays empty. */
-const capacityLabel = (e: { year: number }) => String(e.year);
-
-const withGap = <T extends { x: string }>(rows: T[]): ({ x: string } | T)[] => {
-  const out: ({ x: string } | T)[] = [];
-  for (const row of rows) {
-    const prev = out.length ? Number(out[out.length - 1].x.slice(0, 4)) : null;
-    const year = Number(row.x.slice(0, 4));
-    if (prev !== null && year - prev > 1) {
-      for (let y = prev + 1; y < year; y++) out.push({ x: String(y) });
-    }
-    out.push(row);
-  }
-  return out;
-};
-
-const capacityData = withGap(
-  officialCapacity.entries.map((e) => ({
-    x: capacityLabel(e),
-    ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, e.byTech[t]])),
-  })),
-);
-
-const capacityShare = withGap(
-  officialCapacity.entries.map((e) => ({
-    x: capacityLabel(e),
-    capacity: round1((renewableMw(e.byTech) / e.totalMw) * 100),
-  })),
-);
-
-/** Share of generated energy (GWh); 2012-2019 from CAMMESA by technology, 2020+ from Ambiente. */
-const generationShare = [
-  ...generationHistory.map((y) => {
-    const total = totalMw(y.byTech);
-    const renewable = renewableMw(y.byTech) + y.byTech.hydro_large;
-    return {
-      x: y.year,
-      renewable: round1((renewable / total) * 100),
-      nuclear: round1((y.byTech.nuclear / total) * 100),
-      clean: round1(((renewable + y.byTech.nuclear) / total) * 100),
-    };
-  }),
-  ...officialGeneration.map((y) => {
-    // The published 2024 total is 3,000 GWh below the sum of its parts, so the parts are summed.
-    const total = y.thermalGwh + y.nuclearGwh + y.renewableGwh;
-    return {
-      x: y.year,
-      renewable: round1((y.renewableGwh / total) * 100),
-      nuclear: round1((y.nuclearGwh / total) * 100),
-      clean: round1(((y.renewableGwh + y.nuclearGwh) / total) * 100),
-    };
-  }),
-];
-
-const toTwh = (gwh: number) => Math.round(gwh / 100) / 10;
-
-/** Annual TWh by technology: 2012-2019 from the open CAMMESA dataset, later years curated; 2023 stays empty. */
-const generationData = withGap(
-  [
-    ...generationHistory.map((y) => ({ year: y.year, byTech: y.byTech })),
-    ...curatedGeneration.entries.map((e) => ({ year: e.year, byTech: e.byTech })),
-  ].map((y) => ({
-    x: String(y.year),
-    ...Object.fromEntries(TECH_KEYS.map((t) => [t, toTwh(y.byTech[t])])),
-  })),
-);
-
-const mixData = renewableMix.years.map((year, i) => ({
-  x: year,
-  ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, renewableMix.shares[t]?.[i] ?? 0])),
-}));
-
+const capacityData = renewableCapacitySeries(officialCapacity.entries);
+const capacityShare = capacityShareSeries(officialCapacity.entries);
+const generationShare = generationShareSeries(generationHistory, officialGeneration);
+const generationData = generationTwhSeries(generationHistory, curatedGeneration.entries);
+const mixData = renewableMixSeries(renewableMix);
 const pipeline = pipelineByTech(projects);
 
 export default async function EvolutionPage() {

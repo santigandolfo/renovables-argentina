@@ -21,7 +21,7 @@ Argentine government's open data.
 ## Stack
 
 Next.js (App Router, Cache Components, all pages prerendered) · TypeScript · Tailwind CSS v4 ·
-next-intl · MapLibre GL (react-map-gl) · Recharts · zod · Biome · Vitest · Playwright · bun ·
+next-intl · shadcn/ui (Radix) · MapLibre GL (react-map-gl) · Recharts · zod · Biome · Vitest · Playwright · bun ·
 GitHub Actions · Vercel.
 
 ## Getting started

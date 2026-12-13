@@ -1,25 +1,9 @@
-import type { ProjectStatus } from "@/lib/data/schemas";
-import type { TechKey } from "@/lib/technologies";
+import type { Plant, Project } from "@/lib/data/schemas";
 
-export interface MapPlant {
-  id: string;
-  name: string;
-  tech: TechKey;
-  mw: number | null;
-  provinceName: string | null;
-  operator: string | null;
-  lat: number;
-  lon: number;
-}
+/** Coordinates are required on the map, and provinces are shown by name. */
+type Located = { lat: number; lon: number; provinceName: string | null };
 
-export interface MapProject {
-  id: string;
-  name: string;
-  tech: TechKey;
-  mw: number | null;
-  provinceName: string | null;
-  round: string | null;
-  status: ProjectStatus;
-  lat: number;
-  lon: number;
-}
+export type MapPlant = Pick<Plant, "id" | "name" | "tech" | "mw" | "operator"> & Located;
+
+export type MapProject = Pick<Project, "id" | "name" | "tech" | "mw" | "round" | "status"> &
+  Located;

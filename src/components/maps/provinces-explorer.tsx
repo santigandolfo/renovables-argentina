@@ -14,6 +14,7 @@ import {
 import { TechBars } from "@/components/ui/tech-bars";
 import type { ProvinceStat } from "@/lib/data/aggregate";
 import type { ProvinceCollection } from "@/lib/data/schemas";
+import { numberFormats } from "@/lib/format";
 import { TECH_KEYS } from "@/lib/technologies";
 import { BasemapPreconnect } from "./basemap-preconnect";
 
@@ -44,8 +45,7 @@ export function ProvincesExplorer({
   const [metric, setMetric] = useState<Metric>("renewableMw");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const int = (n: number) => format.number(n, { maximumFractionDigits: 0 });
-  const pct = (n: number) => format.number(n, { style: "percent", maximumFractionDigits: 1 });
+  const { int, percent: pct } = numberFormats(format);
   const show = (s: ProvinceStat) =>
     metric === "renewableShare" ? pct(s.renewableShare) : `${int(s[metric])} ${tc("mw")}`;
 
