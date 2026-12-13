@@ -52,18 +52,23 @@ const capacityShare = withGap(
   })),
 );
 
+/** Share of generated energy (GWh); 2012-2019 from CAMMESA by technology, 2020+ from Ambiente. */
 const generationShare = [
   ...generationHistory.map((y) => {
     const total = totalMw(y.byTech);
+    const renewable = renewableMw(y.byTech) + y.byTech.hydro_large;
     return {
       x: y.year,
-      withHydro: round1(((renewableMw(y.byTech) + y.byTech.hydro_large) / total) * 100),
-      law: round1((renewableMw(y.byTech) / total) * 100),
+      renewable: round1((renewable / total) * 100),
+      nuclear: round1((y.byTech.nuclear / total) * 100),
+      clean: round1(((renewable + y.byTech.nuclear) / total) * 100),
     };
   }),
   ...officialGeneration.map((y) => ({
     x: y.year,
-    withHydro: round1((y.renewableGwh / y.totalGwh) * 100),
+    renewable: round1((y.renewableGwh / y.totalGwh) * 100),
+    nuclear: round1((y.nuclearGwh / y.totalGwh) * 100),
+    clean: round1(((y.renewableGwh + y.nuclearGwh) / y.totalGwh) * 100),
   })),
 ];
 
@@ -114,8 +119,9 @@ export default async function EvolutionPage() {
           <ShareLineChart
             data={generationShare}
             series={[
-              { key: "withHydro", label: t("shareWithHydro"), color: "#4f6bed" },
-              { key: "law", label: t("shareLaw"), color: "#16a34a" },
+              { key: "clean", label: t("shareClean"), color: "#0d9488" },
+              { key: "renewable", label: t("shareRenewable"), color: "#16a34a" },
+              { key: "nuclear", label: t("shareNuclear"), color: "#a855f7" },
             ]}
             label={label(t("shareTitle"))}
           />

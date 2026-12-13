@@ -7,6 +7,8 @@ import { useMemo } from "react";
 import MapGL, { Layer, Source } from "react-map-gl/maplibre";
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { useColorScheme } from "@/lib/use-color-scheme";
+import { ARGENTINA_BOUNDS, ARGENTINA_MAX_BOUNDS } from "./bounds";
+import { MapResetButton } from "./map-reset-button";
 
 const RAMP_LIGHT = ["#dcefe0", "#8fd19e", "#3aa564", "#14663a"];
 const RAMP_DARK = ["#1f3a2b", "#2f6d49", "#4aa46f", "#9be3b4"];
@@ -72,13 +74,10 @@ export default function ProvincesMap({
 
   return (
     <MapGL
-      initialViewState={{
-        bounds: [
-          [-75, -56],
-          [-52, -21],
-        ],
-        fitBoundsOptions: { padding: 12 },
-      }}
+      initialViewState={{ bounds: ARGENTINA_BOUNDS, fitBoundsOptions: { padding: 12 } }}
+      maxBounds={ARGENTINA_MAX_BOUNDS}
+      minZoom={2.5}
+      maxZoom={12}
       mapStyle={mapStyle}
       interactiveLayerIds={["provinces-fill"]}
       cursor="pointer"
@@ -90,6 +89,7 @@ export default function ProvincesMap({
         onSelect(typeof id === "string" ? id : null);
       }}
     >
+      <MapResetButton bounds={ARGENTINA_BOUNDS} padding={12} />
       <Source id="provinces" type="geojson" data={data}>
         <Layer id="provinces-fill" type="fill" paint={{ "fill-color": fillColor }} />
         <Layer
