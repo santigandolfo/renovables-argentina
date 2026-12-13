@@ -1,0 +1,35 @@
+messages/es.json
+  s_f673e017bde59d::t_3f0f31b274a124 44,46,48,51-52,61-62,103,123-125,134-135,138-140
+src/app/acerca/page.tsx
+  s_f673e017bde59d::t_ceb06f7c875e3a 5,23-27,43
+src/app/evolucion/page.tsx
+  s_f673e017bde59d::t_5a526e393d79f4 10,60-64,90-99
+src/app/page.tsx
+  s_f673e017bde59d::t_d800c5ae0ae6f5 7-14,17,50,58,63,73,82,122-127
+src/app/provincias/page.tsx
+  s_f673e017bde59d::t_8d29f24863ac7c 6,30-32
+src/data/curated/cammesa-annual-capacity.json
+  s_f673e017bde59d::t_6987723bd1e7c9 1-36
+src/lib/data/index.ts
+  s_f673e017bde59d::t_0fe1cffe06f27a 2,15,32-35
+src/lib/data/schemas.ts
+  s_f673e017bde59d::t_bc3a1d1a635b10 76-83,98
+tests/official-capacity.test.ts
+  s_f673e017bde59d::t_fbf8811c1d90bf 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ec2ba357b293613daba215339a38bc0d1fb6afec",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
