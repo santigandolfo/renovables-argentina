@@ -1,0 +1,21 @@
+AGENTS.md
+  s_f673e017bde59d::t_7e0fdae8e0e3c2 71-72
+README.md
+  s_f673e017bde59d::t_be7c28dc7f54e9 48-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e6ba80d96057ea54207879e05be3900c555effd7",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
