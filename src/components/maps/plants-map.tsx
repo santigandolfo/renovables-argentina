@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import MapGL, { Layer, NavigationControl, Popup, Source } from "react-map-gl/maplibre";
 import { TECH_COLOR, type TechKey } from "@/lib/technologies";
 import { useColorScheme } from "@/lib/use-color-scheme";
-import { ARGENTINA_BOUNDS, ARGENTINA_MAX_BOUNDS } from "./bounds";
+import { ARGENTINA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 import type { MapPlant, MapProject } from "./types";
 
@@ -93,10 +93,11 @@ export default function PlantsMap({
 
   return (
     <MapGL
-      initialViewState={{ bounds: ARGENTINA_BOUNDS, fitBoundsOptions: { padding: 16 } }}
-      maxBounds={ARGENTINA_MAX_BOUNDS}
-      minZoom={2.5}
-      maxZoom={12}
+      initialViewState={{
+        longitude: ARGENTINA_VIEW.center[0],
+        latitude: ARGENTINA_VIEW.center[1],
+        zoom: ARGENTINA_VIEW.zoom,
+      }}
       mapStyle={STYLES[scheme]}
       interactiveLayerIds={["plants", "projects"]}
       cursor="pointer"
@@ -116,7 +117,7 @@ export default function PlantsMap({
       aria-label={t("mapLabel")}
     >
       <NavigationControl position="top-right" showCompass={false} />
-      <MapResetButton bounds={ARGENTINA_BOUNDS} />
+      <MapResetButton view={ARGENTINA_VIEW} />
       <Source id="plants" type="geojson" data={plantData}>
         <Layer
           id="plants"

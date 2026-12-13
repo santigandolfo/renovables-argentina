@@ -1,12 +1,12 @@
 /** West, south, east, north. */
 export type Bounds = [number, number, number, number];
 
-/** Argentina, mainland and Tierra del Fuego. */
-export const ARGENTINA_BOUNDS: Bounds = [-74, -56, -53, -21];
+/** Where a recenter button returns to: fit bounds or fly to a center/zoom. */
+export type MapView =
+  { bounds: Bounds; padding: number } | { center: [number, number]; zoom: number };
 
-/** Panning limit around Argentina so the map can't be dragged away. */
-export const ARGENTINA_MAX_BOUNDS: Bounds = [-77, -59, -50, -18];
+export const ARGENTINA_VIEW = { center: [-64.5, -38.5], zoom: 3.4 } satisfies MapView;
 
-export const AMBA_BOUNDS: Bounds = [-59.1, -34.95, -58.2, -34.3];
+export const PROVINCES_VIEW = { bounds: [-75, -56, -52, -21], padding: 12 } satisfies MapView;
 
-export const AMBA_MAX_BOUNDS: Bounds = [-59.9, -35.4, -57.6, -33.9];
+export const AMBA_VIEW = { bounds: [-59.1, -34.95, -58.2, -34.3], padding: 40 } satisfies MapView;

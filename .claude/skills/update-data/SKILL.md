@@ -80,6 +80,22 @@ Rules:
   the annual report and Sep 2026 monthly show 113/82 and 115/85 (labels look swapped in one). Prefer the annual report.
 - 2023 has no readable source and is intentionally left empty in the charts.
 
+### Annual generation by technology — `src/data/curated/cammesa-annual-generation.json`
+
+The open CAMMESA generation CSV ends in 2019; later years are curated (GWh). Check, in order:
+
+- December "Informe Mensual" (same links as above): the page "evolución de la generación neta por
+  tecnología con paso mensual año actual" has the 12 monthly rows per technology. Sum them with
+  `uv run .claude/skills/update-data/extract_generation_year.py <pdf>` (works for 2020-2022;
+  the 2023 and 2024 editions are scanned images, Dec 2025 has another layout).
+- Informe Anual (pp. ~30-36): totals by group for the year (thermal split, hydro > 50 MW, Ley
+  27.191 renewables, nuclear). It has no wind/solar split, so those are _estimated_: Ley total ×
+  the technology shares of the Ambiente table (`renewable-mix.json`); list them in
+  `estimatedTechs` and keep the explanation in `Evolution.generationDescription`.
+- Sanity checks (enforced by `tests/curated-generation.test.ts`): the sum per year must match the
+  Ambiente thermal + nuclear + renewable figures within 0.2%. The Ambiente published 2024 _total_
+  is 3,000 GWh below its own parts, so the site sums the parts instead of using that total.
+
 ## 3. Battery storage (BESS) — `src/data/curated/bess-projects.json`
 
 There is no open dataset. Check, newest first:
