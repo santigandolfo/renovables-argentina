@@ -7,6 +7,7 @@ import { TechBars } from "@/components/ui/tech-bars";
 import {
   capacityHistory,
   generationHistory,
+  officialCapacity,
   officialGeneration,
   projects,
   renewableMix,
@@ -56,6 +57,11 @@ const mixData = renewableMix.years.map((year, i) => ({
   ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, renewableMix.shares[t]?.[i] ?? 0])),
 }));
 
+const officialData = officialCapacity.years.map((y) => ({
+  x: y.year,
+  ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, y.byTech[t]])),
+}));
+
 const pipeline = pipelineByTech(projects);
 
 export default async function EvolutionPage() {
@@ -78,6 +84,16 @@ export default async function EvolutionPage() {
             techs={RENEWABLE_TECHS}
             unit={tc("mw")}
             label={label(t("capacityTitle"))}
+          />
+        </Section>
+
+        <Section title={t("officialTitle")} description={t("officialDescription")}>
+          <StackedChart
+            kind="bar"
+            data={officialData}
+            techs={RENEWABLE_TECHS}
+            unit={tc("mw")}
+            label={label(t("officialTitle"))}
           />
         </Section>
 

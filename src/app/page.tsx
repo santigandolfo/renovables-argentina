@@ -3,19 +3,19 @@ import { useFormatter, useTranslations } from "next-intl";
 import { KpiCard } from "@/components/ui/kpi-card";
 import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
-import { meta, plants, projects, provinces } from "@/lib/data";
 import {
-  pipelineByTech,
-  renewableMw,
-  statsByProvince,
-  sumByTech,
-  totalMw,
-} from "@/lib/data/aggregate";
+  latestOfficialCapacity,
+  meta,
+  officialCapacity,
+  plants,
+  projects,
+  provinces,
+} from "@/lib/data";
+import { pipelineByTech, renewableMw, statsByProvince } from "@/lib/data/aggregate";
 import { TECH_KEYS } from "@/lib/technologies";
 
-const byTech = sumByTech(plants);
+const { year, byTech, totalMw: total } = latestOfficialCapacity;
 const renewable = renewableMw(byTech);
-const total = totalMw(byTech);
 const pipeline = pipelineByTech(projects);
 const pipelineCount = pipeline.reduce((sum, r) => sum + r.count, 0);
 const pipelineMw = pipeline.reduce((sum, r) => sum + r.mw, 0);
@@ -47,7 +47,7 @@ export default function Home() {
         <KpiCard
           label={t("kpiRenewable")}
           value={`${int(renewable)} ${tc("mw")}`}
-          hint={t("kpiRenewableHint")}
+          hint={t("kpiRenewableHint", { year })}
         />
         <KpiCard
           label={t("kpiShare")}
@@ -55,12 +55,12 @@ export default function Home() {
             style: "percent",
             maximumFractionDigits: 1,
           })}
-          hint={t("kpiShareHint")}
+          hint={t("kpiShareHint", { year })}
         />
         <KpiCard
           label={t("kpiTotal")}
           value={`${int(total)} ${tc("mw")}`}
-          hint={t("kpiTotalHint")}
+          hint={t("kpiTotalHint", { year })}
         />
         <KpiCard
           label={t("kpiPipeline")}
@@ -70,7 +70,7 @@ export default function Home() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title={t("byTechTitle")} description={t("byTechDescription")}>
+        <Section title={t("byTechTitle", { year })} description={t("byTechDescription")}>
           <TechBars
             unit={tc("mw")}
             rows={TECH_KEYS.map((tech) => ({ tech, value: byTech[tech] })).sort(
@@ -79,7 +79,7 @@ export default function Home() {
           />
         </Section>
 
-        <Section title={t("topProvincesTitle")}>
+        <Section title={t("topProvincesTitle")} description={t("topProvincesDescription")}>
           <ul className="space-y-3">
             {topProvinces.map((p) => (
               <li key={p.id}>
@@ -119,7 +119,12 @@ export default function Home() {
         </div>
       </section>
 
-      <p className="text-xs text-muted">{t("missingPower", { count: meta.plantsWithoutPower })}</p>
+      <p className="text-xs text-muted">
+        {t("dataNote", { count: meta.plantsWithoutPower })}{" "}
+        <a className="underline hover:text-foreground" href={officialCapacity.source.url}>
+          {officialCapacity.source.name}
+        </a>
+      </p>
     </div>
   );
 }

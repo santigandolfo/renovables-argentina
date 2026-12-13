@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ProvinceStackedChart } from "@/components/charts/province-stacked-chart";
 import { ProvincesExplorer } from "@/components/maps/provinces-explorer";
 import { Section } from "@/components/ui/section";
-import { plants, provinces } from "@/lib/data";
+import { meta, plants, provinces } from "@/lib/data";
 import { statsByProvince } from "@/lib/data/aggregate";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +27,9 @@ export default async function ProvincesPage() {
       <Section title={t("stackedTitle")}>
         <ProvinceStackedChart stats={top10} label={t("stackedTitle")} />
       </Section>
-      <p className="text-xs text-muted">{t("excluded", { count: withoutProvince })}</p>
+      <p className="text-xs text-muted">
+        {t("excluded", { count: withoutProvince, missing: meta.plantsWithoutPower })}
+      </p>
     </div>
   );
 }

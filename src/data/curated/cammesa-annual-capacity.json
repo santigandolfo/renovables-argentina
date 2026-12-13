@@ -1,0 +1,36 @@
+{
+  "source": {
+    "name": "CAMMESA, Informe Anual 2025 (potencia instalada por tecnología)",
+    "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2026/Informe%20Anual%202025.pdf"
+  },
+  "years": [
+    {
+      "year": 2024,
+      "totalMw": 43351,
+      "byTech": {
+        "wind": 4319,
+        "solar": 1673,
+        "hydro_small": 524,
+        "biomass": 73,
+        "biogas": 82,
+        "hydro_large": 9639,
+        "nuclear": 1755,
+        "thermal": 25284
+      }
+    },
+    {
+      "year": 2025,
+      "totalMw": 44177,
+      "byTech": {
+        "wind": 4496,
+        "solar": 2464,
+        "hydro_small": 523,
+        "biomass": 113,
+        "biogas": 82,
+        "hydro_large": 9639,
+        "nuclear": 1755,
+        "thermal": 25105
+      }
+    }
+  ]
+}

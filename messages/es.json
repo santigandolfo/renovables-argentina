@@ -41,15 +41,15 @@
     "title": "Capacidad eléctrica renovable de Argentina",
     "subtitle": "Dónde están, cuánto suman y cómo crecen las energías renovables en el sistema eléctrico argentino, a partir de datos abiertos oficiales.",
     "kpiRenewable": "Potencia renovable instalada",
-    "kpiRenewableHint": "Eólica, solar, biomasa, biogás e hidro hasta 50 MW",
+    "kpiRenewableHint": "Eólica, solar, biomasa, biogás e hidro hasta 50 MW, a fin de {year}",
     "kpiShare": "Participación renovable",
-    "kpiShareHint": "Sobre la potencia total instalada",
+    "kpiShareHint": "Sobre la potencia total instalada del sistema a fin de {year}",
     "kpiTotal": "Potencia total instalada",
-    "kpiTotalHint": "Todas las tecnologías, incluidos sistemas aislados",
+    "kpiTotalHint": "Todas las tecnologías, según CAMMESA a fin de {year}",
     "kpiPipeline": "Proyectos renovables en cartera",
     "kpiPipelineHint": "{count} proyectos en construcción, no iniciados o sin estado informado; {mw} MW con potencia informada",
-    "byTechTitle": "Potencia instalada por tecnología",
-    "byTechDescription": "Capacidad nominal en MW. Las renovables según la Ley 27.191 incluyen la hidro de hasta 50 MW.",
+    "byTechTitle": "Potencia instalada por tecnología (fin de {year})",
+    "byTechDescription": "Capacidad nominal en MW según CAMMESA. Las renovables según la Ley 27.191 incluyen la hidro de hasta 50 MW.",
     "topProvincesTitle": "Provincias con más potencia renovable",
     "exploreTitle": "Explorá los datos",
     "exploreMap": "Mapa de centrales",
@@ -58,7 +58,8 @@
     "exploreProvincesText": "Ranking y mapa coroplético de potencia renovable y su participación en cada provincia.",
     "exploreEvolution": "Evolución histórica",
     "exploreEvolutionText": "Crecimiento de la potencia y de la generación renovable a lo largo de los años.",
-    "missingPower": "{count} centrales no informan potencia y no están sumadas (en su mayoría, sistemas aislados)."
+    "topProvincesDescription": "Según el listado de centrales de la Secretaría de Energía; solo suma centrales que informan potencia.",
+    "dataNote": "Los totales vienen de CAMMESA. El mapa y el ranking de provincias usan el listado de centrales de la Secretaría de Energía, donde {count} centrales no informan potencia, por lo que suman menos que el total oficial. Fuente de los totales:"
   },
   "Map": {
     "title": "Mapa de centrales",
@@ -99,7 +100,7 @@
     "breakdown": "Por tecnología",
     "stackedTitle": "Mezcla de potencia renovable en las 10 provincias líderes",
     "mapLabel": "Mapa coroplético de provincias argentinas",
-    "excluded": "No incluye {count} central binacional sin provincia asignada (Yacyretá).",
+    "excluded": "No incluye {count} central binacional sin provincia asignada (Yacyretá). Los valores suman solo las centrales que informan potencia ({missing} no la informan), por lo que quedan por debajo de los totales oficiales de CAMMESA.",
     "none": "Sin centrales registradas"
   },
   "Evolution": {
@@ -119,7 +120,9 @@
     "pipelineTitle": "Proyectos renovables aún no habilitados",
     "pipelineDescription": "Proyectos de la Secretaría de Energía que están en construcción, no iniciados o sin estado informado. La potencia solo incluye los que la informan.",
     "chartLabel": "Gráfico: {title}",
-    "projects": "proyectos"
+    "projects": "proyectos",
+    "officialTitle": "Potencia renovable instalada a fin de 2024 y 2025 (MW)",
+    "officialDescription": "Cierre anual publicado por CAMMESA. No hay una serie abierta intermedia: entre febrero de 2020 y diciembre de 2024 los datos abiertos de CAMMESA no están actualizados."
   },
   "About": {
     "title": "Acerca de",
@@ -128,11 +131,13 @@
     "sourcesText": "Los datos se descargan de las APIs de datos abiertos del Estado argentino (CKAN), se normalizan y se validan antes de publicarse. Un workflow programado los actualiza.",
     "methodologyTitle": "Metodología",
     "methodology1": "Se consideran renovables, según la Ley 27.191, la energía eólica, solar, de biomasa, de biogás y la hidroeléctrica de hasta 50 MW.",
-    "methodology2": "La potencia instalada por central corresponde al último dato publicado por la Secretaría de Energía. Las series históricas de CAMMESA terminan en febrero de 2020 y las anuales de la Secretaría de Ambiente comienzan en 2020.",
-    "methodology3": "Algunas centrales, en su mayoría de sistemas aislados, no informan potencia y no se suman a los totales.",
+    "methodology2": "Los totales y la potencia por tecnología de la portada, y el cierre 2024-2025 de la evolución, provienen del Informe Anual 2025 de CAMMESA y se cargan a mano en src/data/curated, porque el dataset abierto de potencia instalada de CAMMESA termina en febrero de 2020 aunque el portal lo republique.",
+    "methodology3": "La potencia por central y por provincia sale del listado de centrales de la Secretaría de Energía: algunas centrales, en su mayoría de sistemas aislados o parques recientes, no informan potencia y no se suman, por lo que esos valores quedan por debajo del total oficial.",
     "contributeTitle": "Cómo contribuir",
     "contributeText": "Las contribuciones de personas y de agentes de código son bienvenidas. Leé el archivo CONTRIBUTING.md y el AGENTS.md del repositorio.",
-    "repo": "Ver el repositorio"
+    "repo": "Ver el repositorio",
+    "methodology4": "Las series anuales de generación de la Secretaría de Ambiente comienzan en 2020 y las de CAMMESA en el portal terminan en febrero de 2020.",
+    "officialSource": "Cierre anual de potencia instalada"
   },
   "NotFound": {
     "title": "Página no encontrada",

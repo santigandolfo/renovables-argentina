@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
 import { REPO_URL } from "@/lib/constants";
-import { meta } from "@/lib/data";
+import { meta, officialCapacity } from "@/lib/data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("About");
@@ -20,6 +20,11 @@ export default async function AboutPage() {
 
       <Section title={t("sourcesTitle")} description={t("sourcesText")}>
         <ul className="list-disc space-y-1 pl-5 text-sm">
+          <li>
+            <a className="underline hover:text-accent" href={officialCapacity.source.url}>
+              {t("officialSource")}: {officialCapacity.source.name}
+            </a>
+          </li>
           {meta.sources.map((s) => (
             <li key={s.id}>
               <a className="underline hover:text-accent" href={s.url}>
@@ -35,6 +40,7 @@ export default async function AboutPage() {
           <li>{t("methodology1")}</li>
           <li>{t("methodology2")}</li>
           <li>{t("methodology3")}</li>
+          <li>{t("methodology4")}</li>
         </ul>
       </Section>
 
