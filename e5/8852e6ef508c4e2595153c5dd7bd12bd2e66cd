@@ -1,0 +1,21 @@
+.github/workflows/ci.yml
+  s_f673e017bde59d::t_c64a034a070e71 21,23,37,39,47
+.github/workflows/data-refresh.yml
+  s_f673e017bde59d::t_fd9d0466956abc 17,19,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e58852e6ef508c4e2595153c5dd7bd12bd2e66cd",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
