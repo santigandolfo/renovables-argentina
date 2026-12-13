@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ShareLineChart } from "@/components/charts/share-line-chart";
 import { StackedChart } from "@/components/charts/stacked-chart";
+import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
 import {
@@ -13,11 +14,12 @@ import {
   renewableMix,
 } from "@/lib/data";
 import { pipelineByTech, renewableMw, totalMw } from "@/lib/data/aggregate";
+import { pageMetadata } from "@/lib/seo";
 import { RENEWABLE_TECHS, TECH_KEYS } from "@/lib/technologies";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Evolution");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({ title: t("title"), description: t("description"), path: "/evolucion" });
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -103,10 +105,7 @@ export default async function EvolutionPage() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="mt-1 max-w-3xl text-muted-foreground">{t("description")}</p>
-      </header>
+      <PageHeader title={t("title")} description={t("description")} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title={t("capacityTitle")} info={t("capacityDescription")}>

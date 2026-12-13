@@ -5,6 +5,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { TechLegend } from "@/components/ui/tech-legend";
 import type { ProvinceStat } from "@/lib/data/aggregate";
 import { RENEWABLE_TECHS, TECH_COLOR } from "@/lib/technologies";
+import { ChartDataTable } from "./chart-data-table";
 import { ChartFrame } from "./chart-frame";
 
 export function ProvinceStackedChart({ stats, label }: { stats: ProvinceStat[]; label: string }) {
@@ -50,6 +51,15 @@ export function ProvinceStackedChart({ stats, label }: { stats: ProvinceStat[]; 
           </BarChart>
         </ResponsiveContainer>
       </ChartFrame>
+      <ChartDataTable
+        columns={[tc("province"), ...RENEWABLE_TECHS.map((tech) => tt(tech))]}
+        rows={stats.map((s) => [
+          s.name,
+          ...RENEWABLE_TECHS.map(
+            (tech) => `${format.number(s.byTech[tech], { maximumFractionDigits: 0 })} ${tc("mw")}`,
+          ),
+        ])}
+      />
     </div>
   );
 }

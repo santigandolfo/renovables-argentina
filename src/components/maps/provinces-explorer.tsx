@@ -15,6 +15,7 @@ import { TechBars } from "@/components/ui/tech-bars";
 import type { ProvinceStat } from "@/lib/data/aggregate";
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { TECH_KEYS } from "@/lib/technologies";
+import { BasemapPreconnect } from "./basemap-preconnect";
 
 const ProvincesMap = dynamic(() => import("./provinces-map"), {
   ssr: false,
@@ -58,6 +59,7 @@ export function ProvincesExplorer({
 
   return (
     <div className="space-y-4">
+      <BasemapPreconnect />
       <div className="flex flex-wrap items-center gap-2">
         <Label htmlFor="metric">{t("metric")}</Label>
         <Select value={metric} onValueChange={(v) => setMetric(v as Metric)}>

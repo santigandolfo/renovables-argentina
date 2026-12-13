@@ -5,6 +5,8 @@ import { BESS_COLOR, type MappedBess } from "@/components/maps/bess-map";
 import { BessMapLoader } from "@/components/maps/bess-map-loader";
 import { BarList } from "@/components/ui/bar-list";
 import { KpiCard } from "@/components/ui/kpi-card";
+import { LazyMount } from "@/components/ui/lazy-mount";
+import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import {
   Table,
@@ -15,10 +17,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { bess } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Storage");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/almacenamiento",
+  });
 }
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -38,10 +45,8 @@ export default async function StoragePage() {
 
   return (
     <div className="space-y-6">
-      <header className="max-w-3xl">
-        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="mt-1 text-muted-foreground">{t("description")}</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <PageHeader title={t("title")} description={t("description")}>
+        <p className="text-sm text-muted-foreground">
           {t.rich("sourcesLink", {
             link: (chunks) => (
               <Link
@@ -53,7 +58,7 @@ export default async function StoragePage() {
             ),
           })}
         </p>
-      </header>
+      </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard
@@ -74,7 +79,9 @@ export default async function StoragePage() {
         info={`${t("mapDescription")} ${t("mapNote", { count: bess.projects.length - mapped.length })}`}
       >
         <div className="h-[55vh] min-h-96 overflow-hidden rounded-xl border border-border">
-          <BessMapLoader projects={mapped} />
+          <LazyMount className="h-full">
+            <BessMapLoader projects={mapped} />
+          </LazyMount>
         </div>
       </Section>
 

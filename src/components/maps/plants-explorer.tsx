@@ -15,8 +15,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import type { ProvinceCollection } from "@/lib/data/schemas";
 import { TECH_COLOR, TECH_KEYS, type TechKey } from "@/lib/technologies";
+import { BasemapPreconnect } from "./basemap-preconnect";
 import type { MapPlant, MapProject } from "./types";
 
 const PlantsMap = dynamic(() => import("./plants-map"), {
@@ -97,9 +97,7 @@ function Filters({
 export function PlantsExplorer({
   plants,
   projects,
-  provinces,
 }: {
-  provinces: ProvinceCollection;
   plants: MapPlant[];
   projects: MapProject[];
 }) {
@@ -131,6 +129,7 @@ export function PlantsExplorer({
 
   return (
     <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
+      <BasemapPreconnect />
       <aside className="hidden h-fit rounded-xl border border-border bg-card p-4 lg:block">
         <h2 className="mb-3 text-sm font-semibold">{t("technologies")}</h2>
         <Filters idPrefix="desktop" {...filterProps} />
@@ -157,7 +156,7 @@ export function PlantsExplorer({
           </Sheet>
         </div>
         <div className="h-[65vh] min-h-96 overflow-hidden rounded-xl border border-border">
-          <PlantsMap plants={visiblePlants} projects={visibleProjects} provinces={provinces} />
+          <PlantsMap plants={visiblePlants} projects={visibleProjects} />
         </div>
         <p className="text-xs text-muted-foreground">{t("basemap")}</p>
       </div>

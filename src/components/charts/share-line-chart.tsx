@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormatter } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   CartesianGrid,
   Legend,
@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { ChartDataTable } from "./chart-data-table";
 import { ChartFrame } from "./chart-frame";
 import { tooltipStyle } from "./tooltip-style";
 
@@ -30,36 +31,49 @@ interface Props {
 /** Line chart of percentages (0-100); gaps in a series are left unconnected. */
 export function ShareLineChart({ data, series, label, height = 320 }: Props) {
   const format = useFormatter();
+  const tc = useTranslations("Common");
   const pct = (v: number) => `${format.number(v, { maximumFractionDigits: 1 })} %`;
 
   return (
-    <ChartFrame label={label} height={height}>
-      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height }}>
-        <LineChart data={data}>
-          <CartesianGrid vertical={false} strokeOpacity={0.2} />
-          <XAxis dataKey="x" tick={{ fontSize: 12 }} minTickGap={24} />
-          <YAxis
-            tick={{ fontSize: 12 }}
-            width={48}
-            domain={[0, "auto"]}
-            tickFormatter={(v: number) => `${v}%`}
-          />
-          <Tooltip contentStyle={tooltipStyle} formatter={(value) => pct(Number(value))} />
-          <Legend wrapperStyle={{ fontSize: 12 }} />
-          {series.map((s) => (
-            <Line
-              key={s.key}
-              type="monotone"
-              dataKey={s.key}
-              name={s.label}
-              stroke={s.color}
-              strokeWidth={2.5}
-              dot={{ r: 3 }}
-              connectNulls={false}
+    <div>
+      <ChartFrame label={label} height={height}>
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height }}>
+          <LineChart data={data}>
+            <CartesianGrid vertical={false} strokeOpacity={0.2} />
+            <XAxis dataKey="x" tick={{ fontSize: 12 }} minTickGap={24} />
+            <YAxis
+              tick={{ fontSize: 12 }}
+              width={48}
+              domain={[0, "auto"]}
+              tickFormatter={(v: number) => `${v}%`}
             />
-          ))}
-        </LineChart>
-      </ResponsiveContainer>
-    </ChartFrame>
+            <Tooltip contentStyle={tooltipStyle} formatter={(value) => pct(Number(value))} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+            {series.map((s) => (
+              <Line
+                key={s.key}
+                type="monotone"
+                dataKey={s.key}
+                name={s.label}
+                stroke={s.color}
+                strokeWidth={2.5}
+                dot={{ r: 3 }}
+                connectNulls={false}
+              />
+            ))}
+          </LineChart>
+        </ResponsiveContainer>
+      </ChartFrame>
+      <ChartDataTable
+        columns={[tc("period"), ...series.map((s) => s.label)]}
+        rows={data.map((row) => [
+          String(row.x),
+          ...series.map((s) => {
+            const v = row[s.key];
+            return typeof v === "number" ? pct(v) : "—";
+          }),
+        ])}
+      />
+    </div>
   );
 }
