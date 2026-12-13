@@ -49,3 +49,9 @@ test("map has a recenter button", async ({ page }) => {
   await expect(page.locator("canvas.maplibregl-canvas")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "Recentrar mapa" })).toBeVisible();
 });
+
+test("chart info tooltip opens on hover", async ({ page }) => {
+  await page.goto("/evolucion");
+  await page.getByRole("button", { name: "Más información" }).first().hover();
+  await expect(page.getByText("Cierre de cada año según CAMMESA")).toBeVisible();
+});

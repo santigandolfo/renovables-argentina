@@ -13,7 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const stats = statsByProvince(plants, provinces);
 const top10 = [...stats].sort((a, b) => b.renewableMw - a.renewableMw).slice(0, 10);
-const withoutProvince = plants.filter((p) => p.province === null).length;
 
 export default async function ProvincesPage() {
   const t = await getTranslations("Provinces");
@@ -27,9 +26,7 @@ export default async function ProvincesPage() {
       <Section title={t("stackedTitle")}>
         <ProvinceStackedChart stats={top10} label={t("stackedTitle")} />
       </Section>
-      <p className="text-xs text-muted">
-        {t("excluded", { count: withoutProvince, missing: meta.plantsWithoutPower })}
-      </p>
+      <p className="text-xs text-muted">{t("excluded", { missing: meta.plantsWithoutPower })}</p>
     </div>
   );
 }

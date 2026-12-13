@@ -109,7 +109,7 @@ export default async function EvolutionPage() {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title={t("capacityTitle")} description={t("capacityDescription")}>
+        <Section title={t("capacityTitle")} info={t("capacityDescription")}>
           <StackedChart
             kind="bar"
             data={capacityData}
@@ -119,7 +119,7 @@ export default async function EvolutionPage() {
           />
         </Section>
 
-        <Section title={t("capacityShareTitle")} description={t("capacityShareDescription")}>
+        <Section title={t("capacityShareTitle")} info={t("capacityShareDescription")}>
           <ShareLineChart
             data={capacityShare}
             series={[{ key: "capacity", label: t("capacityShareTitle"), color: "#15803d" }]}
@@ -127,7 +127,7 @@ export default async function EvolutionPage() {
           />
         </Section>
 
-        <Section title={t("shareTitle")} description={t("shareDescription")}>
+        <Section title={t("shareTitle")} info={t("shareDescription")}>
           <ShareLineChart
             data={generationShare}
             series={[
@@ -139,7 +139,7 @@ export default async function EvolutionPage() {
           />
         </Section>
 
-        <Section title={t("generationTitle")} description={t("generationDescription")}>
+        <Section title={t("generationTitle")} info={t("generationDescription")}>
           <StackedChart
             kind="bar"
             data={generationData}
@@ -149,7 +149,7 @@ export default async function EvolutionPage() {
           />
         </Section>
 
-        <Section title={t("mixTitle")} description={t("mixDescription")}>
+        <Section title={t("mixTitle")} info={t("mixDescription")}>
           <StackedChart
             kind="bar"
             percent
@@ -160,7 +160,7 @@ export default async function EvolutionPage() {
           />
         </Section>
 
-        <Section title={t("pipelineTitle")} description={t("pipelineDescription")}>
+        <Section title={t("pipelineTitle")} info={t("pipelineDescription")}>
           <TechBars
             unit={tc("mw")}
             rows={pipeline.map((r) => ({

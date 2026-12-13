@@ -65,6 +65,12 @@ describe("normalizePlants", () => {
     });
   });
 
+  it("assigns Yacyretá, which the source leaves without province, to Corrientes", () => {
+    const resolveCtes = buildProvinceResolver([{ id: "18", name: "Corrientes" }]);
+    const [plant] = normalizePlants([{ ...row, nombre: "YACYRETA", provincia: "" }], resolveCtes);
+    expect(plant.province).toBe("18");
+  });
+
   it("keeps plants without reported power as null", () => {
     const [plant] = normalizePlants([{ ...row, potencia_instalada_mw: "" }], () => null);
     expect(plant.mw).toBeNull();
