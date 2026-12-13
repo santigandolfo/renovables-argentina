@@ -17,7 +17,7 @@
     "test:e2e": "playwright test",
     "data:fetch": "bun scripts/fetch-data.ts",
     "check": "bun run lint && bun run typecheck && bun run test",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install || true"
   },
   "dependencies": {
     "csv-parse": "^7.0.3",
