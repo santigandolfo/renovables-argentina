@@ -41,17 +41,32 @@ const IGN_PROVINCES_WFS =
 
 type CkanResource = { name: string; format: string; url: string };
 
-const getJson = async <T>(url: string): Promise<T> => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
-  return (await res.json()) as T;
+const MAX_ATTEMPTS = 5;
+const REQUEST_TIMEOUT_MS = 90_000;
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Government endpoints are flaky: retry network errors and 5xx/429 with exponential backoff. */
+const fetchOk = async (url: string): Promise<Response> => {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+      if (res.ok) return res;
+      lastError = new Error(`GET ${url} -> ${res.status}`);
+      if (res.status < 500 && res.status !== 429) break;
+    } catch (err) {
+      lastError = err;
+    }
+    if (attempt < MAX_ATTEMPTS) await sleep(2 ** attempt * 1000);
+  }
+  throw lastError;
 };
 
-const getText = async (url: string): Promise<string> => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
-  return res.text();
-};
+const getJson = async <T>(url: string): Promise<T> => (await fetchOk(url)).json() as Promise<T>;
+
+const getText = async (url: string): Promise<string> => (await fetchOk(url)).text();
+
+const packageCache = new Map<string, Promise<{ result: { resources: CkanResource[] } }>>();
 
 /** Finds a resource URL through the CKAN package API instead of hardcoding it. */
 const resolveResource = async (
@@ -60,7 +75,10 @@ const resolveResource = async (
   name: string,
   format = "CSV",
 ): Promise<{ url: string; datasetUrl: string }> => {
-  const pkg = await getJson<{ result: { resources: CkanResource[] } }>(`${api}?id=${packageId}`);
+  const key = `${api}?id=${packageId}`;
+  const request = packageCache.get(key) ?? getJson<{ result: { resources: CkanResource[] } }>(key);
+  packageCache.set(key, request);
+  const pkg = await request;
   const resource = pkg.result.resources.find(
     (r) => r.name === name && r.format.toUpperCase() === format,
   );
