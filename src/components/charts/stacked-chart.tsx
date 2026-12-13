@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { TechLegend } from "@/components/ui/tech-legend";
 import { TECH_COLOR, type TechKey } from "@/lib/technologies";
+import { ChartDataTable } from "./chart-data-table";
 import { ChartFrame } from "./chart-frame";
 import { tooltipStyle } from "./tooltip-style";
 
@@ -31,6 +32,7 @@ interface Props {
 
 export function StackedChart({ kind, data, techs, label, unit, percent, height = 320 }: Props) {
   const tt = useTranslations("Tech");
+  const tc = useTranslations("Common");
   const format = useFormatter();
 
   const fmt = (v: number) =>
@@ -87,6 +89,13 @@ export function StackedChart({ kind, data, techs, label, unit, percent, height =
           )}
         </ResponsiveContainer>
       </ChartFrame>
+      <ChartDataTable
+        columns={[tc("period"), ...techs.map((tech) => tt(tech))]}
+        rows={data.map((row) => [
+          String(row.x),
+          ...techs.map((tech) => (row[tech] === undefined ? "—" : fmt(row[tech]))),
+        ])}
+      />
     </div>
   );
 }

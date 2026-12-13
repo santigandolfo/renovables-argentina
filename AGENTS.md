@@ -78,6 +78,23 @@ are typed through `src/global.d.ts`.
   methodology on `/acerca`).
 - "Renewable" follows Ley 27.191: wind, solar, biomass, biogas and hydro up to 50 MW.
 
+## SEO, performance and agent access
+
+- Every page sets metadata through `pageMetadata()` (`src/lib/seo.ts`): canonical URL, Open Graph
+  and Twitter fields, and the social image. Pages that override `openGraph` must go through this
+  helper or they lose the image.
+- The home page carries JSON-LD (WebSite + Dataset); `sitemap.ts`, `robots.ts`, `manifest.ts` and
+  `opengraph-image.tsx` live in `src/app`.
+- Open data: `src/lib/api.ts` lists the public JSON endpoints (`/api/*`, CORS enabled); their
+  descriptions are in `messages/es.json` under `Api`. `/llms.txt` and the About page are generated
+  from the same list, so adding an endpoint means: route handler, entry in `API_ENDPOINTS`, message.
+- Charts always ship a collapsed data table (`ChartDataTable`) for screen readers and crawlers.
+- Heavy widgets that sit below the fold use `LazyMount`; maps are loaded with `next/dynamic`.
+- Lighthouse runs in CI (`lighthouserc.json`): accessibility, best practices and SEO must stay at 95+.
+  Check locally with `bunx lighthouse http://localhost:3000/ --only-categories=performance,accessibility,best-practices,seo`.
+- Province polygons come from the IGN and are simplified, so they are not the same lines as the
+  OpenStreetMap basemap; do not draw extra boundary lines over the basemap.
+
 ## Conventions
 
 - TypeScript strict; never use `as any`. Prefer typed alternatives over casts.

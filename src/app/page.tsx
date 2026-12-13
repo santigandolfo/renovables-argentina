@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { JsonLd } from "@/components/json-ld";
 import { KpiCard } from "@/components/ui/kpi-card";
+import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
+import { API_ENDPOINTS, apiDescription, apiUrl } from "@/lib/api";
+import { SITE_URL } from "@/lib/constants";
 import {
   latestOfficialCapacity,
   meta,
@@ -12,6 +18,7 @@ import {
   provinces,
 } from "@/lib/data";
 import { pipelineByTech, renewableMw, statsByProvince } from "@/lib/data/aggregate";
+import { pageMetadata } from "@/lib/seo";
 import { TECH_KEYS } from "@/lib/technologies";
 
 const { asOf, sourceId, byTech, totalMw: total } = latestOfficialCapacity;
@@ -25,7 +32,13 @@ const topProvinces = statsByProvince(plants, provinces)
   .sort((a, b) => b.renewableMw - a.renewableMw)
   .slice(0, 6);
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return pageMetadata({ description: t("description"), path: "/" });
+}
+
 export default function Home() {
+  const tm = useTranslations("Metadata");
   const t = useTranslations("Home");
   const tc = useTranslations("Common");
   const format = useFormatter();
@@ -42,12 +55,49 @@ export default function Home() {
     { href: "/evolucion", title: t("exploreEvolution"), text: t("exploreEvolutionText") },
   ];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: tm("title"),
+        url: SITE_URL,
+        inLanguage: "es-AR",
+        description: tm("description"),
+      },
+      {
+        "@type": "Dataset",
+        name: t("title"),
+        description: tm("description"),
+        url: SITE_URL,
+        inLanguage: "es-AR",
+        isAccessibleForFree: true,
+        spatialCoverage: "Argentina",
+        temporalCoverage: `${officialCapacity.entries[0].year}/${latestOfficialCapacity.year}`,
+        dateModified: meta.generatedAt,
+        keywords: [
+          "energía renovable",
+          "potencia instalada",
+          "Argentina",
+          "CAMMESA",
+          "almacenamiento",
+        ],
+        isBasedOn: meta.sources.map((source) => source.url),
+        distribution: API_ENDPOINTS.map((e) => ({
+          "@type": "DataDownload",
+          encodingFormat: "application/json",
+          contentUrl: apiUrl(e.path),
+          description: apiDescription(e.id),
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="space-y-8">
-      <header className="max-w-3xl">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("title")}</h1>
-        <p className="mt-3 text-lg text-muted-foreground">{t("subtitle")}</p>
-      </header>
+      <JsonLd data={jsonLd} />
+      <PageHeader title={t("title")} description={t("subtitle")} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard

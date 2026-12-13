@@ -122,7 +122,7 @@ const fetchProvinces = async () => {
   const raw = (await getJson(IGN_PROVINCES_WFS)) as GeoJSON.FeatureCollection;
   const features = raw.features.map((f) => {
     const props = f.properties as { in1: string; nam: string };
-    const simple = simplify(f, { tolerance: 0.02, highQuality: false });
+    const simple = simplify(f, { tolerance: 0.008, highQuality: false });
     const geometry = truncate(simple, { precision: 3 }).geometry;
     const name = props.nam.startsWith("Tierra del Fuego") ? "Tierra del Fuego" : props.nam;
     return {

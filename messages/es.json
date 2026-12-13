@@ -2,7 +2,8 @@
   "Metadata": {
     "title": "Renovables Argentina",
     "titleTemplate": "%s · Renovables Argentina",
-    "description": "Capacidad eléctrica instalada en Argentina, con foco en energías renovables: mapas, comparativas entre provincias y evolución histórica a partir de datos abiertos oficiales."
+    "description": "Capacidad eléctrica instalada en Argentina, con foco en energías renovables: mapas, comparativas entre provincias y evolución histórica a partir de datos abiertos oficiales.",
+    "shortTitle": "Renovables AR"
   },
   "Common": {
     "skipToContent": "Ir al contenido",
@@ -14,7 +15,10 @@
     "sources": "Fuentes",
     "notAvailable": "s/d",
     "resetMap": "Recentrar mapa",
-    "moreInfo": "Más información"
+    "moreInfo": "Más información",
+    "viewData": "Ver datos",
+    "period": "Período",
+    "province": "Provincia"
   },
   "Nav": {
     "label": "Navegación principal",
@@ -146,7 +150,11 @@
     "sourcesOpen": "Datos abiertos del Estado",
     "sourcesCapacity": "Potencia instalada (CAMMESA)",
     "sourcesGeneration": "Generación anual por tecnología (CAMMESA y Ambiente)",
-    "sourcesStorage": "Almacenamiento con baterías (BESS)"
+    "sourcesStorage": "Almacenamiento con baterías (BESS)",
+    "description": "Fuentes de datos, metodología y datos abiertos de Renovables Argentina: informes de CAMMESA, Secretaría de Energía, Secretaría de Ambiente e IGN.",
+    "apiTitle": "Datos abiertos (JSON)",
+    "apiText": "Los datos que alimentan el sitio están disponibles como JSON, con CORS habilitado, para personas, herramientas y agentes. También hay una guía en texto plano en /llms.txt.",
+    "methodology5": "Los límites provinciales del mapa comparativo son los oficiales del IGN, simplificados, y no los de OpenStreetMap; por eso pueden diferir levemente del mapa base, sobre todo al acercar."
   },
   "NotFound": {
     "title": "Página no encontrada",
@@ -196,5 +204,24 @@
     "colDistributor": "Distribuidora",
     "colExpected": "Habilitación prevista",
     "sourcesLink": "Fuentes y metodología en <link>Acerca de</link>."
+  },
+  "Api": {
+    "centrales": "Listado de centrales con tecnología, potencia, provincia y coordenadas (Secretaría de Energía).",
+    "potenciaInstalada": "Potencia instalada anual por tecnología en MW, con la fuente de cada dato (CAMMESA).",
+    "generacion": "Generación anual por tecnología en GWh, totales por grupo y mezcla renovable (CAMMESA y Secretaría de Ambiente).",
+    "almacenamiento": "Proyectos de almacenamiento con baterías (AlmaGBA y AlmaSADI): potencia, empresa, fechas y fuentes.",
+    "provincias": "Potencia instalada por provincia y tecnología en MW, calculada con el listado de centrales."
+  },
+  "Llms": {
+    "pages": "Páginas",
+    "data": "Datos abiertos (JSON, CORS habilitado)",
+    "index": "Índice de los endpoints.",
+    "notes": "Notas sobre los datos",
+    "note1": "- Renovable según la Ley 27.191: eólica, solar, biomasa, biogás e hidro de hasta 50 MW; la hidro mayor y la nuclear no cuentan.",
+    "note2": "- Los totales de potencia son de CAMMESA; las series se cargan a mano desde informes. No hay datos de 2023 en un formato legible y las estimaciones están marcadas en cada dataset.",
+    "note3": "- El listado de centrales refleja el parque hasta aproximadamente 2021-2022, por eso suma menos que el total oficial.",
+    "sources": "Fuentes",
+    "code": "Código",
+    "codeText": "Repositorio público con el código, los datos y la guía para contribuir."
   }
 }

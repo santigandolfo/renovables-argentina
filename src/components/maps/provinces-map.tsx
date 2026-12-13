@@ -70,6 +70,7 @@ export default function ProvincesMap({
         fitBoundsOptions: { padding: ARGENTINA_VIEW.padding },
       }}
       mapStyle={BASEMAP_STYLE[scheme]}
+      maxZoom={7}
       interactiveLayerIds={["provinces-fill"]}
       cursor="pointer"
       dragRotate={false}
