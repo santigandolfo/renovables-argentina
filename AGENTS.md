@@ -68,6 +68,8 @@ are typed through `src/global.d.ts`.
 - Datasets are validated with zod both when written and when loaded. When adding a dataset:
   schema in `src/lib/data/schemas.ts` → pure normalizer in `scripts/lib/normalize.ts` (+ unit
   test) → wiring in `scripts/fetch-data.ts` → loader in `src/lib/data/index.ts`.
+- `bun run data:fetch` must run from Argentina-friendly network access; the government APIs
+  often fail from CI/datacenter IPs, so do not add a scheduled CI job for it.
 - Never invent or interpolate numbers. If a source lacks data, say so in the UI (see the
   methodology on `/acerca`).
 - "Renewable" follows Ley 27.191: wind, solar, biomass, biogas and hydro up to 50 MW.

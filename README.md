@@ -45,9 +45,11 @@ service, normalized, validated with zod and committed as JSON in `src/data/gener
 bun run data:fetch
 ```
 
-A scheduled GitHub Action (`.github/workflows/data-refresh.yml`) runs this weekly and opens a PR
-when the data changes. Sources and caveats (e.g. CAMMESA history ends in Feb 2020) are listed on
-the `/acerca` page.
+Run it from a connection in Argentina and open a PR with the diff: the government CKAN APIs
+(datos.gob.ar, datos.energia.gob.ar) are slow or unreachable from foreign datacenter IPs such as
+GitHub-hosted runners, so the refresh is intentionally not automated in CI. The script retries
+flaky requests, validates everything with zod and only touches files whose content changed.
+Sources and caveats (e.g. CAMMESA history ends in Feb 2020) are listed on the `/acerca` page.
 
 ## Contributing
 
