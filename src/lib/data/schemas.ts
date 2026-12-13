@@ -73,6 +73,14 @@ export const provinceCollectionSchema = z.object({
   ),
 });
 
+/** Hand-curated year-end capacity from CAMMESA annual reports (no open dataset after 2020). */
+export const officialCapacitySchema = z.object({
+  source: z.object({ name: z.string(), url: z.string() }),
+  years: z
+    .array(z.object({ year: z.number().int(), totalMw: z.number(), byTech: byTechSchema }))
+    .min(1),
+});
+
 export const metaSchema = z.object({
   generatedAt: z.string(),
   sources: z.array(z.object({ id: z.string(), name: z.string(), url: z.string() })),
@@ -87,4 +95,5 @@ export type GenerationYear = z.infer<typeof generationYearSchema>;
 export type OfficialGeneration = z.infer<typeof officialGenerationSchema>;
 export type RenewableMix = z.infer<typeof renewableMixSchema>;
 export type ProvinceCollection = z.infer<typeof provinceCollectionSchema>;
+export type OfficialCapacity = z.infer<typeof officialCapacitySchema>;
 export type Meta = z.infer<typeof metaSchema>;

@@ -49,7 +49,9 @@ Run it from a connection in Argentina and open a PR with the diff: the governmen
 (datos.gob.ar, datos.energia.gob.ar) are slow or unreachable from foreign datacenter IPs such as
 GitHub-hosted runners, so the refresh is intentionally not automated in CI. The script retries
 flaky requests, validates everything with zod and only touches files whose content changed.
-Sources and caveats (e.g. CAMMESA history ends in Feb 2020) are listed on the `/acerca` page.
+Headline capacity comes from CAMMESA's annual report and is curated by hand in
+`src/data/curated/`, because the open CAMMESA datasets are stale. Sources and caveats (e.g.
+CAMMESA history ends in Feb 2020) are listed on the `/acerca` page.
 
 ## Contributing
 

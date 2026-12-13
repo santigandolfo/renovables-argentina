@@ -1,4 +1,5 @@
 import "server-only";
+import officialCapacityJson from "@/data/curated/cammesa-annual-capacity.json";
 import capacityHistoryJson from "@/data/generated/capacity-history.json";
 import generationHistoryJson from "@/data/generated/generation-history.json";
 import metaJson from "@/data/generated/meta.json";
@@ -11,6 +12,7 @@ import {
   capacityHistorySchema,
   generationYearSchema,
   metaSchema,
+  officialCapacitySchema,
   officialGenerationSchema,
   plantSchema,
   projectSchema,
@@ -27,3 +29,7 @@ export const generationHistory = generationYearSchema.array().parse(generationHi
 export const officialGeneration = officialGenerationSchema.array().parse(officialGenerationJson);
 export const renewableMix = renewableMixSchema.parse(renewableMixJson);
 export const meta = metaSchema.parse(metaJson);
+
+/** Year-end capacity from CAMMESA annual reports; the latest entry drives the headline figures. */
+export const officialCapacity = officialCapacitySchema.parse(officialCapacityJson);
+export const latestOfficialCapacity = officialCapacity.years[officialCapacity.years.length - 1];
