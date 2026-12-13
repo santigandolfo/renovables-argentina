@@ -1,0 +1,99 @@
+bun.lock
+  s_f673e017bde59d::t_49a0d8bf55f492 8,10,594-595,600-601
+e2e/mobile.spec.ts
+  s_f673e017bde59d::t_7dac6ab8fe2176 21-35
+e2e/smoke.spec.ts
+  s_f673e017bde59d::t_28e7ca2c182e52 58-64
+messages/es.json
+  s_f673e017bde59d::t_e41d94413e3154 26-28,90-91
+package.json
+  s_f673e017bde59d::t_cf2af8dac78bb4 23,25
+src/app/acerca/page.tsx
+  s_f673e017bde59d::t_16b686c1505089 25,36,57
+src/app/almacenamiento/page.tsx
+  s_f673e017bde59d::t_d9ebe3b0238544 9-16,43-44,122,134-157
+src/app/error.tsx
+  s_f673e017bde59d::t_daaafbb56225ef 4,11-12,14
+src/app/evolucion/page.tsx
+  s_f673e017bde59d::t_752c1e5bdbd28e 108
+src/app/globals.css
+  s_f673e017bde59d::t_795822336adcf4 7-8,11-23,30-31,34-45,52-59,61,64-71,83,91-92
+src/app/layout.tsx
+  s_f673e017bde59d::t_287d923c913be7 48
+src/app/mapa/page.tsx
+  s_f673e017bde59d::t_737b1300e36a80 56,58
+src/app/not-found.tsx
+  s_f673e017bde59d::t_37ee7a29d2c8a8 9
+src/app/page.tsx
+  s_f673e017bde59d::t_1851abbb3cb05f 49,94,100,119,122,128
+src/app/provincias/page.tsx
+  s_f673e017bde59d::t_187093de0ffdb4 23,29-31
+src/components/charts/province-stacked-chart.tsx
+  s_f673e017bde59d::t_07bb80e00ddbb8 42
+src/components/charts/tooltip-style.ts
+  s_f673e017bde59d::t_3e200220d0ba09 2
+src/components/layout/footer.tsx
+  s_f673e017bde59d::t_e561f98d94a261 10
+src/components/layout/header.tsx
+  s_f673e017bde59d::t_b7408db6f22d90 3,9-10,15-16
+src/components/layout/mobile-nav.tsx
+  s_f673e017bde59d::t_19bd10f07590f4 1-39
+src/components/layout/nav-links.tsx
+  s_f673e017bde59d::t_daa79212733019 6,8,17-25,30-32,38,40-44
+src/components/maps/argentina-style.ts
+  s_f673e017bde59d::t_5778bbcc901533 1-14
+src/components/maps/bess-map.tsx
+  s_f673e017bde59d::t_994c1d846f9ce7 93,98
+src/components/maps/bounds.ts
+  s_f673e017bde59d::t_21ed5db72243b3 4-11
+src/components/maps/map-reset-button.tsx
+  s_f673e017bde59d::t_43386f6f0362de 5,15,19,21-22,24,27
+src/components/maps/plants-explorer.tsx
+  s_f673e017bde59d::t_82b2efb327a314 3,7-18,29-94,100,102,124-131,134-137,139-158,160,162
+src/components/maps/plants-map.tsx
+  s_f673e017bde59d::t_31ea39efb68340 9,12,70,72,81,97-98,100-101,104,121-135,172
+src/components/maps/provinces-explorer.tsx
+  s_f673e017bde59d::t_1498179bb8a6d0 6-13,37-42,62-74,89,95,100,106,112,116,128,134,149,152,156
+src/components/maps/provinces-map.tsx
+  s_f673e017bde59d::t_39286e017f1b1b 5,10-11,66,71-72,85
+src/components/ui/bar-list.tsx
+  s_f673e017bde59d::t_7096d4d41583aa 18
+src/components/ui/button.tsx
+  s_f673e017bde59d::t_336afa25185676 1-61
+src/components/ui/checkbox.tsx
+  s_f673e017bde59d::t_118c510874d044 1-28
+src/components/ui/info-tip.tsx
+  s_f673e017bde59d::t_e33eb963457bab 37
+src/components/ui/kpi-card.tsx
+  s_f673e017bde59d::t_dffe7962e4828c 3-4,6
+src/components/ui/label.tsx
+  s_f673e017bde59d::t_c2ee0101c73bb3 1-20
+src/components/ui/section.tsx
+  s_f673e017bde59d::t_b1edbbae4aabfd 22,27
+src/components/ui/select.tsx
+  s_f673e017bde59d::t_635725ce3513ea 1-174
+src/components/ui/sheet.tsx
+  s_f673e017bde59d::t_fbf0b3b9e9edce 1-133
+src/components/ui/table.tsx
+  s_f673e017bde59d::t_0ffe50d486e08e 1-91
+src/components/ui/tech-bars.tsx
+  s_f673e017bde59d::t_886dfa3e5da37f 23
+src/components/ui/tech-legend.tsx
+  s_f673e017bde59d::t_70ee7b3013df16 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5899ce74562688746fc1580ace0f4a0e8d1c0413",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
