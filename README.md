@@ -26,7 +26,7 @@ GitHub Actions · Vercel.
 
 ## Getting started
 
-Requirements: [bun](https://bun.sh) ≥ 1.1 and Node.js ≥ 20.9 (Next.js requirement).
+Requirements: [bun](https://bun.sh) ≥ 1.1 and Node.js ≥ 22.12 (see `.nvmrc`).
 
 ```bash
 bun install
