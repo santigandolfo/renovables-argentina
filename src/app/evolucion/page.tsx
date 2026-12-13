@@ -105,7 +105,7 @@ export default async function EvolutionPage() {
     <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="mt-1 max-w-3xl text-muted">{t("description")}</p>
+        <p className="mt-1 max-w-3xl text-muted-foreground">{t("description")}</p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">

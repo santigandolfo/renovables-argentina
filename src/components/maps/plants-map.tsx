@@ -6,16 +6,13 @@ import type { ExpressionSpecification } from "maplibre-gl";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import MapGL, { Layer, NavigationControl, Popup, Source } from "react-map-gl/maplibre";
+import type { ProvinceCollection } from "@/lib/data/schemas";
 import { TECH_COLOR, type TechKey } from "@/lib/technologies";
 import { useColorScheme } from "@/lib/use-color-scheme";
+import { argentinaStyle } from "./argentina-style";
 import { ARGENTINA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 import type { MapPlant, MapProject } from "./types";
-
-const STYLES = {
-  light: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-  dark: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
-};
 
 const colorExpression: ExpressionSpecification = [
   "match",
@@ -70,7 +67,9 @@ const toCollection = (
 export default function PlantsMap({
   plants,
   projects,
+  provinces,
 }: {
+  provinces: ProvinceCollection;
   plants: MapPlant[];
   projects: MapProject[];
 }) {
@@ -79,6 +78,7 @@ export default function PlantsMap({
   const tc = useTranslations("Common");
   const format = useFormatter();
   const scheme = useColorScheme();
+  const mapStyle = useMemo(() => argentinaStyle(scheme), [scheme]);
   const [selected, setSelected] = useState<Selected | null>(null);
 
   const plantData = useMemo(() => toCollection("plant", plants), [plants]);
@@ -94,14 +94,14 @@ export default function PlantsMap({
   return (
     <MapGL
       initialViewState={{
-        longitude: ARGENTINA_VIEW.center[0],
-        latitude: ARGENTINA_VIEW.center[1],
-        zoom: ARGENTINA_VIEW.zoom,
+        bounds: ARGENTINA_VIEW.bounds,
+        fitBoundsOptions: { padding: ARGENTINA_VIEW.padding },
       }}
-      mapStyle={STYLES[scheme]}
+      mapStyle={mapStyle}
+      maxZoom={10}
       interactiveLayerIds={["plants", "projects"]}
       cursor="pointer"
-      attributionControl={{ compact: true }}
+      attributionControl={false}
       onClick={(e) => {
         const feature = e.features?.[0];
         if (!feature) return setSelected(null);
@@ -118,6 +118,21 @@ export default function PlantsMap({
     >
       <NavigationControl position="top-right" showCompass={false} />
       <MapResetButton view={ARGENTINA_VIEW} />
+      <Source id="provinces" type="geojson" data={provinces}>
+        <Layer
+          id="provinces-fill"
+          type="fill"
+          paint={{ "fill-color": scheme === "dark" ? "#292524" : "#ffffff" }}
+        />
+        <Layer
+          id="provinces-line"
+          type="line"
+          paint={{
+            "line-color": scheme === "dark" ? "#57534e" : "#d6d3d1",
+            "line-width": 1,
+          }}
+        />
+      </Source>
       <Source id="plants" type="geojson" data={plantData}>
         <Layer
           id="plants"
@@ -154,7 +169,7 @@ export default function PlantsMap({
         >
           <div className="space-y-1 text-sm">
             <p className="font-semibold">{selected.item.name}</p>
-            <p className="text-muted">
+            <p className="text-muted-foreground">
               {selected.kind === "plant" ? t("plant") : t("project")} · {tt(selected.item.tech)}
             </p>
             <p>

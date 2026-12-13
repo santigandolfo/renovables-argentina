@@ -46,7 +46,7 @@ export default function Home() {
     <div className="space-y-8">
       <header className="max-w-3xl">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("title")}</h1>
-        <p className="mt-3 text-lg text-muted">{t("subtitle")}</p>
+        <p className="mt-3 text-lg text-muted-foreground">{t("subtitle")}</p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -91,13 +91,13 @@ export default function Home() {
               <li key={p.id}>
                 <div className="flex justify-between text-sm">
                   <span>{p.name}</span>
-                  <span className="tabular-nums text-muted">
+                  <span className="tabular-nums text-muted-foreground">
                     {int(p.renewableMw)} {tc("mw")}
                   </span>
                 </div>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-border">
                   <div
-                    className="h-full rounded-full bg-accent"
+                    className="h-full rounded-full bg-primary"
                     style={{ width: `${(p.renewableMw / topProvinces[0].renewableMw) * 100}%` }}
                   />
                 </div>
@@ -116,16 +116,16 @@ export default function Home() {
             <Link
               key={card.href}
               href={card.href}
-              className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent"
+              className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"
             >
               <h3 className="font-medium">{card.title} →</h3>
-              <p className="mt-1 text-sm text-muted">{card.text}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{card.text}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      <p className="text-xs text-muted">
+      <p className="text-xs text-muted-foreground">
         {t("dataNote", { count: meta.plantsWithoutPower })}{" "}
         <a className="underline hover:text-foreground" href={totalsSource?.url}>
           {totalsSource?.name}

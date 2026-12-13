@@ -39,7 +39,7 @@ export function ProvinceStackedChart({ stats, label }: { stats: ProvinceStat[]; 
                 tt(name as (typeof RENEWABLE_TECHS)[number]),
               ]}
               contentStyle={{
-                background: "var(--surface)",
+                background: "var(--card)",
                 border: "1px solid var(--border)",
                 borderRadius: 8,
               }}

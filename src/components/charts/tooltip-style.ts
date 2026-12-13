@@ -1,5 +1,5 @@
 export const tooltipStyle = {
-  background: "var(--surface)",
+  background: "var(--card)",
   border: "1px solid var(--border)",
   borderRadius: 8,
 } as const;

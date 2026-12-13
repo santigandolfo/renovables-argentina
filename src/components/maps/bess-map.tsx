@@ -90,12 +90,12 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
         >
           <div className="space-y-1 text-sm">
             <p className="font-semibold">{selected.name}</p>
-            <p className="text-muted">{selected.company}</p>
+            <p className="text-muted-foreground">{selected.company}</p>
             <p>
               {format.number(selected.mw)} MW
               {selected.mwh ? ` · ${format.number(selected.mwh)} MWh` : ""}
             </p>
-            <p className="text-muted">{t("approximate")}</p>
+            <p className="text-muted-foreground">{t("approximate")}</p>
           </div>
         </Popup>
       ) : null}

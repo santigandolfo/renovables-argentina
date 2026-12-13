@@ -20,13 +20,15 @@ export default async function ProvincesPage() {
     <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="mt-1 text-muted">{t("description")}</p>
+        <p className="mt-1 text-muted-foreground">{t("description")}</p>
       </header>
       <ProvincesExplorer stats={stats} geojson={provinces} />
       <Section title={t("stackedTitle")}>
         <ProvinceStackedChart stats={top10} label={t("stackedTitle")} />
       </Section>
-      <p className="text-xs text-muted">{t("excluded", { missing: meta.plantsWithoutPower })}</p>
+      <p className="text-xs text-muted-foreground">
+        {t("excluded", { missing: meta.plantsWithoutPower })}
+      </p>
     </div>
   );
 }

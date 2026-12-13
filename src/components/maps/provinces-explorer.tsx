@@ -3,6 +3,14 @@
 import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { TechBars } from "@/components/ui/tech-bars";
 import type { ProvinceStat } from "@/lib/data/aggregate";
 import type { ProvinceCollection } from "@/lib/data/schemas";
@@ -26,6 +34,12 @@ export function ProvincesExplorer({
   const t = useTranslations("Provinces");
   const tc = useTranslations("Common");
   const format = useFormatter();
+  const metricLabel = (m: Metric) =>
+    ({
+      renewableMw: t("metricRenewableMw"),
+      renewableShare: t("metricRenewableShare"),
+      totalMw: t("metricTotalMw"),
+    })[m];
   const [metric, setMetric] = useState<Metric>("renewableMw");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -45,21 +59,19 @@ export function ProvincesExplorer({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor="metric" className="text-sm font-medium">
-          {t("metric")}
-        </label>
-        <select
-          id="metric"
-          value={metric}
-          onChange={(e) => setMetric(e.target.value as Metric)}
-          className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
-        >
-          {METRICS.map((m) => (
-            <option key={m} value={m}>
-              {t(`metric${m[0].toUpperCase()}${m.slice(1)}` as "metricRenewableMw")}
-            </option>
-          ))}
-        </select>
+        <Label htmlFor="metric">{t("metric")}</Label>
+        <Select value={metric} onValueChange={(v) => setMetric(v as Metric)}>
+          <SelectTrigger id="metric" className="w-64 max-w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {METRICS.map((m) => (
+              <SelectItem key={m} value={m}>
+                {metricLabel(m)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
@@ -74,34 +86,34 @@ export function ProvincesExplorer({
         </div>
 
         <aside className="space-y-4">
-          <section className="rounded-xl border border-border bg-surface p-4" aria-live="polite">
+          <section className="rounded-xl border border-border bg-card p-4" aria-live="polite">
             <h2 className="text-sm font-semibold">{t("detail")}</h2>
             {selected ? (
               <div className="mt-3 space-y-3">
                 <p className="text-lg font-semibold">{selected.name}</p>
                 {selected.totalMw === 0 ? (
-                  <p className="text-sm text-muted">{t("none")}</p>
+                  <p className="text-sm text-muted-foreground">{t("none")}</p>
                 ) : (
                   <>
                     <dl className="grid grid-cols-3 gap-2 text-sm">
                       <div>
-                        <dt className="text-muted">{t("renewable")}</dt>
+                        <dt className="text-muted-foreground">{t("renewable")}</dt>
                         <dd className="tabular-nums">
                           {int(selected.renewableMw)} {tc("mw")}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-muted">{t("total")}</dt>
+                        <dt className="text-muted-foreground">{t("total")}</dt>
                         <dd className="tabular-nums">
                           {int(selected.totalMw)} {tc("mw")}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-muted">{t("share")}</dt>
+                        <dt className="text-muted-foreground">{t("share")}</dt>
                         <dd className="tabular-nums">{pct(selected.renewableShare)}</dd>
                       </div>
                     </dl>
-                    <p className="text-xs font-medium text-muted">{t("breakdown")}</p>
+                    <p className="text-xs font-medium text-muted-foreground">{t("breakdown")}</p>
                     <TechBars
                       unit={tc("mw")}
                       rows={TECH_KEYS.filter((k) => selected.byTech[k] > 0).map((tech) => ({
@@ -113,13 +125,13 @@ export function ProvincesExplorer({
                 )}
               </div>
             ) : (
-              <p className="mt-2 text-sm text-muted">{t("selectPrompt")}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{t("selectPrompt")}</p>
             )}
           </section>
         </aside>
       </div>
 
-      <section className="rounded-xl border border-border bg-surface p-4">
+      <section className="rounded-xl border border-border bg-card p-4">
         <h2 className="mb-3 text-sm font-semibold">{t("ranking")}</h2>
         <ol className="grid gap-x-8 gap-y-2 md:grid-cols-2">
           {ranked.map((s, i) => (
@@ -134,14 +146,14 @@ export function ProvincesExplorer({
               >
                 <span className="flex justify-between gap-2 text-sm">
                   <span>
-                    <span className="mr-2 tabular-nums text-muted">{i + 1}.</span>
+                    <span className="mr-2 tabular-nums text-muted-foreground">{i + 1}.</span>
                     {s.name}
                   </span>
-                  <span className="tabular-nums text-muted">{show(s)}</span>
+                  <span className="tabular-nums text-muted-foreground">{show(s)}</span>
                 </span>
                 <span className="mt-1 block h-2 overflow-hidden rounded-full bg-border">
                   <span
-                    className="block h-full rounded-full bg-accent"
+                    className="block h-full rounded-full bg-primary"
                     style={{ width: `${(s[metric] / maxValue) * 100}%` }}
                   />
                 </span>

@@ -23,7 +23,9 @@
     "provinces": "Provincias",
     "evolution": "Evolución",
     "about": "Acerca de",
-    "storage": "Almacenamiento"
+    "storage": "Almacenamiento",
+    "menu": "Menú",
+    "menuDescription": "Navegación entre las secciones del sitio"
   },
   "Tech": {
     "wind": "Eólica",
@@ -85,7 +87,8 @@
     "status_completed": "Finalizado",
     "status_not_started": "No iniciado",
     "status_unknown": "Sin información",
-    "basemap": "Mapa base © OpenStreetMap contributors © CARTO"
+    "basemap": "Límites provinciales © Instituto Geográfico Nacional",
+    "filtersDescription": "Elegí qué tecnologías mostrar en el mapa"
   },
   "Provinces": {
     "title": "Comparativa por provincia",

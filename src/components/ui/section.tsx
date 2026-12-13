@@ -19,12 +19,12 @@ export function Section({
 }) {
   const t = useTranslations("Common");
   return (
-    <section className="rounded-xl border border-border bg-surface p-5">
+    <section className="rounded-xl border border-border bg-card p-5">
       <div className="flex items-start gap-1.5">
         <h2 className="text-lg font-semibold">{title}</h2>
         {info ? <InfoTip label={t("moreInfo")}>{info}</InfoTip> : null}
       </div>
-      {description ? <p className="mt-1 text-sm text-muted">{description}</p> : null}
+      {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
       <div className="mt-4">{children}</div>
     </section>
   );

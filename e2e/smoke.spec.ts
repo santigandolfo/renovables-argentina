@@ -55,3 +55,10 @@ test("chart info tooltip opens on hover", async ({ page }) => {
   await page.getByRole("button", { name: "Más información" }).first().hover();
   await expect(page.getByText("Cierre de cada año según CAMMESA")).toBeVisible();
 });
+
+test("province metric select changes the ranking", async ({ page }) => {
+  await page.goto("/provincias");
+  await page.getByRole("combobox").click();
+  await page.getByRole("option", { name: "Participación renovable (%)" }).click();
+  await expect(page.getByRole("combobox")).toContainText("Participación renovable");
+});
