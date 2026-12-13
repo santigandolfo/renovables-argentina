@@ -2,12 +2,13 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./maplibre-setup";
-import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification } from "maplibre-gl";
 import { useMemo } from "react";
 import MapGL, { Layer, Source } from "react-map-gl/maplibre";
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { useColorScheme } from "@/lib/use-color-scheme";
-import { PROVINCES_VIEW } from "./bounds";
+import { argentinaStyle } from "./argentina-style";
+import { ARGENTINA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 
 const RAMP_LIGHT = ["#dcefe0", "#8fd19e", "#3aa564", "#14663a"];
@@ -29,7 +30,6 @@ export default function ProvincesMap({
 }) {
   const scheme = useColorScheme();
   const ramp = scheme === "dark" ? RAMP_DARK : RAMP_LIGHT;
-  const background = scheme === "dark" ? "#1a2024" : "#e8eef2";
 
   const data = useMemo(
     () => ({
@@ -63,20 +63,13 @@ export default function ProvincesMap({
     ],
   ];
 
-  const mapStyle = useMemo<StyleSpecification>(
-    () => ({
-      version: 8,
-      sources: {},
-      layers: [{ id: "bg", type: "background", paint: { "background-color": background } }],
-    }),
-    [background],
-  );
+  const mapStyle = useMemo(() => argentinaStyle(scheme), [scheme]);
 
   return (
     <MapGL
       initialViewState={{
-        bounds: PROVINCES_VIEW.bounds,
-        fitBoundsOptions: { padding: PROVINCES_VIEW.padding },
+        bounds: ARGENTINA_VIEW.bounds,
+        fitBoundsOptions: { padding: ARGENTINA_VIEW.padding },
       }}
       mapStyle={mapStyle}
       interactiveLayerIds={["provinces-fill"]}
@@ -89,7 +82,7 @@ export default function ProvincesMap({
         onSelect(typeof id === "string" ? id : null);
       }}
     >
-      <MapResetButton view={PROVINCES_VIEW} />
+      <MapResetButton view={ARGENTINA_VIEW} />
       <Source id="provinces" type="geojson" data={data}>
         <Layer id="provinces-fill" type="fill" paint={{ "fill-color": fillColor }} />
         <Layer

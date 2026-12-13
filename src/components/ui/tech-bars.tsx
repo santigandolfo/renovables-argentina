@@ -20,7 +20,7 @@ export function TechBars({ rows, unit }: { rows: TechBarRow[]; unit: string }) {
         <li key={row.tech}>
           <div className="flex items-baseline justify-between gap-2 text-sm">
             <span>{t(row.tech)}</span>
-            <span className="tabular-nums text-muted">
+            <span className="tabular-nums text-muted-foreground">
               {row.label ?? `${format.number(row.value, { maximumFractionDigits: 0 })} ${unit}`}
             </span>
           </div>

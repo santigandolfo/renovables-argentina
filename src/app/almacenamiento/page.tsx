@@ -6,6 +6,14 @@ import { BessMapLoader } from "@/components/maps/bess-map-loader";
 import { BarList } from "@/components/ui/bar-list";
 import { KpiCard } from "@/components/ui/kpi-card";
 import { Section } from "@/components/ui/section";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { bess } from "@/lib/data";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,8 +40,8 @@ export default async function StoragePage() {
     <div className="space-y-6">
       <header className="max-w-3xl">
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="mt-1 text-muted">{t("description")}</p>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-muted-foreground">{t("description")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">
           {t.rich("sourcesLink", {
             link: (chunks) => (
               <Link
@@ -111,7 +119,7 @@ export default async function StoragePage() {
               color: "#64748b",
             }))}
           />
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-3 text-xs text-muted-foreground">
             {t("sadiCompanies", {
               list: bess.sadiCompanies.map((c) => `${c.company} (${c.projects})`).join(", "),
             })}
@@ -123,32 +131,30 @@ export default async function StoragePage() {
         title={t("tableTitle")}
         info={`${t("tableDescription")} ${t("tableNote", { named: n(gba?.namedMw ?? 0), total: n(gba?.awardedMw ?? 0) })}`}
       >
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="text-muted">
-              <tr className="border-b border-border">
-                <th className="py-2 pr-4 font-medium">{t("colProject")}</th>
-                <th className="py-2 pr-4 font-medium">{t("colCompany")}</th>
-                <th className="py-2 pr-4 text-right font-medium">MW</th>
-                <th className="py-2 pr-4 text-right font-medium">MWh</th>
-                <th className="py-2 pr-4 font-medium">{t("colDistributor")}</th>
-                <th className="py-2 font-medium">{t("colExpected")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {gbaProjects.map((p) => (
-                <tr key={p.id} className="border-b border-border/60">
-                  <td className="py-2 pr-4">{p.name}</td>
-                  <td className="py-2 pr-4">{p.company}</td>
-                  <td className="py-2 pr-4 text-right tabular-nums">{n(p.mw)}</td>
-                  <td className="py-2 pr-4 text-right tabular-nums">{p.mwh ? n(p.mwh) : "—"}</td>
-                  <td className="py-2 pr-4">{p.distributor ?? "—"}</td>
-                  <td className="py-2">{p.expected}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t("colProject")}</TableHead>
+              <TableHead>{t("colCompany")}</TableHead>
+              <TableHead className="text-right">MW</TableHead>
+              <TableHead className="text-right">MWh</TableHead>
+              <TableHead>{t("colDistributor")}</TableHead>
+              <TableHead>{t("colExpected")}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {gbaProjects.map((p) => (
+              <TableRow key={p.id}>
+                <TableCell className="font-medium">{p.name}</TableCell>
+                <TableCell>{p.company}</TableCell>
+                <TableCell className="text-right tabular-nums">{n(p.mw)}</TableCell>
+                <TableCell className="text-right tabular-nums">{p.mwh ? n(p.mwh) : "—"}</TableCell>
+                <TableCell>{p.distributor ?? "—"}</TableCell>
+                <TableCell>{p.expected}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </Section>
     </div>
   );

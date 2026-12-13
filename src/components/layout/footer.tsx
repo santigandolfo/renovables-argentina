@@ -7,7 +7,7 @@ export function Footer() {
   const format = useFormatter();
 
   return (
-    <footer className="border-t border-border bg-surface text-sm text-muted">
+    <footer className="border-t border-border bg-card text-sm text-muted-foreground">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-6">
         <p>{t("data")}</p>
         <p>

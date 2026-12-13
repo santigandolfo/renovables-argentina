@@ -15,7 +15,7 @@ export function BarList({ rows }: { rows: BarListRow[] }) {
         <li key={row.label}>
           <div className="flex items-baseline justify-between gap-2 text-sm">
             <span>{row.label}</span>
-            <span className="tabular-nums text-muted">{row.display}</span>
+            <span className="tabular-nums text-muted-foreground">{row.display}</span>
           </div>
           <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-border">
             <div

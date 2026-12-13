@@ -34,7 +34,7 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
             hovering.current = false;
             setOpen(false);
           }}
-          className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
         >
           <Info className="size-4" aria-hidden="true" />
         </button>

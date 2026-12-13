@@ -22,7 +22,7 @@ export default async function AboutPage() {
     <div className="max-w-3xl space-y-6">
       <header>
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
-        <p className="mt-2 text-muted">{t("intro")}</p>
+        <p className="mt-2 text-muted-foreground">{t("intro")}</p>
       </header>
 
       <Section title={t("sourcesTitle")} description={t("sourcesText")}>
@@ -33,7 +33,7 @@ export default async function AboutPage() {
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                 {group.sources.map((s) => (
                   <li key={s.id}>
-                    <a className="underline hover:text-accent" href={s.url}>
+                    <a className="underline hover:text-primary" href={s.url}>
                       {s.name}
                     </a>
                   </li>
@@ -54,7 +54,7 @@ export default async function AboutPage() {
       </Section>
 
       <Section title={t("contributeTitle")} description={t("contributeText")}>
-        <a className="text-sm underline hover:text-accent" href={REPO_URL}>
+        <a className="text-sm underline hover:text-primary" href={REPO_URL}>
           {t("repo")}
         </a>
       </Section>

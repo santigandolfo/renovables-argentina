@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
 
-const LINKS = [
+export const NAV_LINKS = [
   { href: "/", key: "home" },
   { href: "/mapa", key: "map" },
   { href: "/provincias", key: "provinces" },
@@ -13,23 +14,34 @@ const LINKS = [
   { href: "/acerca", key: "about" },
 ] as const;
 
-export function NavLinks() {
+export function NavLinks({
+  className,
+  orientation = "horizontal",
+  onNavigate,
+}: {
+  className?: string;
+  orientation?: "horizontal" | "vertical";
+  onNavigate?: () => void;
+}) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
 
   return (
-    <nav aria-label={t("label")}>
-      <ul className="flex flex-wrap gap-1 text-sm">
-        {LINKS.map(({ href, key }) => {
+    <nav aria-label={t("label")} className={className}>
+      <ul className={cn("flex gap-1 text-sm", orientation === "vertical" && "flex-col text-base")}>
+        {NAV_LINKS.map(({ href, key }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (
             <li key={href}>
               <Link
                 href={href}
+                onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 transition-colors hover:bg-border ${
-                  active ? "bg-border font-medium" : "text-muted"
-                }`}
+                className={cn(
+                  "block rounded-md px-3 py-1.5 transition-colors hover:bg-accent",
+                  orientation === "vertical" && "py-2.5",
+                  active ? "bg-accent font-medium" : "text-muted-foreground",
+                )}
               >
                 {t(key)}
               </Link>
