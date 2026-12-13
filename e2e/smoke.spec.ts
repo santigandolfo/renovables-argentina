@@ -36,3 +36,10 @@ test("unknown routes show the localized 404", async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByText("Página no encontrada")).toBeVisible();
 });
+
+test("storage page shows BESS figures, a map and the project table", async ({ page }) => {
+  await page.goto("/almacenamiento");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Almacenamiento");
+  await expect(page.getByRole("table")).toContainText("BESS Nuevo Puerto");
+  await expect(page.locator("canvas.maplibregl-canvas")).toBeVisible({ timeout: 20_000 });
+});

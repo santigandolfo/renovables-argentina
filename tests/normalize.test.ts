@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildCapacityHistory,
   buildProvinceResolver,
   normalizePlants,
   normalizeProjects,
@@ -92,34 +91,6 @@ describe("normalizeProjects", () => {
     const [a, b] = normalizeProjects(rows, () => null);
     expect(a).toMatchObject({ tech: "solar", status: "under_construction", mw: 5 });
     expect(b).toMatchObject({ tech: "biogas", status: "unknown", mw: null });
-  });
-});
-
-describe("buildCapacityHistory", () => {
-  it("sums power by period and technology, sorted by period", () => {
-    const rows = [
-      { indice_tiempo: "2016-02", tecnologia: "Eólica", potencia_instalada_mw: "10" },
-      { indice_tiempo: "2016-01", tecnologia: "Eólica", potencia_instalada_mw: "5" },
-      { indice_tiempo: "2016-01", tecnologia: "Eólica", potencia_instalada_mw: "7" },
-      { indice_tiempo: "2016-01", tecnologia: "Motor Diesel", potencia_instalada_mw: "3" },
-    ];
-    const history = buildCapacityHistory(rows);
-    expect(history.map((h) => h.period)).toEqual(["2016-01", "2016-02"]);
-    expect(history[0].byTech.wind).toBe(12);
-    expect(history[0].byTech.thermal).toBe(3);
-  });
-});
-
-describe("buildCapacityHistory duplicated loads", () => {
-  it("keeps only the latest lote of a month that was loaded twice", () => {
-    const row = (lote: string, mw: string) => ({
-      indice_tiempo: "2019-07",
-      tecnologia: "Solar",
-      potencia_instalada_mw: mw,
-      lote_id_log: lote,
-    });
-    const [point] = buildCapacityHistory([row("10", "40"), row("11", "40")]);
-    expect(point.byTech.solar).toBe(40);
   });
 });
 

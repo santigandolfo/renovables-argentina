@@ -37,10 +37,6 @@ export const projectSchema = z.object({
   status: projectStatusSchema,
 });
 
-export const capacityHistorySchema = z.array(
-  z.object({ period: z.string(), byTech: byTechSchema }),
-);
-
 export const generationYearSchema = z.object({
   year: z.number().int(),
   /** Net generation in GWh by technology; only available up to 2019. */
@@ -73,11 +69,20 @@ export const provinceCollectionSchema = z.object({
   ),
 });
 
-/** Hand-curated year-end capacity from CAMMESA annual reports (no open dataset after 2020). */
+/** Hand-curated capacity from CAMMESA reports (no open dataset after 2020). */
 export const officialCapacitySchema = z.object({
-  source: z.object({ name: z.string(), url: z.string() }),
-  years: z
-    .array(z.object({ year: z.number().int(), totalMw: z.number(), byTech: byTechSchema }))
+  sources: z.array(z.object({ id: z.string(), name: z.string(), url: z.string() })).min(1),
+  entries: z
+    .array(
+      z.object({
+        year: z.number().int(),
+        /** Month the figure refers to, YYYY-MM. */
+        asOf: z.string().regex(/^\d{4}-\d{2}$/),
+        sourceId: z.string(),
+        totalMw: z.number(),
+        byTech: byTechSchema,
+      }),
+    )
     .min(1),
 });
 
@@ -90,10 +95,48 @@ export const metaSchema = z.object({
 export type Plant = z.infer<typeof plantSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectStatus = z.infer<typeof projectStatusSchema>;
-export type CapacityPoint = z.infer<typeof capacityHistorySchema>[number];
 export type GenerationYear = z.infer<typeof generationYearSchema>;
 export type OfficialGeneration = z.infer<typeof officialGenerationSchema>;
 export type RenewableMix = z.infer<typeof renewableMixSchema>;
 export type ProvinceCollection = z.infer<typeof provinceCollectionSchema>;
 export type OfficialCapacity = z.infer<typeof officialCapacitySchema>;
 export type Meta = z.infer<typeof metaSchema>;
+
+/** Hand-curated battery storage (BESS) awards; there is no open dataset for them yet. */
+export const bessSchema = z.object({
+  asOf: z.string(),
+  operatingMw: z.number(),
+  operatingNote: z.string(),
+  sources: z.array(z.object({ id: z.string(), name: z.string(), url: z.string() })),
+  programs: z.array(
+    z.object({
+      id: z.enum(["almagba", "almasadi"]),
+      awardedMw: z.number(),
+      namedMw: z.number(),
+      note: z.string(),
+    }),
+  ),
+  sadiRegions: z.array(z.object({ region: z.string(), mw: z.number() })),
+  sadiCompanies: z.array(z.object({ company: z.string(), projects: z.number().int() })),
+  projects: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      company: z.string(),
+      program: z.enum(["almagba", "almasadi"]),
+      mw: z.number(),
+      mwh: z.number().nullable(),
+      distributor: z.string().nullable(),
+      locality: z.string().nullable(),
+      /** Approximate, locality-level coordinates; null when no location is reported. */
+      lat: z.number().nullable(),
+      lon: z.number().nullable(),
+      /** Expected commercial operation: "YYYY" or "YYYY-MM". */
+      expected: z.string(),
+      sourceIds: z.array(z.string()),
+    }),
+  ),
+});
+
+export type Bess = z.infer<typeof bessSchema>;
+export type BessProject = Bess["projects"][number];

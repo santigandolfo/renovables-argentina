@@ -1,0 +1,223 @@
+{
+  "asOf": "2026-12-12",
+  "operatingMw": 0,
+  "operatingNote": "CAMMESA Informe Mensual septiembre 2026: la potencia instalada por tecnología (44.662 MW) no incluye almacenamiento.",
+  "sources": [
+    {
+      "id": "shale24-almagba",
+      "name": "Shale24, AlmaGBA suma 319 MW de baterías con habilitación comercial prevista en diciembre (1/12/2026, cita nota de CAMMESA del 25/11)",
+      "url": "https://www.shale24.com/electricidad/almagba-suma-319-mw-baterias-habilitacion-comercial-prevista-diciembre-amba-n2173"
+    },
+    {
+      "id": "dataenergia-nuevo-puerto",
+      "name": "Data Energía, Central Puerto avanza en el proyecto BESS Nuevo Puerto (22/9/2026; lista de proyectos 2027)",
+      "url": "https://dataenergia.ar/electricidad/central-puerto-avanza-en-el-proyecto-bess-nuevo-puerto-el-mayor-sistema-de-almacenamiento-por-baterias-del-amba-202692215130"
+    },
+    {
+      "id": "eiys-almagba",
+      "name": "Eiys, Gobierno adjudicó más proyectos en la licitación de baterías AlmaGBA (11/10/2025)",
+      "url": "https://eiys.com.ar/2025/10/11/gobierno-adjudico-mas-proyectos-en-la-licitacion-de-baterias-almagba/"
+    },
+    {
+      "id": "pvmag-almasadi",
+      "name": "pv magazine, La subasta de Argentina adjudica 700,5 MW BESS en nodos críticos de la red eléctrica (9/7/2026)",
+      "url": "https://www.pv-magazine.es/2026/07/09/la-subasta-de-argentina-adjudica-7005-mw-bess-en-nodos-criticos-de-la-red-electrica/"
+    },
+    {
+      "id": "res-155-2026",
+      "name": "Secretaría de Energía, Resolución 155/2026 (adjudicación AlmaSADI)",
+      "url": "https://revistarap.com.ar/app/assets/data/documentos/R__155-2026.pdf"
+    },
+    {
+      "id": "cammesa-2026-09",
+      "name": "CAMMESA, Informe Mensual septiembre 2026 (potencia instalada por fuente/tecnología)",
+      "url": "https://cammesaweb.cammesa.com/historico-sintesis-mensual-2026/"
+    }
+  ],
+  "programs": [
+    {
+      "id": "almagba",
+      "awardedMw": 713,
+      "namedMw": 683,
+      "note": "Resoluciones 361/2025 y 384/2025; el total se amplió con la Resolución 136/2026."
+    },
+    {
+      "id": "almasadi",
+      "awardedMw": 700.5,
+      "namedMw": 0,
+      "note": "Resolución 155/2026; habilitación comercial máxima al 31/12/2028 según el contrato."
+    }
+  ],
+  "sadiRegions": [
+    { "region": "buenos_aires", "mw": 185 },
+    { "region": "nea_chaco_formosa", "mw": 161.5 },
+    { "region": "noa", "mw": 150 },
+    { "region": "pampeana", "mw": 68 },
+    { "region": "nea_misiones_corrientes", "mw": 50 },
+    { "region": "entre_rios", "mw": 50 },
+    { "region": "santa_fe", "mw": 36 }
+  ],
+  "sadiCompanies": [
+    { "company": "DQD Energy", "projects": 8 },
+    { "company": "Genneia", "projects": 7 },
+    { "company": "360 Energy Solar", "projects": 3 },
+    { "company": "Aluar", "projects": 1 },
+    { "company": "Intermepro", "projects": 1 }
+  ],
+  "projects": [
+    {
+      "id": "nuevo-puerto",
+      "name": "BESS Nuevo Puerto",
+      "company": "Central Puerto",
+      "program": "almagba",
+      "mw": 150,
+      "mwh": 750,
+      "distributor": "Edenor",
+      "locality": "Puerto de Buenos Aires",
+      "lat": -34.59,
+      "lon": -58.368,
+      "expected": "2026-12",
+      "sourceIds": ["shale24-almagba", "dataenergia-nuevo-puerto", "eiys-almagba"]
+    },
+    {
+      "id": "costanera",
+      "name": "BESS Costanera",
+      "company": "Central Puerto",
+      "program": "almagba",
+      "mw": 55,
+      "mwh": 275,
+      "distributor": "Edesur",
+      "locality": "Costanera, Buenos Aires",
+      "lat": -34.619,
+      "lon": -58.359,
+      "expected": "2026-12",
+      "sourceIds": ["shale24-almagba", "eiys-almagba"]
+    },
+    {
+      "id": "alma-sur",
+      "name": "BESS Alma Sur",
+      "company": "Central Dock Sud",
+      "program": "almagba",
+      "mw": 90,
+      "mwh": 450,
+      "distributor": "Edesur",
+      "locality": "Dock Sud, Avellaneda",
+      "lat": -34.648,
+      "lon": -58.34,
+      "expected": "2026-12",
+      "sourceIds": ["shale24-almagba"]
+    },
+    {
+      "id": "chingolo",
+      "name": "BESS Chingolo",
+      "company": "Sullair Argentina",
+      "program": "almagba",
+      "mw": 24,
+      "mwh": null,
+      "distributor": "Edesur",
+      "locality": "Monte Chingolo",
+      "lat": -34.73,
+      "lon": -58.365,
+      "expected": "2026-12",
+      "sourceIds": ["shale24-almagba", "eiys-almagba"]
+    },
+    {
+      "id": "san-fernando",
+      "name": "BESS San Fernando",
+      "company": "Aluar",
+      "program": "almagba",
+      "mw": 30,
+      "mwh": null,
+      "distributor": "Edenor",
+      "locality": "San Fernando",
+      "lat": -34.442,
+      "lon": -58.558,
+      "expected": "2027",
+      "sourceIds": ["shale24-almagba", "dataenergia-nuevo-puerto"]
+    },
+    {
+      "id": "pilar",
+      "name": "BESS Pilar",
+      "company": "Coral Energía",
+      "program": "almagba",
+      "mw": 50,
+      "mwh": null,
+      "distributor": null,
+      "locality": "Pilar (según el nombre del proyecto)",
+      "lat": -34.459,
+      "lon": -58.914,
+      "expected": "2027",
+      "sourceIds": ["dataenergia-nuevo-puerto"]
+    },
+    {
+      "id": "maschwitz",
+      "name": "BESS Maschwitz",
+      "company": "Genneia",
+      "program": "almagba",
+      "mw": 40,
+      "mwh": null,
+      "distributor": null,
+      "locality": "Maschwitz (según el nombre del proyecto)",
+      "lat": -34.385,
+      "lon": -58.743,
+      "expected": "2027",
+      "sourceIds": ["dataenergia-nuevo-puerto"]
+    },
+    {
+      "id": "glew",
+      "name": "BESS Glew",
+      "company": "Rowing",
+      "program": "almagba",
+      "mw": 22,
+      "mwh": null,
+      "distributor": null,
+      "locality": "Glew (según el nombre del proyecto)",
+      "lat": -34.884,
+      "lon": -58.383,
+      "expected": "2027",
+      "sourceIds": ["dataenergia-nuevo-puerto"]
+    },
+    {
+      "id": "brown",
+      "name": "BESS Brown",
+      "company": "Rowing",
+      "program": "almagba",
+      "mw": 22,
+      "mwh": null,
+      "distributor": "Edesur",
+      "locality": "Almirante Brown (según el nombre del proyecto)",
+      "lat": -34.8,
+      "lon": -58.39,
+      "expected": "2027",
+      "sourceIds": ["eiys-almagba", "dataenergia-nuevo-puerto"]
+    },
+    {
+      "id": "matheu",
+      "name": "BESS Matheu",
+      "company": "MSU",
+      "program": "almagba",
+      "mw": 150,
+      "mwh": null,
+      "distributor": "Edenor",
+      "locality": null,
+      "lat": null,
+      "lon": null,
+      "expected": "2027",
+      "sourceIds": ["dataenergia-nuevo-puerto"]
+    },
+    {
+      "id": "parque",
+      "name": "BESS Parque",
+      "company": "Coral Energía",
+      "program": "almagba",
+      "mw": 50,
+      "mwh": null,
+      "distributor": null,
+      "locality": null,
+      "lat": null,
+      "lon": null,
+      "expected": "2027",
+      "sourceIds": ["dataenergia-nuevo-puerto"]
+    }
+  ]
+}
