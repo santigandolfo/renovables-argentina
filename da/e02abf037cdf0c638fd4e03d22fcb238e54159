@@ -1,0 +1,25 @@
+AGENTS.md
+  s_f673e017bde59d::t_c003cf40931e97 16-26,84
+biome.json
+  s_f673e017bde59d::t_2379d38c66a5a6 2,35
+bun.lock
+  s_f673e017bde59d::t_949be98f6ab32a 20,22,26,30-31,43,45,47,49,51,53,55,57,59-63,319,321,323,325,327,329,331,333,335,337,339,341,343,345,347,391,399-438,571,573,575,577,579,581,583,585,587,589,591,593,683,699,705
+src/app/icon.svg
+  s_f673e017bde59d::t_413b1047cf699b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dae02abf037cdf0c638fd4e03d22fcb238e54159",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
