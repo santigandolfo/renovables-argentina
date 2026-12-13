@@ -1,0 +1,61 @@
+bun.lock
+  s_f673e017bde59d::t_2721248df09245 8,10,14,20,35,88-95,258-371,594-595,628-629,650-651,728-729,770-771,782-787,826-827,844-845,856-857,860-861
+components.json
+  s_f673e017bde59d::t_41cb512591e200 1-21
+e2e/mobile.spec.ts
+  s_f673e017bde59d::t_72af6423460259 1-20
+e2e/smoke.spec.ts
+  s_f673e017bde59d::t_1f76b9d28d67a6 52-57
+messages/es.json
+  s_f673e017bde59d::t_de4239e8bdd7a6 16-17,106,134,143-146,195
+package.json
+  s_f673e017bde59d::t_210cab73bdb375 23,25,29,35,50
+playwright.config.ts
+  s_f673e017bde59d::t_7ce42877efdb9d 15-18
+scripts/lib/normalize.ts
+  s_f673e017bde59d::t_5953a52fe970fa 71-73,85-87
+src/app/acerca/page.tsx
+  s_f673e017bde59d::t_0d4205942f3f88 5,12-18,29-42,44
+src/app/almacenamiento/page.tsx
+  s_f673e017bde59d::t_9f5fdeaff9e349 2,36-47,64-67,74,105,122-125
+src/app/evolucion/page.tsx
+  s_f673e017bde59d::t_07ceb703a4d08a 112,122,130,142,152,163
+src/app/globals.css
+  s_f673e017bde59d::t_ff145a49866d38 2,12-13,27-28,42-44
+src/app/page.tsx
+  s_f673e017bde59d::t_9cd2922dc8ea9f 79,88
+src/app/provincias/page.tsx
+  s_f673e017bde59d::t_414292349e01f0 29
+src/components/maps/plants-explorer.tsx
+  s_f673e017bde59d::t_c76d0e654a56e6 47,82
+src/components/ui/info-tip.tsx
+  s_f673e017bde59d::t_7044038b2c6782 1-52
+src/components/ui/popover.tsx
+  s_f673e017bde59d::t_e2eb02155dafa3 1-73
+src/components/ui/section.tsx
+  s_f673e017bde59d::t_ab2b1eb42876bd 1,3,5-8,11,16,20,23-26
+src/data/generated/meta.json
+  s_f673e017bde59d::t_0fa8a06e0a3015 1
+src/data/generated/plants.json
+  s_f673e017bde59d::t_078439cd02e3fb 1
+src/lib/utils.ts
+  s_f673e017bde59d::t_3797c54b5e80e6 1-7
+tests/normalize.test.ts
+  s_f673e017bde59d::t_0275caaf5b3e53 68-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "38f458ec8eaa6f77694c14fa95100ee6ad915290",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
