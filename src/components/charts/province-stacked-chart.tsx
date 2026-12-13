@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { TechLegend } from "@/components/ui/tech-legend";
 import type { ProvinceStat } from "@/lib/data/aggregate";
+import { numberFormats } from "@/lib/format";
 import { RENEWABLE_TECHS, TECH_COLOR } from "@/lib/technologies";
 import { ChartDataTable } from "./chart-data-table";
 import { ChartFrame } from "./chart-frame";
@@ -12,6 +13,7 @@ export function ProvinceStackedChart({ stats, label }: { stats: ProvinceStat[]; 
   const tt = useTranslations("Tech");
   const tc = useTranslations("Common");
   const format = useFormatter();
+  const { int } = numberFormats(format);
 
   const data = stats.map((s) => ({ name: s.name, ...s.byTech }));
 
@@ -36,7 +38,7 @@ export function ProvinceStackedChart({ stats, label }: { stats: ProvinceStat[]; 
             <Tooltip
               cursor={{ fillOpacity: 0.1 }}
               formatter={(value, name) => [
-                `${format.number(Number(value), { maximumFractionDigits: 0 })} ${tc("mw")}`,
+                `${int(Number(value))} ${tc("mw")}`,
                 tt(name as (typeof RENEWABLE_TECHS)[number]),
               ]}
               contentStyle={{
@@ -55,9 +57,7 @@ export function ProvinceStackedChart({ stats, label }: { stats: ProvinceStat[]; 
         columns={[tc("province"), ...RENEWABLE_TECHS.map((tech) => tt(tech))]}
         rows={stats.map((s) => [
           s.name,
-          ...RENEWABLE_TECHS.map(
-            (tech) => `${format.number(s.byTech[tech], { maximumFractionDigits: 0 })} ${tc("mw")}`,
-          ),
+          ...RENEWABLE_TECHS.map((tech) => `${int(s.byTech[tech])} ${tc("mw")}`),
         ])}
       />
     </div>

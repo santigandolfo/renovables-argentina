@@ -14,7 +14,7 @@ test("map page renders a WebGL canvas", async ({ page }) => {
 
 test("provinces page lists the ranking and selects a province", async ({ page }) => {
   await page.goto("/provincias");
-  const first = page.getByRole("button", { pressed: false }).first();
+  const first = page.getByRole("button", { name: /Chubut/ }).first();
   await first.click();
   await expect(page.getByText("Por tecnología")).toBeVisible();
 });

@@ -1,5 +1,5 @@
 /** West, south, east, north. */
-export type Bounds = [number, number, number, number];
+type Bounds = [number, number, number, number];
 
 /** Where a recenter button returns to: fit these bounds with some padding. */
 export interface MapView {

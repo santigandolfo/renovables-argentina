@@ -6,6 +6,7 @@ import type { ExpressionSpecification } from "maplibre-gl";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import MapGL, { Layer, NavigationControl, Popup, Source } from "react-map-gl/maplibre";
+import { numberFormats } from "@/lib/format";
 import { TECH_COLOR, type TechKey } from "@/lib/technologies";
 import { useColorScheme } from "@/lib/use-color-scheme";
 import { BASEMAP_STYLE } from "./basemap";
@@ -73,7 +74,7 @@ export default function PlantsMap({
   const t = useTranslations("Map");
   const tt = useTranslations("Tech");
   const tc = useTranslations("Common");
-  const format = useFormatter();
+  const { decimal } = numberFormats(useFormatter());
   const scheme = useColorScheme();
   const [selected, setSelected] = useState<Selected | null>(null);
 
@@ -82,10 +83,7 @@ export default function PlantsMap({
   const plantsById = useMemo(() => new Map(plants.map((p) => [p.id, p])), [plants]);
   const projectsById = useMemo(() => new Map(projects.map((p) => [p.id, p])), [projects]);
 
-  const mw = (v: number | null) =>
-    v === null
-      ? tc("notAvailable")
-      : `${format.number(v, { maximumFractionDigits: 1 })} ${tc("mw")}`;
+  const mw = (v: number | null) => (v === null ? tc("notAvailable") : `${decimal(v)} ${tc("mw")}`);
 
   return (
     <MapGL

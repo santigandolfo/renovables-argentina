@@ -43,7 +43,6 @@
     "@tailwindcss/turbopack": "^4.3.5",
     "@turf/simplify": "^7.5.1",
     "@turf/truncate": "^7.5.1",
-    "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",

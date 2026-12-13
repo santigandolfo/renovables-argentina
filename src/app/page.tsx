@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { JsonLd } from "@/components/json-ld";
+import { BarList } from "@/components/ui/bar-list";
 import { KpiCard } from "@/components/ui/kpi-card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
@@ -18,6 +19,7 @@ import {
   provinces,
 } from "@/lib/data";
 import { pipelineByTech, renewableMw, statsByProvince } from "@/lib/data/aggregate";
+import { numberFormats } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { TECH_KEYS } from "@/lib/technologies";
 
@@ -47,7 +49,7 @@ export default function Home() {
     year: "numeric",
     timeZone: "UTC",
   });
-  const int = (n: number) => format.number(n, { maximumFractionDigits: 0 });
+  const { int, percent } = numberFormats(format);
 
   const explore = [
     { href: "/mapa", title: t("exploreMap"), text: t("exploreMapText") },
@@ -107,10 +109,7 @@ export default function Home() {
         />
         <KpiCard
           label={t("kpiShare")}
-          value={format.number(renewable / total, {
-            style: "percent",
-            maximumFractionDigits: 1,
-          })}
+          value={percent(renewable / total)}
           hint={t("kpiShareHint", { date })}
         />
         <KpiCard
@@ -136,24 +135,14 @@ export default function Home() {
         </Section>
 
         <Section title={t("topProvincesTitle")} info={t("topProvincesDescription")}>
-          <ul className="space-y-3">
-            {topProvinces.map((p) => (
-              <li key={p.id}>
-                <div className="flex justify-between text-sm">
-                  <span>{p.name}</span>
-                  <span className="tabular-nums text-muted-foreground">
-                    {int(p.renewableMw)} {tc("mw")}
-                  </span>
-                </div>
-                <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-border">
-                  <div
-                    className="h-full rounded-full bg-primary"
-                    style={{ width: `${(p.renewableMw / topProvinces[0].renewableMw) * 100}%` }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <BarList
+            rows={topProvinces.map((p) => ({
+              label: p.name,
+              value: p.renewableMw,
+              display: `${int(p.renewableMw)} ${tc("mw")}`,
+              color: "var(--primary)",
+            }))}
+          />
         </Section>
       </div>
 

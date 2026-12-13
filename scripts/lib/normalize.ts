@@ -9,9 +9,9 @@ import { emptyByTech, type TechKey } from "../../src/lib/technologies";
 
 export type Row = Record<string, string>;
 
-export const stripAccents = (s: string): string => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const stripAccents = (s: string): string => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-export const normalizeName = (s: string): string =>
+const normalizeName = (s: string): string =>
   stripAccents(s).toUpperCase().replace(/\s+/g, " ").trim();
 
 export const toNumber = (v: string | undefined): number | null => {

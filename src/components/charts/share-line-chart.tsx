@@ -11,11 +11,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { numberFormats } from "@/lib/format";
 import { ChartDataTable } from "./chart-data-table";
 import { ChartFrame } from "./chart-frame";
 import { tooltipStyle } from "./tooltip-style";
 
-export interface ShareSeries {
+interface ShareSeries {
   key: string;
   label: string;
   color: string;
@@ -30,9 +31,8 @@ interface Props {
 
 /** Line chart of percentages (0-100); gaps in a series are left unconnected. */
 export function ShareLineChart({ data, series, label, height = 320 }: Props) {
-  const format = useFormatter();
+  const { points: pct } = numberFormats(useFormatter());
   const tc = useTranslations("Common");
-  const pct = (v: number) => `${format.number(v, { maximumFractionDigits: 1 })} %`;
 
   return (
     <div>
