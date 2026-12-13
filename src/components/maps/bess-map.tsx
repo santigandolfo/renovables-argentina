@@ -8,15 +8,11 @@ import { useMemo, useState } from "react";
 import MapGL, { Layer, NavigationControl, Popup, Source } from "react-map-gl/maplibre";
 import type { BessProject } from "@/lib/data/schemas";
 import { useColorScheme } from "@/lib/use-color-scheme";
+import { BASEMAP_STYLE } from "./basemap";
 import { AMBA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 
 export const BESS_COLOR = "#0d9488";
-
-const STYLES = {
-  light: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-  dark: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
-};
 
 const radius: ExpressionSpecification = [
   "interpolate",
@@ -54,7 +50,7 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
         bounds: AMBA_VIEW.bounds,
         fitBoundsOptions: { padding: AMBA_VIEW.padding },
       }}
-      mapStyle={STYLES[scheme]}
+      mapStyle={BASEMAP_STYLE[scheme]}
       interactiveLayerIds={["bess"]}
       cursor="pointer"
       attributionControl={{ compact: true }}
