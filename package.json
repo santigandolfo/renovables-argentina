@@ -1,0 +1,68 @@
+{
+  "name": "renovables-argentina",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "bun scripts/copy-maplibre-worker.ts",
+    "dev": "next dev",
+    "prebuild": "bun scripts/copy-maplibre-worker.ts",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "format": "biome format --write",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "bun --bun vitest run",
+    "test:watch": "bun --bun vitest",
+    "test:e2e": "playwright test",
+    "data:fetch": "bun scripts/fetch-data.ts",
+    "check": "bun run lint && bun run typecheck && bun run test",
+    "prepare": "lefthook install"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "maplibre-gl": "^6.22.0",
+    "next": "16.5.1",
+    "next-intl": "^4.17.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-map-gl": "^8.1.3",
+    "recharts": "^3.11.3",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@turf/simplify": "^7.5.1",
+    "@turf/truncate": "^7.5.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "lefthook": "^2.3.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "bun@1.4.4",
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver",
+    "lefthook"
+  ],
+  "engines": {
+    "bun": ">=1.1"
+  },
+  "description": "Capacidad eléctrica instalada en Argentina con foco en renovables",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santigandolfo/renovables-argentina.git"
+  }
+}

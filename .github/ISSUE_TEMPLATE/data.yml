@@ -1,0 +1,18 @@
+name: Data issue
+description: A figure looks wrong or a dataset needs attention
+labels: [data]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where did you see it?
+      placeholder: "/provincias, Chubut"
+    validations:
+      required: true
+  - type: textarea
+    id: figure
+    attributes:
+      label: Figure shown vs. expected value
+      description: Link the official source for the expected value.
+    validations:
+      required: true

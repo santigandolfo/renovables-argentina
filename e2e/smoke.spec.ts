@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test";
+
+test("home shows KPIs and navigation", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("renovable");
+  await expect(page.getByText("Potencia renovable instalada")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeVisible();
+});
+
+test("map page renders a WebGL canvas", async ({ page }) => {
+  await page.goto("/mapa");
+  await expect(page.locator("canvas.maplibregl-canvas")).toBeVisible({ timeout: 20_000 });
+});
+
+test("provinces page lists the ranking and selects a province", async ({ page }) => {
+  await page.goto("/provincias");
+  const first = page.getByRole("button", { pressed: false }).first();
+  await first.click();
+  await expect(page.getByText("Por tecnología")).toBeVisible();
+});
+
+test("evolution page renders charts on the client", async ({ page }) => {
+  await page.goto("/evolucion");
+  await expect(page.locator(".recharts-wrapper").first()).toBeVisible({ timeout: 15_000 });
+});
+
+test("open data endpoint returns plants", async ({ request }) => {
+  const res = await request.get("/api/centrales");
+  expect(res.ok()).toBe(true);
+  const body = await res.json();
+  expect(body.length).toBeGreaterThan(100);
+});
+
+test("unknown routes show the localized 404", async ({ page }) => {
+  const res = await page.goto("/no-existe");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByText("Página no encontrada")).toBeVisible();
+});
