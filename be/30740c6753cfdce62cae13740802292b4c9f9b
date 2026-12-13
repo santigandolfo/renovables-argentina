@@ -1,0 +1,101 @@
+.github/workflows/ci.yml
+  s_f673e017bde59d::t_a7a45ad60f3e77 53-66
+.gitignore
+  s_f673e017bde59d::t_33b1a0299a538f 49-51
+AGENTS.md
+  s_f673e017bde59d::t_c1ffdfbef84874 81-97
+README.md
+  s_f673e017bde59d::t_cc7bf84e37001d 12-19
+e2e/seo.spec.ts
+  s_f673e017bde59d::t_f64c24cd867777 1-57
+lighthouserc.json
+  s_f673e017bde59d::t_0e337941bbc2f0 1-48
+messages/es.json
+  s_f673e017bde59d::t_7a27f86b82ef5c 5-6,18-21,153-157,207-225
+next.config.ts
+  s_f673e017bde59d::t_95b042533150f7 6-12,14-15
+scripts/fetch-data.ts
+  s_f673e017bde59d::t_14b03262e3ecde 125
+src/app/acerca/page.tsx
+  s_f673e017bde59d::t_8891c68f47b8e6 3,5,8,12,25-26,29,47-75
+src/app/almacenamiento/page.tsx
+  s_f673e017bde59d::t_e1d2f1ac36eeff 8-9,20,24-28,48-49,61,82-84
+src/app/api/almacenamiento/route.ts
+  s_f673e017bde59d::t_08bb6f5cf3a751 1-6
+src/app/api/centrales/route.ts
+  s_f673e017bde59d::t_0ee92f74533167 1,5
+src/app/api/generacion/route.ts
+  s_f673e017bde59d::t_4f03d769951fc3 1-14
+src/app/api/potencia-instalada/route.ts
+  s_f673e017bde59d::t_a1e3abf6f12191 1-6
+src/app/api/provincias/route.ts
+  s_f673e017bde59d::t_a842d832bb63f8 1-7
+src/app/api/route.ts
+  s_f673e017bde59d::t_5fcf4919fe45f0 1-17
+src/app/evolucion/page.tsx
+  s_f673e017bde59d::t_8a632d5245d711 5,17,22,108
+src/app/layout.tsx
+  s_f673e017bde59d::t_c6745fc2abfe19 1,20-26
+src/app/llms.txt/route.ts
+  s_f673e017bde59d::t_7fc2e61b178706 1-52
+src/app/manifest.ts
+  s_f673e017bde59d::t_44bea902f27987 1-17
+src/app/mapa/page.tsx
+  s_f673e017bde59d::t_ae07ac78692f57 5,7,12,56-57
+src/app/opengraph-image.tsx
+  s_f673e017bde59d::t_aed35ce74bdf74 1-31
+src/app/page.tsx
+  s_f673e017bde59d::t_dbe3ce2f988706 1,4-5,7,10-11,21,35-39,41,58-96,99-100
+src/app/provincias/page.tsx
+  s_f673e017bde59d::t_65afcc4924d82a 5,9,13,23
+src/app/robots.ts
+  s_f673e017bde59d::t_eaf8f006fc7f3d 8
+src/app/sitemap.ts
+  s_f673e017bde59d::t_dd4809aec0e37c 3,5-12,15-21
+src/components/charts/chart-data-table.tsx
+  s_f673e017bde59d::t_71ca0f3b8bf244 1-50
+src/components/charts/province-stacked-chart.tsx
+  s_f673e017bde59d::t_9010d0c6c7e417 8,54-62
+src/components/charts/share-line-chart.tsx
+  s_f673e017bde59d::t_d9b0a1145c4d8c 3,14,34,38-48,50-77
+src/components/charts/stacked-chart.tsx
+  s_f673e017bde59d::t_f1ec9e293facc5 17,35,92-98
+src/components/json-ld.tsx
+  s_f673e017bde59d::t_9a51174f61cb70 1-10
+src/components/maps/basemap-preconnect.tsx
+  s_f673e017bde59d::t_f15c52706e601a 1-10
+src/components/maps/basemap.ts
+  s_f673e017bde59d::t_9ed7a951fcd7dc 1-2,5-6
+src/components/maps/plants-explorer.tsx
+  s_f673e017bde59d::t_a1064981a5dcd5 19,132,159
+src/components/maps/provinces-explorer.tsx
+  s_f673e017bde59d::t_348fb720236e96 18,62
+src/components/maps/provinces-map.tsx
+  s_f673e017bde59d::t_bfa4eeec798b73 73
+src/components/ui/lazy-mount.tsx
+  s_f673e017bde59d::t_52481a88ebe89f 1-39
+src/data/generated/meta.json
+  s_f673e017bde59d::t_84379bb615dc4e 1
+src/data/generated/provinces.json
+  s_f673e017bde59d::t_26d82322023e34 1
+src/lib/api.ts
+  s_f673e017bde59d::t_a07e6582024a22 1-26
+src/lib/seo.ts
+  s_f673e017bde59d::t_58395ada627afb 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be30740c6753cfdce62cae13740802292b4c9f9b",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
