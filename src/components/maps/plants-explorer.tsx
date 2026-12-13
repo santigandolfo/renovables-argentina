@@ -44,7 +44,7 @@ export function PlantsExplorer({
 
   return (
     <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
-      <fieldset className="h-fit space-y-3 rounded-xl border border-border bg-surface p-4">
+      <fieldset className="order-2 h-fit space-y-3 rounded-xl border border-border bg-surface p-4 lg:order-1">
         <legend className="px-1 text-sm font-semibold">{t("technologies")}</legend>
         {TECH_KEYS.map((tech) => (
           <label key={tech} className="flex cursor-pointer items-center gap-2 text-sm">
@@ -79,7 +79,7 @@ export function PlantsExplorer({
         </p>
       </fieldset>
 
-      <div className="space-y-2">
+      <div className="order-1 space-y-2 lg:order-2">
         <div className="h-[65vh] min-h-96 overflow-hidden rounded-xl border border-border">
           <PlantsMap plants={visiblePlants} projects={visibleProjects} />
         </div>

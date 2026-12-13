@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { BESS_COLOR, type MappedBess } from "@/components/maps/bess-map";
 import { BessMapLoader } from "@/components/maps/bess-map-loader";
@@ -32,6 +33,18 @@ export default async function StoragePage() {
       <header className="max-w-3xl">
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
         <p className="mt-1 text-muted">{t("description")}</p>
+        <p className="mt-1 text-sm text-muted">
+          {t.rich("sourcesLink", {
+            link: (chunks) => (
+              <Link
+                className="underline hover:text-foreground"
+                href="/acerca#fuentes-almacenamiento"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -48,17 +61,17 @@ export default async function StoragePage() {
         <KpiCard label={t("kpiNear")} value={`${n(mw2026)} MW`} hint={t("kpiNearHint")} />
       </div>
 
-      <Section title={t("mapTitle")} description={t("mapDescription")}>
+      <Section
+        title={t("mapTitle")}
+        info={`${t("mapDescription")} ${t("mapNote", { count: bess.projects.length - mapped.length })}`}
+      >
         <div className="h-[55vh] min-h-96 overflow-hidden rounded-xl border border-border">
           <BessMapLoader projects={mapped} />
         </div>
-        <p className="mt-2 text-xs text-muted">
-          {t("mapNote", { count: bess.projects.length - mapped.length })}
-        </p>
       </Section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title={t("yearTitle")} description={t("yearDescription")}>
+        <Section title={t("yearTitle")} info={t("yearDescription")}>
           <BarList
             rows={[
               {
@@ -89,7 +102,7 @@ export default async function StoragePage() {
           />
         </Section>
 
-        <Section title={t("sadiTitle")} description={t("sadiDescription")}>
+        <Section title={t("sadiTitle")} info={t("sadiDescription")}>
           <BarList
             rows={bess.sadiRegions.map((r) => ({
               label: t(`region_${r.region}` as "region_noa"),
@@ -106,7 +119,10 @@ export default async function StoragePage() {
         </Section>
       </div>
 
-      <Section title={t("tableTitle")} description={t("tableDescription")}>
+      <Section
+        title={t("tableTitle")}
+        info={`${t("tableDescription")} ${t("tableNote", { named: n(gba?.namedMw ?? 0), total: n(gba?.awardedMw ?? 0) })}`}
+      >
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="text-muted">
@@ -133,22 +149,6 @@ export default async function StoragePage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs text-muted">
-          {t("tableNote", { named: n(gba?.namedMw ?? 0), total: n(gba?.awardedMw ?? 0) })}
-        </p>
-      </Section>
-
-      <Section title={t("sourcesTitle")} description={t("sourcesText")}>
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          {bess.sources.map((s) => (
-            <li key={s.id}>
-              <a className="underline hover:text-accent" href={s.url}>
-                {s.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-xs text-muted">{bess.operatingNote}</p>
       </Section>
     </div>
   );

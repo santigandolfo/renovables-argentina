@@ -13,7 +13,8 @@
     "source": "Fuente",
     "sources": "Fuentes",
     "notAvailable": "s/d",
-    "resetMap": "Recentrar mapa"
+    "resetMap": "Recentrar mapa",
+    "moreInfo": "Más información"
   },
   "Nav": {
     "label": "Navegación principal",
@@ -102,7 +103,7 @@
     "breakdown": "Por tecnología",
     "stackedTitle": "Mezcla de potencia renovable en las 10 provincias líderes",
     "mapLabel": "Mapa coroplético de provincias argentinas",
-    "excluded": "No incluye {count} central binacional sin provincia asignada (Yacyretá). Los valores salen del listado de centrales de la Secretaría de Energía, que refleja el parque hasta aproximadamente 2021-2022 ({missing} centrales no informan potencia), por lo que quedan por debajo de los totales oficiales de CAMMESA.",
+    "excluded": "Yacyretá, que la fuente no asigna a ninguna provincia, se cuenta en Corrientes (donde está la central) con los 2.745 MW del listado; desde 2023 CAMMESA usa 1.550 MW. Los valores salen del listado de centrales de la Secretaría de Energía, que refleja el parque hasta aproximadamente 2021-2022 ({missing} centrales no informan potencia), por lo que quedan por debajo de los totales oficiales.",
     "none": "Sin centrales registradas"
   },
   "Evolution": {
@@ -130,7 +131,7 @@
     "title": "Acerca de",
     "intro": "Renovables Argentina es un proyecto abierto que visualiza la capacidad eléctrica instalada del país, con foco en las energías renovables. Todo el código y los datos procesados están en GitHub.",
     "sourcesTitle": "Fuentes de datos",
-    "sourcesText": "Los datos se descargan de las APIs de datos abiertos del Estado argentino (CKAN), se normalizan y se validan antes de publicarse. Un workflow programado los actualiza.",
+    "sourcesText": "Los datos abiertos se descargan de las APIs del Estado argentino (CKAN), se normalizan y se validan antes de publicarse. Los demás se cargan a mano desde informes y resoluciones.",
     "methodologyTitle": "Metodología",
     "methodology1": "Se consideran renovables, según la Ley 27.191, la energía eólica, solar, de biomasa, de biogás y la hidroeléctrica de hasta 50 MW.",
     "methodology2": "Los totales y la potencia por tecnología provienen de informes de CAMMESA (mensuales y anual) cargados a mano en src/data/curated, porque el dataset abierto de potencia instalada de CAMMESA termina en febrero de 2020 aunque el portal lo republique.",
@@ -139,7 +140,10 @@
     "contributeText": "Las contribuciones de personas y de agentes de código son bienvenidas. Leé el archivo CONTRIBUTING.md y el AGENTS.md del repositorio.",
     "repo": "Ver el repositorio",
     "methodology4": "Las series anuales de generación de la Secretaría de Ambiente comienzan en 2020 y las de CAMMESA en el portal terminan en febrero de 2020.",
-    "officialSource": "Cierre anual de potencia instalada"
+    "sourcesOpen": "Datos abiertos del Estado",
+    "sourcesCapacity": "Potencia instalada (CAMMESA)",
+    "sourcesGeneration": "Generación anual por tecnología (CAMMESA y Ambiente)",
+    "sourcesStorage": "Almacenamiento con baterías (BESS)"
   },
   "NotFound": {
     "title": "Página no encontrada",
@@ -188,7 +192,6 @@
     "colCompany": "Empresa",
     "colDistributor": "Distribuidora",
     "colExpected": "Habilitación prevista",
-    "sourcesTitle": "Fuentes",
-    "sourcesText": "Datos cargados a mano en src/data/curated/bess-projects.json. Ante discrepancias se prioriza la fuente más reciente."
+    "sourcesLink": "Fuentes y metodología en <link>Acerca de</link>."
   }
 }

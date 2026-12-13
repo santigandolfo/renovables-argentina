@@ -68,6 +68,9 @@ const parsePoint = (geojson: string | undefined) => {
   }
 };
 
+/** Plants the source leaves without province; assigned to the province where they stand. */
+const PROVINCE_FALLBACK: Record<string, string> = { YACYRETA: "Corrientes" };
+
 export const normalizePlants = (rows: Row[], resolveProvince: ProvinceResolver): Plant[] =>
   rows.flatMap((row, i) => {
     const tech = PLANT_TECH[row.tecnologia_etiqueta ?? ""];
@@ -79,7 +82,9 @@ export const normalizePlants = (rows: Row[], resolveProvince: ProvinceResolver):
         name: (row.nombre ?? "").trim(),
         tech,
         mw: toNumber(row.potencia_instalada_mw),
-        province: resolveProvince(row.provincia),
+        province:
+          resolveProvince(row.provincia) ??
+          resolveProvince(PROVINCE_FALLBACK[normalizeName(row.nombre ?? "")]),
         ...parsePoint(row.geojson),
         system,
         operator: emptyToNull(row.nombre_agente),

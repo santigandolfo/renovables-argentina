@@ -76,7 +76,7 @@ export default function Home() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title={t("byTechTitle", { date })} description={t("byTechDescription")}>
+        <Section title={t("byTechTitle", { date })} info={t("byTechDescription")}>
           <TechBars
             unit={tc("mw")}
             rows={TECH_KEYS.map((tech) => ({ tech, value: byTech[tech] })).sort(
@@ -85,7 +85,7 @@ export default function Home() {
           />
         </Section>
 
-        <Section title={t("topProvincesTitle")} description={t("topProvincesDescription")}>
+        <Section title={t("topProvincesTitle")} info={t("topProvincesDescription")}>
           <ul className="space-y-3">
             {topProvinces.map((p) => (
               <li key={p.id}>

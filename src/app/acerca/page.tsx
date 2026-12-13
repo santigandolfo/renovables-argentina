@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
 import { REPO_URL } from "@/lib/constants";
-import { meta, officialCapacity } from "@/lib/data";
+import { bess, curatedGeneration, meta, officialCapacity } from "@/lib/data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("About");
   return { title: t("title") };
 }
+
+const sourceGroups = [
+  { id: "fuentes-datos-abiertos", titleKey: "sourcesOpen", sources: meta.sources },
+  { id: "fuentes-potencia", titleKey: "sourcesCapacity", sources: officialCapacity.sources },
+  { id: "fuentes-generacion", titleKey: "sourcesGeneration", sources: curatedGeneration.sources },
+  { id: "fuentes-almacenamiento", titleKey: "sourcesStorage", sources: bess.sources },
+] as const;
 
 export default async function AboutPage() {
   const t = await getTranslations("About");
@@ -19,22 +26,22 @@ export default async function AboutPage() {
       </header>
 
       <Section title={t("sourcesTitle")} description={t("sourcesText")}>
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          {officialCapacity.sources.map((s) => (
-            <li key={s.id}>
-              <a className="underline hover:text-accent" href={s.url}>
-                {t("officialSource")}: {s.name}
-              </a>
-            </li>
+        <div className="space-y-5">
+          {sourceGroups.map((group) => (
+            <div key={group.id} id={group.id}>
+              <h3 className="text-sm font-semibold">{t(group.titleKey)}</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                {group.sources.map((s) => (
+                  <li key={s.id}>
+                    <a className="underline hover:text-accent" href={s.url}>
+                      {s.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-          {meta.sources.map((s) => (
-            <li key={s.id}>
-              <a className="underline hover:text-accent" href={s.url}>
-                {s.name}
-              </a>
-            </li>
-          ))}
-        </ul>
+        </div>
       </Section>
 
       <Section title={t("methodologyTitle")}>
