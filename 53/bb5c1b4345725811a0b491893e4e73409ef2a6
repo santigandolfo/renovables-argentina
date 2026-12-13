@@ -1,0 +1,27 @@
+messages/es.json
+  s_f673e017bde59d::t_0199a11b64b8f0 90
+src/components/maps/basemap.ts
+  s_f673e017bde59d::t_bcfdaf7163220b 1-5
+src/components/maps/bess-map.tsx
+  s_f673e017bde59d::t_c1399f8142bb79 11,53
+src/components/maps/plants-map.tsx
+  s_f673e017bde59d::t_45adf42c159f46 12,99,102,124-126
+src/components/maps/provinces-map.tsx
+  s_f673e017bde59d::t_61224aa416ccae 10,72,76,85-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "53bb5c1b4345725811a0b491893e4e73409ef2a6",
+  "prompts": {},
+  "sessions": {
+    "s_f673e017bde59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c44bbdc7-894a-487f-ae24-8ebd26238462",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
