@@ -43,3 +43,9 @@ test("storage page shows BESS figures, a map and the project table", async ({ pa
   await expect(page.getByRole("table")).toContainText("BESS Nuevo Puerto");
   await expect(page.locator("canvas.maplibregl-canvas")).toBeVisible({ timeout: 20_000 });
 });
+
+test("map has a recenter button", async ({ page }) => {
+  await page.goto("/mapa");
+  await expect(page.locator("canvas.maplibregl-canvas")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: "Recentrar mapa" })).toBeVisible();
+});
