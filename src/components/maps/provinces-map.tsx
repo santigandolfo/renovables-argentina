@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import MapGL, { Layer, Source } from "react-map-gl/maplibre";
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { useColorScheme } from "@/lib/use-color-scheme";
-import { argentinaStyle } from "./argentina-style";
+import { BASEMAP_STYLE } from "./basemap";
 import { ARGENTINA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 
@@ -63,19 +63,17 @@ export default function ProvincesMap({
     ],
   ];
 
-  const mapStyle = useMemo(() => argentinaStyle(scheme), [scheme]);
-
   return (
     <MapGL
       initialViewState={{
         bounds: ARGENTINA_VIEW.bounds,
         fitBoundsOptions: { padding: ARGENTINA_VIEW.padding },
       }}
-      mapStyle={mapStyle}
+      mapStyle={BASEMAP_STYLE[scheme]}
       interactiveLayerIds={["provinces-fill"]}
       cursor="pointer"
       dragRotate={false}
-      attributionControl={false}
+      attributionControl={{ compact: true }}
       aria-label={label}
       onClick={(e) => {
         const id = e.features?.[0]?.properties?.id;
@@ -84,7 +82,11 @@ export default function ProvincesMap({
     >
       <MapResetButton view={ARGENTINA_VIEW} />
       <Source id="provinces" type="geojson" data={data}>
-        <Layer id="provinces-fill" type="fill" paint={{ "fill-color": fillColor }} />
+        <Layer
+          id="provinces-fill"
+          type="fill"
+          paint={{ "fill-color": fillColor, "fill-opacity": 0.78 }}
+        />
         <Layer
           id="provinces-line"
           type="line"

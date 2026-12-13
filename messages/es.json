@@ -87,7 +87,7 @@
     "status_completed": "Finalizado",
     "status_not_started": "No iniciado",
     "status_unknown": "Sin información",
-    "basemap": "Límites provinciales © Instituto Geográfico Nacional",
+    "basemap": "Mapa base © OpenStreetMap contributors © CARTO",
     "filtersDescription": "Elegí qué tecnologías mostrar en el mapa"
   },
   "Provinces": {

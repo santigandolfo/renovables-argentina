@@ -9,7 +9,7 @@ import MapGL, { Layer, NavigationControl, Popup, Source } from "react-map-gl/map
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { TECH_COLOR, type TechKey } from "@/lib/technologies";
 import { useColorScheme } from "@/lib/use-color-scheme";
-import { argentinaStyle } from "./argentina-style";
+import { BASEMAP_STYLE } from "./basemap";
 import { ARGENTINA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 import type { MapPlant, MapProject } from "./types";
@@ -78,7 +78,6 @@ export default function PlantsMap({
   const tc = useTranslations("Common");
   const format = useFormatter();
   const scheme = useColorScheme();
-  const mapStyle = useMemo(() => argentinaStyle(scheme), [scheme]);
   const [selected, setSelected] = useState<Selected | null>(null);
 
   const plantData = useMemo(() => toCollection("plant", plants), [plants]);
@@ -97,11 +96,10 @@ export default function PlantsMap({
         bounds: ARGENTINA_VIEW.bounds,
         fitBoundsOptions: { padding: ARGENTINA_VIEW.padding },
       }}
-      mapStyle={mapStyle}
-      maxZoom={10}
+      mapStyle={BASEMAP_STYLE[scheme]}
       interactiveLayerIds={["plants", "projects"]}
       cursor="pointer"
-      attributionControl={false}
+      attributionControl={{ compact: true }}
       onClick={(e) => {
         const feature = e.features?.[0];
         if (!feature) return setSelected(null);
@@ -120,16 +118,12 @@ export default function PlantsMap({
       <MapResetButton view={ARGENTINA_VIEW} />
       <Source id="provinces" type="geojson" data={provinces}>
         <Layer
-          id="provinces-fill"
-          type="fill"
-          paint={{ "fill-color": scheme === "dark" ? "#292524" : "#ffffff" }}
-        />
-        <Layer
           id="provinces-line"
           type="line"
           paint={{
-            "line-color": scheme === "dark" ? "#57534e" : "#d6d3d1",
-            "line-width": 1,
+            "line-color": scheme === "dark" ? "#78716c" : "#a8a29e",
+            "line-width": 0.8,
+            "line-opacity": 0.8,
           }}
         />
       </Source>
