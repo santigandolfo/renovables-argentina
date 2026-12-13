@@ -1,5 +1,4 @@
 import type {
-  CapacityPoint,
   GenerationYear,
   OfficialGeneration,
   Plant,
@@ -131,47 +130,6 @@ const round2 = (r: Record<TechKey, number>): Record<TechKey, number> => {
     out[k] = Math.round(out[k] * 100) / 100;
   }
   return out;
-};
-
-/** CAMMESA technology labels (installed power dataset) to our keys. */
-const HISTORY_POWER_TECH: Record<string, TechKey> = {
-  Eólica: "wind",
-  Solar: "solar",
-  Biogas: "biogas",
-  Biomasa: "biomass",
-  "Hidráulica Renovable": "hydro_small",
-  "Micro Hidráulica": "hydro_small",
-  Hidráulica: "hydro_large",
-  Nuclear: "nuclear",
-  "Motor Diesel": "thermal",
-  "Turbina a gas": "thermal",
-  "Ciclos Combinados": "thermal",
-  Turbovapor: "thermal",
-};
-
-/** Some months were loaded twice (two `lote_id_log`); only the latest load of each is kept. */
-export const buildCapacityHistory = (rows: Row[]): CapacityPoint[] => {
-  const latestLote = new Map<string, number>();
-  for (const row of rows) {
-    const period = row.indice_tiempo;
-    const lote = toNumber(row.lote_id_log) ?? 0;
-    if (period) latestLote.set(period, Math.max(latestLote.get(period) ?? 0, lote));
-  }
-
-  const byPeriod = new Map<string, Record<TechKey, number>>();
-  for (const row of rows) {
-    const tech = HISTORY_POWER_TECH[row.tecnologia ?? ""];
-    const mw = toNumber(row.potencia_instalada_mw);
-    const period = row.indice_tiempo;
-    if (!tech || mw === null || !period) continue;
-    if ((toNumber(row.lote_id_log) ?? 0) !== latestLote.get(period)) continue;
-    const acc = byPeriod.get(period) ?? emptyByTech();
-    acc[tech] += mw;
-    byPeriod.set(period, acc);
-  }
-  return [...byPeriod.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([period, byTech]) => ({ period, byTech: round2(byTech) }));
 };
 
 /** CAMMESA technology codes (generation dataset) to our keys. */

@@ -70,13 +70,10 @@ are typed through `src/global.d.ts`.
   test) → wiring in `scripts/fetch-data.ts` → loader in `src/lib/data/index.ts`.
 - `bun run data:fetch` must run from Argentina-friendly network access; the government APIs
   often fail from CI/datacenter IPs, so do not add a scheduled CI job for it.
-- **Curated data**: the open CAMMESA capacity/generation CSVs stop in Feb 2020 (the portal
-  re-uploads them with new dates, but the content is stale). Headline capacity comes from
-  `src/data/curated/cammesa-annual-capacity.json`, typed by hand from the table "Potencia
-  instalada por tecnología" of CAMMESA's yearly report (page 25 of Informe Anual 2025). Each
-  year, add the new year-end entry and keep the source URL current. Extract the table text with
-  `uv run --with pypdf python -c "from pypdf import PdfReader; print(PdfReader('x.pdf').pages[24].extract_text())"`
-  (the 2023 and 2024 reports are scanned images with no text layer).
+- **Updating data**: follow the `update-data` skill (`.claude/skills/update-data/SKILL.md`). It covers
+  the open datasets (`bun run data:fetch`), the hand-curated CAMMESA capacity series
+  (`src/data/curated/cammesa-annual-capacity.json`) and battery storage
+  (`src/data/curated/bess-projects.json`), including where to look and which rules to keep.
 - Never invent or interpolate numbers. If a source lacks data, say so in the UI (see the
   methodology on `/acerca`).
 - "Renewable" follows Ley 27.191: wind, solar, biomass, biogas and hydro up to 50 MW.

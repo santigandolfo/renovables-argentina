@@ -5,7 +5,6 @@ import { StackedChart } from "@/components/charts/stacked-chart";
 import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
 import {
-  capacityHistory,
   generationHistory,
   officialCapacity,
   officialGeneration,
@@ -22,15 +21,36 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-const capacityData = capacityHistory.map((p) => ({
-  x: p.period,
-  ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, p.byTech[t]])),
-}));
+/** One entry per year-end (plus the latest month); 2023 has no readable source and stays empty. */
+const capacityLabel = (e: { year: number; asOf: string }) =>
+  e.asOf.endsWith("-12") ? String(e.year) : e.asOf;
 
-const capacityShare = capacityHistory.map((p) => ({
-  x: p.period,
-  capacity: round1((renewableMw(p.byTech) / totalMw(p.byTech)) * 100),
-}));
+const withGap = <T extends { x: string }>(rows: T[]): ({ x: string } | T)[] => {
+  const out: ({ x: string } | T)[] = [];
+  for (const row of rows) {
+    const prev = out.length ? Number(out[out.length - 1].x.slice(0, 4)) : null;
+    const year = Number(row.x.slice(0, 4));
+    if (prev !== null && year - prev > 1) {
+      for (let y = prev + 1; y < year; y++) out.push({ x: String(y) });
+    }
+    out.push(row);
+  }
+  return out;
+};
+
+const capacityData = withGap(
+  officialCapacity.entries.map((e) => ({
+    x: capacityLabel(e),
+    ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, e.byTech[t]])),
+  })),
+);
+
+const capacityShare = withGap(
+  officialCapacity.entries.map((e) => ({
+    x: capacityLabel(e),
+    capacity: round1((renewableMw(e.byTech) / e.totalMw) * 100),
+  })),
+);
 
 const generationShare = [
   ...generationHistory.map((y) => {
@@ -57,11 +77,6 @@ const mixData = renewableMix.years.map((year, i) => ({
   ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, renewableMix.shares[t]?.[i] ?? 0])),
 }));
 
-const officialData = officialCapacity.years.map((y) => ({
-  x: y.year,
-  ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, y.byTech[t]])),
-}));
-
 const pipeline = pipelineByTech(projects);
 
 export default async function EvolutionPage() {
@@ -79,7 +94,7 @@ export default async function EvolutionPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title={t("capacityTitle")} description={t("capacityDescription")}>
           <StackedChart
-            kind="area"
+            kind="bar"
             data={capacityData}
             techs={RENEWABLE_TECHS}
             unit={tc("mw")}
@@ -87,17 +102,7 @@ export default async function EvolutionPage() {
           />
         </Section>
 
-        <Section title={t("officialTitle")} description={t("officialDescription")}>
-          <StackedChart
-            kind="bar"
-            data={officialData}
-            techs={RENEWABLE_TECHS}
-            unit={tc("mw")}
-            label={label(t("officialTitle"))}
-          />
-        </Section>
-
-        <Section title={t("capacityShareTitle")}>
+        <Section title={t("capacityShareTitle")} description={t("capacityShareDescription")}>
           <ShareLineChart
             data={capacityShare}
             series={[{ key: "capacity", label: t("capacityShareTitle"), color: "#15803d" }]}

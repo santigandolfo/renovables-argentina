@@ -14,7 +14,8 @@ import {
 import { pipelineByTech, renewableMw, statsByProvince } from "@/lib/data/aggregate";
 import { TECH_KEYS } from "@/lib/technologies";
 
-const { year, byTech, totalMw: total } = latestOfficialCapacity;
+const { asOf, sourceId, byTech, totalMw: total } = latestOfficialCapacity;
+const totalsSource = officialCapacity.sources.find((s) => s.id === sourceId);
 const renewable = renewableMw(byTech);
 const pipeline = pipelineByTech(projects);
 const pipelineCount = pipeline.reduce((sum, r) => sum + r.count, 0);
@@ -28,6 +29,11 @@ export default function Home() {
   const t = useTranslations("Home");
   const tc = useTranslations("Common");
   const format = useFormatter();
+  const date = format.dateTime(new Date(`${asOf}-01T12:00:00Z`), {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
   const int = (n: number) => format.number(n, { maximumFractionDigits: 0 });
 
   const explore = [
@@ -47,7 +53,7 @@ export default function Home() {
         <KpiCard
           label={t("kpiRenewable")}
           value={`${int(renewable)} ${tc("mw")}`}
-          hint={t("kpiRenewableHint", { year })}
+          hint={t("kpiRenewableHint", { date })}
         />
         <KpiCard
           label={t("kpiShare")}
@@ -55,12 +61,12 @@ export default function Home() {
             style: "percent",
             maximumFractionDigits: 1,
           })}
-          hint={t("kpiShareHint", { year })}
+          hint={t("kpiShareHint", { date })}
         />
         <KpiCard
           label={t("kpiTotal")}
           value={`${int(total)} ${tc("mw")}`}
-          hint={t("kpiTotalHint", { year })}
+          hint={t("kpiTotalHint", { date })}
         />
         <KpiCard
           label={t("kpiPipeline")}
@@ -70,7 +76,7 @@ export default function Home() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title={t("byTechTitle", { year })} description={t("byTechDescription")}>
+        <Section title={t("byTechTitle", { date })} description={t("byTechDescription")}>
           <TechBars
             unit={tc("mw")}
             rows={TECH_KEYS.map((tech) => ({ tech, value: byTech[tech] })).sort(
@@ -121,8 +127,8 @@ export default function Home() {
 
       <p className="text-xs text-muted">
         {t("dataNote", { count: meta.plantsWithoutPower })}{" "}
-        <a className="underline hover:text-foreground" href={officialCapacity.source.url}>
-          {officialCapacity.source.name}
+        <a className="underline hover:text-foreground" href={totalsSource?.url}>
+          {totalsSource?.name}
         </a>
       </p>
     </div>

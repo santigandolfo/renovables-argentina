@@ -1,11 +1,234 @@
 {
-  "source": {
-    "name": "CAMMESA, Informe Anual 2025 (potencia instalada por tecnología)",
-    "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2026/Informe%20Anual%202025.pdf"
-  },
-  "years": [
+  "sources": [
+    {
+      "id": "monthly-2022-12",
+      "name": "CAMMESA, Informe Mensual diciembre 2022 (evolución anual de potencia instalada 2002-2022, p. 12)",
+      "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Sintesis%20Mensual/Informe%20Mensual_2022-12.pdf"
+    },
+    {
+      "id": "annual-2025",
+      "name": "CAMMESA, Informe Anual 2025 (potencia instalada por tecnología, p. 25)",
+      "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2026/Informe%20Anual%202025.pdf"
+    },
+    {
+      "id": "monthly-2026-09",
+      "name": "CAMMESA, Informe Mensual septiembre 2026 (potencia instalada por fuente/tecnología, p. 6)",
+      "url": "https://cammesaweb.cammesa.com/historico-sintesis-mensual-2026/"
+    }
+  ],
+  "entries": [
+    {
+      "year": 2010,
+      "asOf": "2010-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 28426,
+      "byTech": {
+        "wind": 0,
+        "solar": 0,
+        "hydro_small": 381,
+        "biomass": 0,
+        "biogas": 0,
+        "hydro_large": 10222,
+        "nuclear": 1005,
+        "thermal": 16818
+      }
+    },
+    {
+      "year": 2011,
+      "asOf": "2011-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 29942,
+      "byTech": {
+        "wind": 7,
+        "solar": 1,
+        "hydro_small": 381,
+        "biomass": 0,
+        "biogas": 0,
+        "hydro_large": 10754,
+        "nuclear": 1005,
+        "thermal": 17794
+      }
+    },
+    {
+      "year": 2012,
+      "asOf": "2012-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 31320,
+      "byTech": {
+        "wind": 109,
+        "solar": 6,
+        "hydro_small": 381,
+        "biomass": 0,
+        "biogas": 0,
+        "hydro_large": 10794,
+        "nuclear": 1005,
+        "thermal": 19025
+      }
+    },
+    {
+      "year": 2013,
+      "asOf": "2013-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 31447,
+      "byTech": {
+        "wind": 162,
+        "solar": 8,
+        "hydro_small": 381,
+        "biomass": 0,
+        "biogas": 0,
+        "hydro_large": 10795,
+        "nuclear": 1010,
+        "thermal": 19091
+      }
+    },
+    {
+      "year": 2014,
+      "asOf": "2014-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 32264,
+      "byTech": {
+        "wind": 187,
+        "solar": 8,
+        "hydro_small": 381,
+        "biomass": 0,
+        "biogas": 17,
+        "hydro_large": 10795,
+        "nuclear": 1525,
+        "thermal": 19351
+      }
+    },
+    {
+      "year": 2015,
+      "asOf": "2015-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 33563,
+      "byTech": {
+        "wind": 187,
+        "solar": 8,
+        "hydro_small": 439,
+        "biomass": 0,
+        "biogas": 17,
+        "hydro_large": 10739,
+        "nuclear": 1730,
+        "thermal": 20443
+      }
+    },
+    {
+      "year": 2016,
+      "asOf": "2016-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 33970,
+      "byTech": {
+        "wind": 187,
+        "solar": 8,
+        "hydro_small": 488,
+        "biomass": 0,
+        "biogas": 17,
+        "hydro_large": 10752,
+        "nuclear": 1755,
+        "thermal": 20763
+      }
+    },
+    {
+      "year": 2017,
+      "asOf": "2017-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 36150,
+      "byTech": {
+        "wind": 227,
+        "solar": 8,
+        "hydro_small": 496,
+        "biomass": 0,
+        "biogas": 22,
+        "hydro_large": 10746,
+        "nuclear": 1755,
+        "thermal": 22896
+      }
+    },
+    {
+      "year": 2018,
+      "asOf": "2018-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 38537,
+      "byTech": {
+        "wind": 750,
+        "solar": 191,
+        "hydro_small": 498,
+        "biomass": 0,
+        "biogas": 23,
+        "hydro_large": 10790,
+        "nuclear": 1755,
+        "thermal": 24530
+      }
+    },
+    {
+      "year": 2019,
+      "asOf": "2019-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 39719,
+      "byTech": {
+        "wind": 1609,
+        "solar": 439,
+        "hydro_small": 498,
+        "biomass": 2,
+        "biogas": 44,
+        "hydro_large": 10812,
+        "nuclear": 1755,
+        "thermal": 24560
+      }
+    },
+    {
+      "year": 2020,
+      "asOf": "2020-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 41952,
+      "byTech": {
+        "wind": 2623,
+        "solar": 759,
+        "hydro_small": 510,
+        "biomass": 54,
+        "biogas": 55,
+        "hydro_large": 10834,
+        "nuclear": 1755,
+        "thermal": 25362
+      }
+    },
+    {
+      "year": 2021,
+      "asOf": "2021-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 42988,
+      "byTech": {
+        "wind": 3291,
+        "solar": 1060,
+        "hydro_small": 511,
+        "biomass": 70,
+        "biogas": 69,
+        "hydro_large": 10834,
+        "nuclear": 1755,
+        "thermal": 25398
+      }
+    },
+    {
+      "year": 2022,
+      "asOf": "2022-12",
+      "sourceId": "monthly-2022-12",
+      "totalMw": 42926,
+      "byTech": {
+        "wind": 3309,
+        "solar": 1086,
+        "hydro_small": 524,
+        "biomass": 73,
+        "biogas": 70,
+        "hydro_large": 10834,
+        "nuclear": 1755,
+        "thermal": 25275
+      }
+    },
     {
       "year": 2024,
+      "asOf": "2024-12",
+      "sourceId": "annual-2025",
       "totalMw": 43351,
       "byTech": {
         "wind": 4319,
@@ -20,6 +243,8 @@
     },
     {
       "year": 2025,
+      "asOf": "2025-12",
+      "sourceId": "annual-2025",
       "totalMw": 44177,
       "byTech": {
         "wind": 4496,
@@ -30,6 +255,22 @@
         "hydro_large": 9639,
         "nuclear": 1755,
         "thermal": 25105
+      }
+    },
+    {
+      "year": 2026,
+      "asOf": "2026-09",
+      "sourceId": "monthly-2026-09",
+      "totalMw": 44662,
+      "byTech": {
+        "wind": 4603,
+        "solar": 3015,
+        "hydro_small": 523,
+        "biomass": 115,
+        "biogas": 85,
+        "hydro_large": 9639,
+        "nuclear": 1763,
+        "thermal": 24918
       }
     }
   ]

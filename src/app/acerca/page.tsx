@@ -20,11 +20,13 @@ export default async function AboutPage() {
 
       <Section title={t("sourcesTitle")} description={t("sourcesText")}>
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li>
-            <a className="underline hover:text-accent" href={officialCapacity.source.url}>
-              {t("officialSource")}: {officialCapacity.source.name}
-            </a>
-          </li>
+          {officialCapacity.sources.map((s) => (
+            <li key={s.id}>
+              <a className="underline hover:text-accent" href={s.url}>
+                {t("officialSource")}: {s.name}
+              </a>
+            </li>
+          ))}
           {meta.sources.map((s) => (
             <li key={s.id}>
               <a className="underline hover:text-accent" href={s.url}>

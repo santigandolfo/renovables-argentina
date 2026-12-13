@@ -9,7 +9,6 @@ import truncate from "@turf/truncate";
 import { parse } from "csv-parse/sync";
 import type { z } from "zod";
 import {
-  capacityHistorySchema,
   generationYearSchema,
   metaSchema,
   officialGenerationSchema,
@@ -19,7 +18,6 @@ import {
   renewableMixSchema,
 } from "../src/lib/data/schemas";
 import {
-  buildCapacityHistory,
   buildGenerationHistory,
   buildProvinceResolver,
   normalizePlants,
@@ -140,7 +138,7 @@ const main = async () => {
   await mkdir(OUT_DIR, { recursive: true });
 
   console.log("Resolving datasets…");
-  const [plantsRes, projectsRes, powerRes, genRes, officialGenRes, mixRes] = await Promise.all([
+  const [plantsRes, projectsRes, genRes, officialGenRes, mixRes] = await Promise.all([
     resolveResource(
       CKAN.gob,
       "generacion-electrica-centrales-de-generacion",
@@ -151,7 +149,6 @@ const main = async () => {
       "centrales-energia-renovables",
       "Centrales y Proyectos de centrales de energía renovable",
     ),
-    resolveResource(CKAN.energia, "publicaciones-cammesa", "Potencia instalada"),
     resolveResource(CKAN.energia, "publicaciones-cammesa", "Generación histórica"),
     resolveResource(
       CKAN.gob,
@@ -166,16 +163,14 @@ const main = async () => {
   ]);
 
   console.log("Downloading…");
-  const [provinces, plantsCsv, projectsCsv, powerCsv, genCsv, officialCsv, mixCsv] =
-    await Promise.all([
-      fetchProvinces(),
-      getText(plantsRes.url),
-      getText(projectsRes.url),
-      getText(powerRes.url),
-      getText(genRes.url),
-      getText(officialGenRes.url),
-      getText(mixRes.url),
-    ]);
+  const [provinces, plantsCsv, projectsCsv, genCsv, officialCsv, mixCsv] = await Promise.all([
+    fetchProvinces(),
+    getText(plantsRes.url),
+    getText(projectsRes.url),
+    getText(genRes.url),
+    getText(officialGenRes.url),
+    getText(mixRes.url),
+  ]);
 
   const resolveProvince = buildProvinceResolver(provinces.features.map((f) => f.properties));
 
@@ -188,11 +183,6 @@ const main = async () => {
     projectSchema.array(),
     normalizeProjects(parseCsv(projectsCsv), resolveProvince),
     "projects",
-  );
-  const capacityHistory = validate(
-    capacityHistorySchema,
-    buildCapacityHistory(parseCsv(powerCsv)),
-    "capacity history",
   );
   const generationHistory = validate(
     generationYearSchema.array(),
@@ -237,8 +227,8 @@ const main = async () => {
         },
         {
           id: "cammesa",
-          name: "Datos de CAMMESA: potencia instalada y generación histórica",
-          url: powerRes.datasetUrl,
+          name: "Datos de CAMMESA: generación histórica (hasta febrero de 2020)",
+          url: genRes.datasetUrl,
         },
         {
           id: "ambiente",
@@ -259,7 +249,6 @@ const main = async () => {
     await Promise.all([
       write("plants.json", plants),
       write("projects.json", projects),
-      write("capacity-history.json", capacityHistory),
       write("generation-history.json", generationHistory),
       write("official-generation.json", officialGeneration),
       write("renewable-mix.json", renewableMix),
@@ -270,9 +259,7 @@ const main = async () => {
   // The timestamp only moves when the data does, so unchanged runs leave no diff.
   await write("meta.json", dataChanged ? { ...meta, generatedAt: new Date().toISOString() } : meta);
 
-  console.log(
-    `Done: ${plants.length} plants, ${projects.length} projects, ${capacityHistory.length} monthly capacity points.`,
-  );
+  console.log(`Done: ${plants.length} plants, ${projects.length} projects.`);
 };
 
 main().catch((err) => {

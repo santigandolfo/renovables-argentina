@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/mapa", key: "map" },
   { href: "/provincias", key: "provinces" },
   { href: "/evolucion", key: "evolution" },
+  { href: "/almacenamiento", key: "storage" },
   { href: "/acerca", key: "about" },
 ] as const;
 
