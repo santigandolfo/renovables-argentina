@@ -52,6 +52,7 @@ export default async function AboutPage() {
             <li>{t("methodology3")}</li>
             <li>{t("methodology4")}</li>
             <li>{t("methodology5")}</li>
+            <li>{t("methodology6")}</li>
           </ul>
         </Section>
 

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -16,7 +16,9 @@ import type { ProvinceStat } from "@/lib/data/aggregate";
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { numberFormats } from "@/lib/format";
 import { TECH_KEYS } from "@/lib/technologies";
+import { useColorScheme } from "@/lib/use-color-scheme";
 import { BasemapPreconnect } from "./basemap-preconnect";
+import { RAMP } from "./ramp";
 
 const ProvincesMap = dynamic(() => import("./provinces-map"), {
   ssr: false,
@@ -42,8 +44,28 @@ export function ProvincesExplorer({
       renewableShare: t("metricRenewableShare"),
       totalMw: t("metricTotalMw"),
     })[m];
+  const scheme = useColorScheme();
   const [metric, setMetric] = useState<Metric>("renewableMw");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  // Metric and province live in the URL (?indicador=&provincia=) so views can be shared.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const m = METRICS.find((x) => x === params.get("indicador"));
+    const id = params.get("provincia");
+    if (m) setMetric(m);
+    if (id && stats.some((s) => s.id === id)) setSelectedId(id);
+  }, [stats]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (metric === METRICS[0]) params.delete("indicador");
+    else params.set("indicador", metric);
+    if (selectedId) params.set("provincia", selectedId);
+    else params.delete("provincia");
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+  }, [metric, selectedId]);
 
   const { int, percent: pct } = numberFormats(format);
   const show = (s: ProvinceStat) =>
@@ -77,14 +99,33 @@ export function ProvincesExplorer({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
-        <div className="h-[60vh] min-h-96 overflow-hidden rounded-xl border border-border">
-          <ProvincesMap
-            geojson={geojson}
-            values={values}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            label={t("mapLabel")}
-          />
+        <div className="space-y-2">
+          <div className="h-[60vh] min-h-96 overflow-hidden rounded-xl border border-border">
+            <ProvincesMap
+              geojson={geojson}
+              values={values}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+              label={t("mapLabel")}
+            />
+          </div>
+          <div
+            className="flex items-center gap-2 text-xs text-muted-foreground"
+            role="img"
+            aria-label={`${t("legend")}: 0 – ${show({ ...ranked[0], [metric]: maxValue })}`}
+          >
+            <span>0</span>
+            <span
+              aria-hidden
+              className="h-2.5 w-40 rounded-full"
+              style={{ background: `linear-gradient(to right, ${RAMP[scheme].join(", ")})` }}
+            />
+            <span>{show({ ...ranked[0], [metric]: maxValue })}</span>
+            <span className="ml-2 flex items-center gap-1.5">
+              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-border" />
+              {t("legendNone")}
+            </span>
+          </div>
         </div>
 
         <aside className="space-y-4">

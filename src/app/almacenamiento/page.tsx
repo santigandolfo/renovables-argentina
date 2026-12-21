@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { BESS_COLOR, type MappedBess } from "@/components/maps/bess-map";
+import type { MappedBess } from "@/components/maps/bess-map";
 import { BessMapLoader } from "@/components/maps/bess-map-loader";
+import { BESS_STATUS_COLOR } from "@/components/maps/bess-status";
 import { BarList } from "@/components/ui/bar-list";
 import { KpiCard } from "@/components/ui/kpi-card";
 import { LazyMount } from "@/components/ui/lazy-mount";
@@ -33,10 +34,20 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const awarded = sum(bess.programs.map((p) => p.awardedMw));
 const gba = bess.programs.find((p) => p.id === "almagba");
 const gbaProjects = bess.projects.filter((p) => p.program === "almagba");
-const mw2026 = sum(gbaProjects.filter((p) => p.expected.startsWith("2026")).map((p) => p.mw));
+const pending2026 = gbaProjects.filter(
+  (p) => p.expected.startsWith("2026") && p.status !== "operating",
+);
+const mw2026 = sum(pending2026.map((p) => p.mw));
 const mw2027 = sum(gbaProjects.filter((p) => p.expected === "2027").map((p) => p.mw));
 const sadi = bess.programs.find((p) => p.id === "almasadi");
 const undetailed = (gba?.awardedMw ?? 0) - (gba?.namedMw ?? 0);
+const STATUS_RANK = { operating: 0, imminent: 1, planned: 2 } as const;
+const tableProjects = [...gbaProjects].sort(
+  (a, b) =>
+    STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
+    a.expected.localeCompare(b.expected) ||
+    b.mw - a.mw,
+);
 const mapped = bess.projects.filter((p): p is MappedBess => p.lat !== null && p.lon !== null);
 
 export default async function StoragePage() {
@@ -84,6 +95,21 @@ export default async function StoragePage() {
             <BessMapLoader projects={mapped} />
           </LazyMount>
         </div>
+        <ul
+          aria-label={t("legendLabel")}
+          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
+        >
+          {(["operating", "imminent", "planned"] as const).map((status) => (
+            <li key={status} className="flex items-center gap-1.5">
+              <span
+                aria-hidden
+                className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                style={{ backgroundColor: BESS_STATUS_COLOR[status] }}
+              />
+              {t(`status_${status}`)}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -91,16 +117,22 @@ export default async function StoragePage() {
           <BarList
             rows={[
               {
-                label: t("yearDec2026"),
+                label: t("yearOperating"),
+                value: bess.operatingMw,
+                display: `${n(bess.operatingMw)} MW`,
+                color: BESS_STATUS_COLOR.operating,
+              },
+              {
+                label: t("yearPending2026"),
                 value: mw2026,
                 display: `${n(mw2026)} MW`,
-                color: BESS_COLOR,
+                color: BESS_STATUS_COLOR.imminent,
               },
               {
                 label: t("year2027"),
                 value: mw2027,
                 display: `${n(mw2027)} MW`,
-                color: BESS_COLOR,
+                color: BESS_STATUS_COLOR.planned,
               },
               {
                 label: t("yearUndated"),
@@ -148,10 +180,11 @@ export default async function StoragePage() {
               <TableHead className="text-right">MWh</TableHead>
               <TableHead>{t("colDistributor")}</TableHead>
               <TableHead>{t("colExpected")}</TableHead>
+              <TableHead>{t("colStatus")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {gbaProjects.map((p) => (
+            {tableProjects.map((p) => (
               <TableRow key={p.id}>
                 <TableCell className="font-medium">{p.name}</TableCell>
                 <TableCell>{p.company}</TableCell>
@@ -159,6 +192,7 @@ export default async function StoragePage() {
                 <TableCell className="text-right tabular-nums">{p.mwh ? n(p.mwh) : "—"}</TableCell>
                 <TableCell>{p.distributor ?? "—"}</TableCell>
                 <TableCell>{p.expected}</TableCell>
+                <TableCell>{t(`status_${p.status}`)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

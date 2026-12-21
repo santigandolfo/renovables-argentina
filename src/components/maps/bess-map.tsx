@@ -9,10 +9,19 @@ import MapGL, { Layer, NavigationControl, Popup, Source } from "react-map-gl/map
 import type { BessProject } from "@/lib/data/schemas";
 import { useColorScheme } from "@/lib/use-color-scheme";
 import { BASEMAP_STYLE } from "./basemap";
+import { BESS_STATUS_COLOR, STATUS_RANK } from "./bess-status";
 import { AMBA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
 
-export const BESS_COLOR = "#0d9488";
+const circleColor: ExpressionSpecification = [
+  "match",
+  ["get", "status"],
+  "operating",
+  BESS_STATUS_COLOR.operating,
+  "imminent",
+  BESS_STATUS_COLOR.imminent,
+  BESS_STATUS_COLOR.planned,
+];
 
 const radius: ExpressionSpecification = [
   "interpolate",
@@ -38,7 +47,7 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
       features: projects.map((p) => ({
         type: "Feature",
         geometry: { type: "Point", coordinates: [p.lon, p.lat] },
-        properties: { id: p.id, mw: p.mw },
+        properties: { id: p.id, mw: p.mw, status: p.status, rank: STATUS_RANK[p.status] },
       })),
     }),
     [projects],
@@ -66,10 +75,11 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
         <Layer
           id="bess"
           type="circle"
+          layout={{ "circle-sort-key": ["get", "rank"] }}
           paint={{
-            "circle-color": BESS_COLOR,
+            "circle-color": circleColor,
             "circle-radius": radius,
-            "circle-opacity": 0.75,
+            "circle-opacity": 0.85,
             "circle-stroke-color": scheme === "dark" ? "#0c0a09" : "#ffffff",
             "circle-stroke-width": 1.5,
           }}
@@ -87,6 +97,7 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
           <div className="space-y-1 text-sm">
             <p className="font-semibold">{selected.name}</p>
             <p className="text-muted-foreground">{selected.company}</p>
+            <p>{t(`status_${selected.status}`)}</p>
             <p>
               {format.number(selected.mw)} MW
               {selected.mwh ? ` · ${format.number(selected.mwh)} MWh` : ""}

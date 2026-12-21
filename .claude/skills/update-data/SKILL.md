@@ -118,6 +118,9 @@ Rules:
 - Keep `programs[].namedMw` equal to the sum of listed projects and `awardedMw` equal to the
   awarded total; if sources disagree (e.g. 667 vs 713 MW), keep the resolution figure and mention
   the gap in the UI text (`Storage.tableNote`). `tests/bess.test.ts` enforces the arithmetic.
+- Each project has a `status`: `operating` (in service; `operatingMw` must equal their sum, enforced by
+  the tests), `imminent` (an official source announces commissioning within weeks) or `planned`.
+  Move projects between statuses as commissioning news appears (Alma Sur went live 18/12/2026).
 - `expected` is "YYYY" or "YYYY-MM" as reported; update the chart groupings in
   `src/app/almacenamiento/page.tsx` when new years appear.
 

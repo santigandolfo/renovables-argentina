@@ -94,6 +94,7 @@ export function StackedChart({ kind, data, techs, label, unit, percent, height =
           String(row.x),
           ...techs.map((tech) => (row[tech] === undefined ? "—" : fmt(row[tech]))),
         ])}
+        csv={{ name: label, rows: data.map((row) => [row.x, ...techs.map((tech) => row[tech])]) }}
       />
     </div>
   );

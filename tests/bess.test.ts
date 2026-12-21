@@ -26,6 +26,13 @@ describe("curated BESS data", () => {
     expect(total).toBe(sadi?.awardedMw);
   });
 
+  it("operating power equals the sum of operating projects", () => {
+    const sum = bess.projects
+      .filter((p) => p.status === "operating")
+      .reduce((acc, p) => acc + p.mw, 0);
+    expect(bess.operatingMw).toBe(sum);
+  });
+
   it("references only declared sources and has complete coordinates or none", () => {
     const ids = new Set(bess.sources.map((s) => s.id));
     for (const p of bess.projects) {
