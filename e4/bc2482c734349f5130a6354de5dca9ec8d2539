@@ -1,0 +1,43 @@
+.claude/skills/update-data/SKILL.md
+  s_feb8d396c7baa0::t_0947925bd1a801 121-123
+messages/es.json
+  s_feb8d396c7baa0::t_5fa76923a878f1 112-115,158-159,173-175,178-179,181,186,201,206-214
+src/app/acerca/page.tsx
+  s_feb8d396c7baa0::t_933f8278892b2d 55
+src/app/almacenamiento/page.tsx
+  s_feb8d396c7baa0::t_476822552ab67a 4,6,37-40,44-50,98-112,120-126,129,135,183,187,195
+src/app/provincias/page.tsx
+  s_feb8d396c7baa0::t_06d2461ff706e2 2,7-9,18-19,24-30,34-41
+src/components/maps/bess-map.tsx
+  s_feb8d396c7baa0::t_968ca10e74a0f9 12,16-24,50,78,80,82,100
+src/components/maps/bess-status.ts
+  s_feb8d396c7baa0::t_d86d8305a971ec 1-14
+src/components/maps/provinces-explorer.tsx
+  s_feb8d396c7baa0::t_2720984a4cf31e 19,21,47,83-109
+src/components/maps/provinces-map.tsx
+  s_feb8d396c7baa0::t_c94cea321d9bd2 13,30
+src/components/maps/ramp.ts
+  s_feb8d396c7baa0::t_7c5e8a067ae8e5 1-5
+src/data/curated/bess-projects.json
+  s_feb8d396c7baa0::t_9342622627bc71 2-4,6-20,67-94,97-116,131,146-147,152,161-162,176-177,191,206,221,236,251,266,281
+src/lib/data/schemas.ts
+  s_feb8d396c7baa0::t_b30651caa2f954 158,160-161
+tests/bess.test.ts
+  s_feb8d396c7baa0::t_2a55d9688fb193 29-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4bc2482c734349f5130a6354de5dca9ec8d2539",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
