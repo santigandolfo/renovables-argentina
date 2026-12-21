@@ -12,6 +12,9 @@ export const sumByTech = (plants: Plant[]): ByTech => {
 export const renewableMw = (byTech: ByTech): number =>
   RENEWABLE_TECHS.reduce((sum, t) => sum + byTech[t], 0);
 
+export const sumTechs = (byTech: ByTech, techs: readonly TechKey[]): number =>
+  techs.reduce((sum, t) => sum + byTech[t], 0);
+
 export const totalMw = (byTech: ByTech): number =>
   Object.values(byTech).reduce((sum, v) => sum + v, 0);
 

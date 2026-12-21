@@ -20,6 +20,19 @@ export const RENEWABLE_TECHS: readonly TechKey[] = [
   "biogas",
 ];
 
+/**
+ * How "renewable" is counted. `ley`: Ley 27.191 (hydro up to 50 MW). `renovable`: all hydro,
+ * the EU/IEA/Ember criterion. `limpia`: renewable plus nuclear. Each set contains the previous.
+ */
+export const DEFINITIONS = ["ley", "renovable", "limpia"] as const;
+export type Definition = (typeof DEFINITIONS)[number];
+
+export const DEFINITION_TECHS: Record<Definition, readonly TechKey[]> = {
+  ley: RENEWABLE_TECHS,
+  renovable: [...RENEWABLE_TECHS, "hydro_large"],
+  limpia: [...RENEWABLE_TECHS, "hydro_large", "nuclear"],
+};
+
 export const isRenewable = (tech: TechKey): boolean => RENEWABLE_TECHS.includes(tech);
 
 /** Hex colors shared by charts, maps and legends; readable on light and dark backgrounds. */

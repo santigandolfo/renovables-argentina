@@ -1,4 +1,4 @@
-import { renewableMw, totalMw } from "@/lib/data/aggregate";
+import { renewableMw, sumTechs, totalMw } from "@/lib/data/aggregate";
 import type {
   CapacityEntry,
   CuratedGenerationEntry,
@@ -6,7 +6,7 @@ import type {
   OfficialGeneration,
   RenewableMix,
 } from "@/lib/data/schemas";
-import { RENEWABLE_TECHS, TECH_KEYS } from "@/lib/technologies";
+import { RENEWABLE_TECHS, TECH_KEYS, type TechKey } from "@/lib/technologies";
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const toTwh = (gwh: number) => Math.round(gwh / 100) / 10;
@@ -27,21 +27,21 @@ export const withGap = <T extends Point>(rows: T[]): (Point | T)[] => {
   return out;
 };
 
-/** Renewable capacity (MW) per technology at each year-end. */
-export const renewableCapacitySeries = (entries: CapacityEntry[]) =>
+/** Capacity (MW) of the given technologies at each year-end. */
+export const capacitySeries = (entries: CapacityEntry[], techs: readonly TechKey[]) =>
   withGap(
     entries.map((e) => ({
       x: String(e.year),
-      ...Object.fromEntries(RENEWABLE_TECHS.map((t) => [t, e.byTech[t]])),
+      ...Object.fromEntries(techs.map((t) => [t, e.byTech[t]])),
     })),
   );
 
-/** Renewable share of installed capacity, in percent. */
-export const capacityShareSeries = (entries: CapacityEntry[]) =>
+/** Share (%) of installed capacity held by the given technologies. */
+export const capacityShareSeries = (entries: CapacityEntry[], techs: readonly TechKey[]) =>
   withGap(
     entries.map((e) => ({
       x: String(e.year),
-      capacity: round1((renewableMw(e.byTech) / e.totalMw) * 100),
+      capacity: round1((sumTechs(e.byTech, techs) / e.totalMw) * 100),
     })),
   );
 

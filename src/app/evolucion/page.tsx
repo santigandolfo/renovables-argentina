@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { CapacityCharts } from "@/components/charts/capacity-charts";
 import { ShareLineChart } from "@/components/charts/share-line-chart";
 import { StackedChart } from "@/components/charts/stacked-chart";
+import { DefinitionPicker } from "@/components/definition/definition-picker";
 import { BarList } from "@/components/ui/bar-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
@@ -17,13 +19,7 @@ import {
 import { pipelineByTech } from "@/lib/data/aggregate";
 import { numberFormats } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
-import {
-  capacityShareSeries,
-  generationShareSeries,
-  generationTwhSeries,
-  renewableCapacitySeries,
-  renewableMixSeries,
-} from "@/lib/series";
+import { generationShareSeries, generationTwhSeries, renewableMixSeries } from "@/lib/series";
 import { LEY_27191_OBSERVED, LEY_27191_TARGETS } from "@/lib/targets";
 import { RENEWABLE_TECHS, TECH_KEYS } from "@/lib/technologies";
 
@@ -32,8 +28,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({ title: t("title"), description: t("description"), path: "/evolucion" });
 }
 
-const capacityData = renewableCapacitySeries(officialCapacity.entries);
-const capacityShare = capacityShareSeries(officialCapacity.entries);
 const generationShare = generationShareSeries(generationHistory, officialGeneration);
 const generationData = generationTwhSeries(generationHistory, curatedGeneration.entries);
 const mixData = renewableMixSeries(renewableMix);
@@ -49,25 +43,10 @@ export default async function EvolutionPage() {
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />
+      <DefinitionPicker />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title={t("capacityTitle")} info={t("capacityDescription")}>
-          <StackedChart
-            kind="bar"
-            data={capacityData}
-            techs={RENEWABLE_TECHS}
-            unit={tc("mw")}
-            label={label(t("capacityTitle"))}
-          />
-        </Section>
-
-        <Section title={t("capacityShareTitle")} info={t("capacityShareDescription")}>
-          <ShareLineChart
-            data={capacityShare}
-            series={[{ key: "capacity", label: t("capacityShareTitle"), color: "#15803d" }]}
-            label={label(t("capacityShareTitle"))}
-          />
-        </Section>
+        <CapacityCharts entries={officialCapacity.entries} />
 
         <Section title={t("targetTitle")} info={t("targetDescription")}>
           <BarList

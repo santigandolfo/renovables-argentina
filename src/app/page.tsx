@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { DefinitionPicker } from "@/components/definition/definition-picker";
+import { HeadlineKpis, TopProvinces } from "@/components/home/headline";
 import { JsonLd } from "@/components/json-ld";
-import { BarList } from "@/components/ui/bar-list";
-import { KpiCard } from "@/components/ui/kpi-card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
@@ -18,21 +18,19 @@ import {
   projects,
   provinces,
 } from "@/lib/data";
-import { pipelineByTech, renewableMw, statsByProvince } from "@/lib/data/aggregate";
-import { numberFormats } from "@/lib/format";
+import { pipelineByTech, statsByProvince } from "@/lib/data/aggregate";
 import { pageMetadata } from "@/lib/seo";
 import { TECH_KEYS } from "@/lib/technologies";
 
 const { asOf, sourceId, byTech, totalMw: total } = latestOfficialCapacity;
 const totalsSource = officialCapacity.sources.find((s) => s.id === sourceId);
-const renewable = renewableMw(byTech);
 const pipeline = pipelineByTech(projects);
 const pipelineCount = pipeline.reduce((sum, r) => sum + r.count, 0);
 const pipelineMw = pipeline.reduce((sum, r) => sum + r.mw, 0);
-const topProvinces = statsByProvince(plants, provinces)
-  .filter((p) => p.renewableMw > 0)
-  .sort((a, b) => b.renewableMw - a.renewableMw)
-  .slice(0, 6);
+const provinceStats = statsByProvince(plants, provinces).map(({ name, byTech }) => ({
+  name,
+  byTech,
+}));
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
@@ -49,7 +47,6 @@ export default function Home() {
     year: "numeric",
     timeZone: "UTC",
   });
-  const { int, percent } = numberFormats(format);
 
   const explore = [
     { href: "/mapa", title: t("exploreMap"), text: t("exploreMapText") },
@@ -101,28 +98,15 @@ export default function Home() {
       <JsonLd data={jsonLd} />
       <PageHeader title={t("title")} description={t("subtitle")} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
-          label={t("kpiRenewable")}
-          value={`${int(renewable)} ${tc("mw")}`}
-          hint={t("kpiRenewableHint", { date })}
-        />
-        <KpiCard
-          label={t("kpiShare")}
-          value={percent(renewable / total)}
-          hint={t("kpiShareHint", { date })}
-        />
-        <KpiCard
-          label={t("kpiTotal")}
-          value={`${int(total)} ${tc("mw")}`}
-          hint={t("kpiTotalHint", { date })}
-        />
-        <KpiCard
-          label={t("kpiPipeline")}
-          value={int(pipelineCount)}
-          hint={t("kpiPipelineHint", { count: int(pipelineCount), mw: int(pipelineMw) })}
-        />
-      </div>
+      <DefinitionPicker />
+
+      <HeadlineKpis
+        byTech={byTech}
+        total={total}
+        date={date}
+        pipelineCount={pipelineCount}
+        pipelineMw={pipelineMw}
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title={t("byTechTitle", { date })} info={t("byTechDescription")}>
@@ -134,16 +118,7 @@ export default function Home() {
           />
         </Section>
 
-        <Section title={t("topProvincesTitle")} info={t("topProvincesDescription")}>
-          <BarList
-            rows={topProvinces.map((p) => ({
-              label: p.name,
-              value: p.renewableMw,
-              display: `${int(p.renewableMw)} ${tc("mw")}`,
-              color: "var(--primary)",
-            }))}
-          />
-        </Section>
+        <TopProvinces provinces={provinceStats} />
       </div>
 
       <section aria-labelledby="explore">
