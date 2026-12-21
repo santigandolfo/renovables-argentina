@@ -8,6 +8,8 @@ export interface TechBarRow {
   value: number;
   /** Optional text shown instead of the formatted value. */
   label?: string;
+  /** Draw faded, for technologies outside the current selection. */
+  muted?: boolean;
 }
 
 /** Bars per technology, in the technology's color. */
@@ -21,7 +23,9 @@ export function TechBars({ rows, unit }: { rows: TechBarRow[]; unit: string }) {
         label: t(row.tech),
         value: row.value,
         display: row.label ?? `${int(row.value)} ${unit}`,
-        color: TECH_COLOR[row.tech],
+        color: row.muted
+          ? `color-mix(in srgb, ${TECH_COLOR[row.tech]} 30%, transparent)`
+          : TECH_COLOR[row.tech],
       }))}
     />
   );

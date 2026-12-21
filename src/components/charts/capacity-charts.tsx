@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useDefinition } from "@/components/definition/definition-provider";
+import { useTechSelection } from "@/components/filters/tech-selection-provider";
 import { Section } from "@/components/ui/section";
 import type { CapacityEntry } from "@/lib/data/schemas";
 import { capacitySeries, capacityShareSeries } from "@/lib/series";
@@ -11,12 +11,10 @@ import { StackedChart } from "./stacked-chart";
 /** Installed capacity by technology and its share of the total, under the chosen definition. */
 export function CapacityCharts({ entries }: { entries: CapacityEntry[] }) {
   const t = useTranslations("Evolution");
-  const td = useTranslations("Definition");
   const tc = useTranslations("Common");
-  const { definition, techs } = useDefinition();
-  const kind = td(`kind_${definition}`);
-  const title = t("capacityTitle", { kind });
-  const shareTitle = t("capacityShareTitle", { kind });
+  const { techs } = useTechSelection();
+  const title = t("capacityTitle");
+  const shareTitle = t("capacityShareTitle");
   const label = (text: string) => t("chartLabel", { title: text });
 
   return (

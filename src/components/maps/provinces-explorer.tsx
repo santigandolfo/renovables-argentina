@@ -3,16 +3,9 @@
 import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
-import { DefinitionPicker } from "@/components/definition/definition-picker";
-import { useDefinition } from "@/components/definition/definition-provider";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { TechFilter } from "@/components/filters/tech-filter";
+import { useTechSelection } from "@/components/filters/tech-selection-provider";
+import { Segmented } from "@/components/ui/segmented";
 import { TechBars } from "@/components/ui/tech-bars";
 import { type ByTech, type ProvinceStat, sumTechs } from "@/lib/data/aggregate";
 import type { ProvinceCollection } from "@/lib/data/schemas";
@@ -44,9 +37,7 @@ export function ProvincesExplorer({
   officialDate: string;
 }) {
   const t = useTranslations("Provinces");
-  const td = useTranslations("Definition");
-  const { definition, techs } = useDefinition();
-  const kind = td(`kind_${definition}`);
+  const { techs } = useTechSelection();
   const stats = useMemo(
     () =>
       rawStats.map((s) => {
@@ -63,8 +54,8 @@ export function ProvincesExplorer({
   const format = useFormatter();
   const metricLabel = (m: Metric) =>
     ({
-      renewableMw: t("metricRenewableMw", { kind }),
-      renewableShare: t("metricRenewableShare", { kind }),
+      renewableMw: t("metricRenewableMw"),
+      renewableShare: t("metricRenewableShare"),
       totalMw: t("metricTotalMw"),
     })[m];
   const scheme = useColorScheme();
@@ -108,31 +99,21 @@ export function ProvincesExplorer({
   return (
     <div className="space-y-4">
       <BasemapPreconnect />
-      <DefinitionPicker />
+      <TechFilter />
       <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
         {t("coverage", {
           listed: int(listedMw),
           share: pct(officialMw > 0 ? listedMw / officialMw : 0),
           official: int(officialMw),
           date: officialDate,
-          kind,
         })}
       </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <Label htmlFor="metric">{t("metric")}</Label>
-        <Select value={metric} onValueChange={(v) => setMetric(v as Metric)}>
-          <SelectTrigger id="metric" className="w-64 max-w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {METRICS.map((m) => (
-              <SelectItem key={m} value={m}>
-                {metricLabel(m)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <Segmented
+        label={t("metric")}
+        value={metric}
+        onChange={setMetric}
+        options={METRICS.map((m) => ({ value: m, label: metricLabel(m) }))}
+      />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-2">
