@@ -58,9 +58,10 @@ test("chart info tooltip opens on hover", async ({ page }) => {
 
 test("province metric select changes the ranking", async ({ page }) => {
   await page.goto("/provincias");
-  await page.getByRole("combobox").click();
+  const metric = page.getByRole("combobox", { name: "Indicador" });
+  await metric.click();
   await page.getByRole("option", { name: "Participación renovable (%)" }).click();
-  await expect(page.getByRole("combobox")).toContainText("Participación renovable");
+  await expect(metric).toContainText("Participación renovable");
 });
 
 test("province selection is shareable through the URL", async ({ page }) => {
@@ -82,4 +83,18 @@ test("chart data can be downloaded as CSV", async ({ page }) => {
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Descargar CSV" }).first().click();
   expect((await download).suggestedFilename()).toMatch(/\.csv$/);
+});
+
+test("definition selector changes the headline and persists across pages", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("8.341 MW")).toBeVisible();
+  await page.getByRole("combobox", { name: "Qué se cuenta como renovable" }).click();
+  await page.getByRole("option", { name: /Limpia/ }).click();
+  await expect(page.getByText("Potencia limpia instalada")).toBeVisible();
+  await expect(page.getByText("8.341 MW")).toHaveCount(0);
+  await page.getByRole("link", { name: "Evolución", exact: true }).first().click();
+  await expect(
+    page.getByRole("heading", { name: /Potencia limpia instalada por año/ }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/definicion=limpia/);
 });

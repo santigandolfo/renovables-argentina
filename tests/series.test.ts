@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
 import type { CapacityEntry, OfficialGeneration } from "../src/lib/data/schemas";
 import {
+  capacitySeries,
   capacityShareSeries,
   generationShareSeries,
-  renewableCapacitySeries,
   withGap,
 } from "../src/lib/series";
-import { emptyByTech } from "../src/lib/technologies";
+import {
+  DEFINITION_TECHS,
+  DEFINITIONS,
+  emptyByTech,
+  RENEWABLE_TECHS,
+} from "../src/lib/technologies";
 
 describe("withGap", () => {
   it("inserts empty points for skipped years", () => {
@@ -31,7 +36,7 @@ describe("capacity series", () => {
   const entries = [entry(2022, 100, 900), entry(2024, 300, 700)];
 
   it("keeps only renewable technologies and leaves 2023 empty", () => {
-    const rows = renewableCapacitySeries(entries);
+    const rows = capacitySeries(entries, RENEWABLE_TECHS);
     expect(rows.map((r) => r.x)).toEqual(["2022", "2023", "2024"]);
     expect(rows[0]).toMatchObject({ wind: 100, solar: 0 });
     expect(rows[0]).not.toHaveProperty("thermal");
@@ -39,7 +44,7 @@ describe("capacity series", () => {
   });
 
   it("computes the renewable share in percent", () => {
-    const rows = capacityShareSeries(entries);
+    const rows = capacityShareSeries(entries, RENEWABLE_TECHS);
     expect(rows[0]).toMatchObject({ capacity: 10 });
     expect(rows[2]).toMatchObject({ capacity: 30 });
   });
@@ -56,5 +61,35 @@ describe("generationShareSeries", () => {
 
     const skewed = [{ ...official[0], totalGwh: 80 }];
     expect(generationShareSeries([], skewed)[0]).toMatchObject({ renewable: 40 });
+  });
+});
+
+describe("definitions", () => {
+  it("each definition contains the previous one", () => {
+    for (let i = 1; i < DEFINITIONS.length; i++) {
+      const prev = DEFINITION_TECHS[DEFINITIONS[i - 1]];
+      const next = DEFINITION_TECHS[DEFINITIONS[i]];
+      expect(next.length).toBeGreaterThan(prev.length);
+      for (const tech of prev) expect(next).toContain(tech);
+    }
+  });
+
+  it("never counts thermal power", () => {
+    for (const d of DEFINITIONS) expect(DEFINITION_TECHS[d]).not.toContain("thermal");
+  });
+
+  it("changes the capacity share when hydro and nuclear are added", () => {
+    const e: CapacityEntry = {
+      year: 2025,
+      asOf: "2025-12",
+      sourceId: "s",
+      totalMw: 100,
+      byTech: { ...emptyByTech(), wind: 10, hydro_large: 20, nuclear: 5, thermal: 65 },
+    };
+    const share = (d: (typeof DEFINITIONS)[number]) =>
+      capacityShareSeries([e], DEFINITION_TECHS[d])[0];
+    expect(share("ley")).toMatchObject({ capacity: 10 });
+    expect(share("renovable")).toMatchObject({ capacity: 30 });
+    expect(share("limpia")).toMatchObject({ capacity: 35 });
   });
 });

@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { DefinitionPicker } from "@/components/definition/definition-picker";
+import { useDefinition } from "@/components/definition/definition-provider";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -12,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { TechBars } from "@/components/ui/tech-bars";
-import type { ProvinceStat } from "@/lib/data/aggregate";
+import { type ByTech, type ProvinceStat, sumTechs } from "@/lib/data/aggregate";
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { numberFormats } from "@/lib/format";
 import { TECH_KEYS } from "@/lib/technologies";
@@ -29,19 +31,40 @@ type Metric = "renewableMw" | "renewableShare" | "totalMw";
 const METRICS: Metric[] = ["renewableMw", "renewableShare", "totalMw"];
 
 export function ProvincesExplorer({
-  stats,
+  stats: rawStats,
   geojson,
+  officialByTech,
+  officialDate,
 }: {
   stats: ProvinceStat[];
   geojson: ProvinceCollection;
+  /** CAMMESA installed capacity by technology, for the coverage note. */
+  officialByTech: ByTech;
+  /** Month of that report, already formatted. */
+  officialDate: string;
 }) {
   const t = useTranslations("Provinces");
+  const td = useTranslations("Definition");
+  const { definition, techs } = useDefinition();
+  const kind = td(`kind_${definition}`);
+  const stats = useMemo(
+    () =>
+      rawStats.map((s) => {
+        const renewable = sumTechs(s.byTech, techs);
+        return {
+          ...s,
+          renewableMw: renewable,
+          renewableShare: s.totalMw > 0 ? renewable / s.totalMw : 0,
+        };
+      }),
+    [rawStats, techs],
+  );
   const tc = useTranslations("Common");
   const format = useFormatter();
   const metricLabel = (m: Metric) =>
     ({
-      renewableMw: t("metricRenewableMw"),
-      renewableShare: t("metricRenewableShare"),
+      renewableMw: t("metricRenewableMw", { kind }),
+      renewableShare: t("metricRenewableShare", { kind }),
       totalMw: t("metricTotalMw"),
     })[m];
   const scheme = useColorScheme();
@@ -54,8 +77,8 @@ export function ProvincesExplorer({
     const m = METRICS.find((x) => x === params.get("indicador"));
     const id = params.get("provincia");
     if (m) setMetric(m);
-    if (id && stats.some((s) => s.id === id)) setSelectedId(id);
-  }, [stats]);
+    if (id && rawStats.some((s) => s.id === id)) setSelectedId(id);
+  }, [rawStats]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -71,6 +94,9 @@ export function ProvincesExplorer({
   const show = (s: ProvinceStat) =>
     metric === "renewableShare" ? pct(s.renewableShare) : `${int(s[metric])} ${tc("mw")}`;
 
+  const listedMw = stats.reduce((sum, s) => sum + s.renewableMw, 0);
+  const officialMw = sumTechs(officialByTech, techs);
+
   const ranked = useMemo(() => [...stats].sort((a, b) => b[metric] - a[metric]), [stats, metric]);
   const values = useMemo(
     () => Object.fromEntries(stats.map((s) => [s.id, s[metric]])),
@@ -82,6 +108,16 @@ export function ProvincesExplorer({
   return (
     <div className="space-y-4">
       <BasemapPreconnect />
+      <DefinitionPicker />
+      <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+        {t("coverage", {
+          listed: int(listedMw),
+          share: pct(officialMw > 0 ? listedMw / officialMw : 0),
+          official: int(officialMw),
+          date: officialDate,
+          kind,
+        })}
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <Label htmlFor="metric">{t("metric")}</Label>
         <Select value={metric} onValueChange={(v) => setMetric(v as Metric)}>
