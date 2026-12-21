@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   const t = useTranslations("Metadata");
@@ -13,7 +14,10 @@ export function Header() {
           {t("title")}
         </Link>
         <NavLinks className="hidden md:block" />
-        <MobileNav />
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

@@ -7,13 +7,20 @@ const QUERY = "(prefers-color-scheme: dark)";
 const subscribe = (onChange: () => void) => {
   const mql = window.matchMedia(QUERY);
   mql.addEventListener("change", onChange);
-  return () => mql.removeEventListener("change", onChange);
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => {
+    mql.removeEventListener("change", onChange);
+    observer.disconnect();
+  };
 };
 
-/** Follows the OS color scheme; "light" during SSR and hydration. */
+const current = (): "light" | "dark" => {
+  const chosen = document.documentElement.dataset.theme;
+  if (chosen === "light" || chosen === "dark") return chosen;
+  return window.matchMedia(QUERY).matches ? "dark" : "light";
+};
+
+/** The theme in effect: the user's choice (data-theme) or the OS scheme; "light" during SSR. */
 export const useColorScheme = (): "light" | "dark" =>
-  useSyncExternalStore(
-    subscribe,
-    () => (window.matchMedia(QUERY).matches ? "dark" : "light"),
-    () => "light",
-  );
+  useSyncExternalStore(subscribe, current, () => "light");

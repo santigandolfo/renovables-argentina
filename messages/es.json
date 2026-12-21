@@ -17,7 +17,9 @@
     "viewData": "Ver datos",
     "period": "Período",
     "province": "Provincia",
-    "downloadCsv": "Descargar CSV"
+    "downloadCsv": "Descargar CSV",
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado"
   },
   "Nav": {
     "label": "Navegación principal",
@@ -68,7 +70,13 @@
     "exploreEvolution": "Evolución histórica",
     "exploreEvolutionText": "Crecimiento de la potencia y de la generación renovable a lo largo de los años.",
     "topProvincesDescription": "Según el listado de centrales de la Secretaría de Energía; solo suma centrales que informan potencia.",
-    "dataNote": "Los totales vienen de CAMMESA. El mapa y el ranking de provincias usan el listado de centrales de la Secretaría de Energía, que refleja el parque hasta aproximadamente 2021-2022 ({count} centrales no informan potencia), por lo que suman menos que el total oficial. Fuente de los totales:"
+    "dataNote": "Los totales vienen de CAMMESA. El mapa y el ranking de provincias usan el listado de centrales de la Secretaría de Energía, que refleja el parque hasta aproximadamente 2021-2022 ({count} centrales no informan potencia), por lo que suman menos que el total oficial. Fuente de los totales:",
+    "headline": "A {date}, el {share} de la potencia instalada de Argentina ({mw} MW) corresponde a {kind}{trend, select, up {, {points} puntos porcentuales más que a fines de {year}} down {, {points} puntos porcentuales menos que a fines de {year}} other {}}.",
+    "headlineKind_renewable": "fuentes renovables",
+    "headlineKind_clean": "fuentes limpias (renovables y nuclear)",
+    "headlineKind_windSolar": "energía eólica y solar",
+    "headlineKind_custom": "las tecnologías elegidas",
+    "sinceYearEnd": "{change} desde fines de {year}"
   },
   "Map": {
     "title": "Mapa de centrales",
@@ -240,5 +248,9 @@
     "preset_renewable": "Renovable",
     "preset_clean": "Renovable + nuclear",
     "preset_windSolar": "Eólica y solar"
+  },
+  "Theme": {
+    "switchTo_light": "Cambiar a tema claro",
+    "switchTo_dark": "Cambiar a tema oscuro"
   }
 }

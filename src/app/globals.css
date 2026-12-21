@@ -23,8 +23,9 @@
   --radius: 0.5rem;
 }
 
+/* Dark follows the OS unless the user picked a theme (data-theme set by ThemeToggle). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #0c0a09;
     --foreground: #f5f5f4;
     --card: #1c1917;
@@ -44,6 +45,27 @@
     --ring: #4ade80;
     --destructive: #f87171;
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #0c0a09;
+  --foreground: #f5f5f4;
+  --card: #1c1917;
+  --card-foreground: #f5f5f4;
+  --popover: #292524;
+  --popover-foreground: #f5f5f4;
+  --primary: #4ade80;
+  --primary-foreground: #052e16;
+  --secondary: #292524;
+  --secondary-foreground: #f5f5f4;
+  --muted: #292524;
+  --muted-foreground: #a8a29e;
+  --accent: #292524;
+  --accent-foreground: #f5f5f4;
+  --border: #292524;
+  --input: #44403c;
+  --ring: #4ade80;
+  --destructive: #f87171;
 }
 
 @theme inline {
