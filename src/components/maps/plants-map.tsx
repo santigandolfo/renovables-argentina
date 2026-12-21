@@ -12,6 +12,7 @@ import { useColorScheme } from "@/lib/use-color-scheme";
 import { BASEMAP_STYLE } from "./basemap";
 import { ARGENTINA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
+import { ProvinceOutlines } from "./province-outlines";
 import type { MapPlant, MapProject } from "./types";
 
 const colorExpression: ExpressionSpecification = [
@@ -111,6 +112,7 @@ export default function PlantsMap({
     >
       <NavigationControl position="top-right" showCompass={false} />
       <MapResetButton view={ARGENTINA_VIEW} />
+      <ProvinceOutlines />
       <Source id="plants" type="geojson" data={plantData}>
         <Layer
           id="plants"

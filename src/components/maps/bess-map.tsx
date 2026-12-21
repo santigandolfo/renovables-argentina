@@ -12,6 +12,7 @@ import { BASEMAP_STYLE } from "./basemap";
 import { BESS_STATUS_COLOR, STATUS_RANK } from "./bess-status";
 import { AMBA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
+import { ProvinceOutlines } from "./province-outlines";
 
 const circleColor: ExpressionSpecification = [
   "match",
@@ -71,6 +72,7 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
     >
       <NavigationControl position="top-right" showCompass={false} />
       <MapResetButton view={AMBA_VIEW} />
+      <ProvinceOutlines />
       <Source id="bess" type="geojson" data={data}>
         <Layer
           id="bess"
