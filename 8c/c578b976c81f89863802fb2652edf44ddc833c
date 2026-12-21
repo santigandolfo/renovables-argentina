@@ -1,0 +1,37 @@
+e2e/smoke.spec.ts
+  s_feb8d396c7baa0::t_9a6204a66304c0 65-85
+messages/es.json
+  s_feb8d396c7baa0::t_c526190cd021da 19-20,45-47,138-143
+src/app/evolucion/page.tsx
+  s_feb8d396c7baa0::t_66550357e73744 2,5,18,27,46-47,72-96
+src/components/charts/chart-data-table.tsx
+  s_feb8d396c7baa0::t_a864ef5c391321 3,5,15-42,45-57,63-68
+src/components/charts/province-stacked-chart.tsx
+  s_feb8d396c7baa0::t_d0f420e05807be 62-65
+src/components/charts/share-line-chart.tsx
+  s_feb8d396c7baa0::t_984eba2eb467ae 76-85
+src/components/charts/stacked-chart.tsx
+  s_feb8d396c7baa0::t_7c06621d9b0103 97
+src/components/layout/footer.tsx
+  s_feb8d396c7baa0::t_40d0ef85df5222 3,13-25
+src/components/maps/provinces-explorer.tsx
+  s_feb8d396c7baa0::t_d9a0fc6a6c339b 5,51-69
+src/lib/targets.ts
+  s_feb8d396c7baa0::t_75dc275708d54c 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8cc578b976c81f89863802fb2652edf44ddc833c",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
