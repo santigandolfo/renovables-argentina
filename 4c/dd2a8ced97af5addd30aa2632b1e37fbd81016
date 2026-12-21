@@ -1,0 +1,47 @@
+e2e/smoke.spec.ts
+  s_feb8d396c7baa0::t_e54fa1eabcd17c 6,59,61-63,87,89-91,93-101
+messages/es.json
+  s_feb8d396c7baa0::t_5dc91ca62bdedb 36,39,52-54,62,101-102,107,109,111,117,122-124,126,135-136,138,146,237-242
+src/app/evolucion/page.tsx
+  s_feb8d396c7baa0::t_c5e4a5849f5548 2,6,41
+src/app/layout.tsx
+  s_feb8d396c7baa0::t_f034f1cf5e975b 5,54,66
+src/app/page.tsx
+  s_feb8d396c7baa0::t_ad5a10e8d0860b 5-6,40,98,109
+src/components/charts/capacity-charts.tsx
+  s_feb8d396c7baa0::t_4062c35602b573 4,15-17
+src/components/charts/province-stacked-chart.tsx
+  s_feb8d396c7baa0::t_8e31e4fccd62be 5,17-18
+src/components/filters/tech-filter.tsx
+  s_feb8d396c7baa0::t_49b60a7a832718 4,6-12,14-21,24-33,35-64
+src/components/filters/tech-selection-provider.tsx
+  s_feb8d396c7baa0::t_9f469626f0bf15 5-12,14-15,17-18,20-21,24-27,30-33,35,44-46,48-49,53-54,61-63,65,67-79,81-82,87
+src/components/home/headline.tsx
+  s_feb8d396c7baa0::t_61b3157641cb8c 4,8,11,31,37,42,65,74,86-105
+src/components/maps/provinces-explorer.tsx
+  s_feb8d396c7baa0::t_0167eea6e8693d 6-8,40,57-58,102,111-116
+src/components/ui/segmented.tsx
+  s_feb8d396c7baa0::t_8b20cf05e9a775 1-51
+src/components/ui/tech-bars.tsx
+  s_feb8d396c7baa0::t_8ce8e0efa66bf1 11-12,26-28
+src/lib/technologies.ts
+  s_feb8d396c7baa0::t_95c8ca80e3037b 23-50
+tests/series.test.ts
+  s_feb8d396c7baa0::t_9724946d19fe8d 10,12-14,69-73,76-79,82,90-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4cdd2a8ced97af5addd30aa2632b1e37fbd81016",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
