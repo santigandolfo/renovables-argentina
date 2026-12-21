@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO, logoShapes } from "@/lib/logo";
 
 export const alt = "Renovables Argentina";
 export const size = { width: 1200, height: 630 };
@@ -18,7 +19,29 @@ export default function OpenGraphImage() {
         color: "#ffffff",
       }}
     >
-      <div style={{ display: "flex", fontSize: 40, opacity: 0.85 }}>⚡ Datos abiertos</div>
+      <div style={{ display: "flex", alignItems: "center", fontSize: 40, opacity: 0.85 }}>
+        {/* biome-ignore lint/a11y/noSvgWithoutTitle: Satori would draw a title as visible text */}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox={`0 0 ${LOGO.box} ${LOGO.box}`}
+          width={72}
+          height={72}
+          style={{ marginRight: 20 }}
+        >
+          <rect
+            width={LOGO.box}
+            height={LOGO.box}
+            rx={LOGO.radius}
+            fill={LOGO.invertedColors.tile}
+          />
+          <g transform={`translate(${LOGO.box / 2} ${LOGO.box / 2})`}>
+            {logoShapes(LOGO.invertedColors).map(({ d, fill, transform }) => (
+              <path key={`${transform ?? ""}${d}`} d={d} fill={fill} transform={transform} />
+            ))}
+          </g>
+        </svg>
+        Datos abiertos
+      </div>
       <div style={{ display: "flex", fontSize: 92, fontWeight: 700, marginTop: 16 }}>
         Renovables Argentina
       </div>
