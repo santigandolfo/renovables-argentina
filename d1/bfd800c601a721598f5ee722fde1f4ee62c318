@@ -1,0 +1,41 @@
+e2e/smoke.spec.ts
+  s_feb8d396c7baa0::t_5509606298cd57 89,91,103-117
+messages/es.json
+  s_feb8d396c7baa0::t_1f6e4efb14c954 20-22,73-79,251-254
+src/app/globals.css
+  s_feb8d396c7baa0::t_d6ac916051e8eb 26,28,50-70
+src/app/layout.tsx
+  s_feb8d396c7baa0::t_456671ea8a4b10 50,53-62
+src/app/page.tsx
+  s_feb8d396c7baa0::t_64216637699397 23-31,113
+src/components/home/headline.tsx
+  s_feb8d396c7baa0::t_7183b9becd6d85 11,18,26-27,33-34,37-42,45-80
+src/components/layout/header.tsx
+  s_feb8d396c7baa0::t_98da395e358861 5,17-20
+src/components/layout/theme-toggle.tsx
+  s_feb8d396c7baa0::t_7d76851e431cfb 1-30
+src/components/ui/kpi-card.tsx
+  s_feb8d396c7baa0::t_f8db36628a4b8a 1-12,17
+src/components/ui/page-header.tsx
+  s_feb8d396c7baa0::t_49b7a127cc3da2 2,15-20
+src/components/ui/share-button.tsx
+  s_feb8d396c7baa0::t_474ac1b347e758 1-30
+src/lib/use-color-scheme.ts
+  s_feb8d396c7baa0::t_0a89a611c4c560 10-15,18-24,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d1bfd800c601a721598f5ee722fde1f4ee62c318",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
