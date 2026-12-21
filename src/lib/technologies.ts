@@ -20,17 +20,34 @@ export const RENEWABLE_TECHS: readonly TechKey[] = [
   "biogas",
 ];
 
-/**
- * How "renewable" is counted. `ley`: Ley 27.191 (hydro up to 50 MW). `renovable`: all hydro,
- * the EU/IEA/Ember criterion. `limpia`: renewable plus nuclear. Each set contains the previous.
- */
-export const DEFINITIONS = ["ley", "renovable", "limpia"] as const;
-export type Definition = (typeof DEFINITIONS)[number];
+/** Technologies a user can count as "renewable" or "clean"; thermal is never included. */
+export const SELECTABLE_TECHS = [
+  "wind",
+  "solar",
+  "hydro_large",
+  "hydro_small",
+  "biomass",
+  "biogas",
+  "nuclear",
+] as const satisfies readonly TechKey[];
 
-export const DEFINITION_TECHS: Record<Definition, readonly TechKey[]> = {
-  ley: RENEWABLE_TECHS,
-  renovable: [...RENEWABLE_TECHS, "hydro_large"],
-  limpia: [...RENEWABLE_TECHS, "hydro_large", "nuclear"],
+/** Quick selections; "renewable" follows the EU/IEA/Ember criterion (all hydro, bioenergy). */
+export const PRESETS = {
+  renewable: ["wind", "solar", "hydro_large", "hydro_small", "biomass", "biogas"],
+  clean: ["wind", "solar", "hydro_large", "hydro_small", "biomass", "biogas", "nuclear"],
+  windSolar: ["wind", "solar"],
+} as const satisfies Record<string, readonly TechKey[]>;
+export type PresetKey = keyof typeof PRESETS;
+
+export const DEFAULT_TECHS: readonly TechKey[] = PRESETS.renewable;
+
+/** Keeps a selection in canonical order, without duplicates or non-selectable technologies. */
+export const normalizeTechs = (techs: readonly string[]): TechKey[] =>
+  SELECTABLE_TECHS.filter((t) => techs.includes(t));
+
+export const matchesPreset = (techs: readonly TechKey[], preset: PresetKey): boolean => {
+  const set = normalizeTechs(PRESETS[preset]);
+  return set.length === techs.length && set.every((t, i) => techs[i] === t);
 };
 
 export const isRenewable = (tech: TechKey): boolean => RENEWABLE_TECHS.includes(tech);

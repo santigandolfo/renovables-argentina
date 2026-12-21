@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("home shows KPIs and navigation", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("renovable");
-  await expect(page.getByText("Potencia renovable instalada")).toBeVisible();
+  await expect(page.getByText("Participación en el total")).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeVisible();
 });
 
@@ -56,12 +56,11 @@ test("chart info tooltip opens on hover", async ({ page }) => {
   await expect(page.getByText("Cierre de cada año según CAMMESA")).toBeVisible();
 });
 
-test("province metric select changes the ranking", async ({ page }) => {
+test("province indicator buttons change the ranking", async ({ page }) => {
   await page.goto("/provincias");
-  const metric = page.getByRole("combobox", { name: "Indicador" });
-  await metric.click();
-  await page.getByRole("option", { name: "Participación renovable (%)" }).click();
-  await expect(metric).toContainText("Participación renovable");
+  const share = page.getByRole("radio", { name: "Participación (%)" });
+  await share.click();
+  await expect(share).toHaveAttribute("aria-checked", "true");
 });
 
 test("province selection is shareable through the URL", async ({ page }) => {
@@ -85,16 +84,19 @@ test("chart data can be downloaded as CSV", async ({ page }) => {
   expect((await download).suggestedFilename()).toMatch(/\.csv$/);
 });
 
-test("definition selector changes the headline and persists across pages", async ({ page }) => {
+test("technology filters change the headline and persist across pages", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("8.341 MW")).toBeVisible();
-  await page.getByRole("combobox", { name: "Qué se cuenta como renovable" }).click();
-  await page.getByRole("option", { name: /Limpia/ }).click();
-  await expect(page.getByText("Potencia limpia instalada")).toBeVisible();
-  await expect(page.getByText("8.341 MW")).toHaveCount(0);
+  await expect(page.getByText("17.980 MW")).toBeVisible();
+  await page.getByRole("radio", { name: "Eólica y solar" }).click();
+  await expect(page.getByText("7.618 MW")).toBeVisible();
   await page.getByRole("link", { name: "Evolución", exact: true }).first().click();
-  await expect(
-    page.getByRole("heading", { name: /Potencia limpia instalada por año/ }),
-  ).toBeVisible();
-  await expect(page).toHaveURL(/definicion=limpia/);
+  await expect(page.getByRole("button", { name: "Eólica", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByRole("button", { name: /Hidro grande/ })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await expect(page).toHaveURL(/fuentes=wind,solar/);
 });

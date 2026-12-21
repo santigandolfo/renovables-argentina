@@ -1,12 +1,14 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useDefinition } from "@/components/definition/definition-provider";
+import { useTechSelection } from "@/components/filters/tech-selection-provider";
 import { BarList } from "@/components/ui/bar-list";
 import { KpiCard } from "@/components/ui/kpi-card";
 import { Section } from "@/components/ui/section";
+import { TechBars } from "@/components/ui/tech-bars";
 import { type ByTech, sumTechs } from "@/lib/data/aggregate";
 import { numberFormats } from "@/lib/format";
+import { TECH_KEYS } from "@/lib/technologies";
 
 /** The four headline figures; the first two follow the chosen definition of "renewable". */
 export function HeadlineKpis({
@@ -24,22 +26,20 @@ export function HeadlineKpis({
   pipelineMw: number;
 }) {
   const t = useTranslations("Home");
-  const td = useTranslations("Definition");
   const tc = useTranslations("Common");
   const { int, percent } = numberFormats(useFormatter());
-  const { definition, techs } = useDefinition();
+  const { techs } = useTechSelection();
   const mw = sumTechs(byTech, techs);
-  const kind = td(`kind_${definition}`);
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <KpiCard
-        label={t("kpiRenewable", { kind })}
+        label={t("kpiRenewable")}
         value={`${int(mw)} ${tc("mw")}`}
         hint={t("kpiRenewableHint", { date })}
       />
       <KpiCard
-        label={t("kpiShare", { kind })}
+        label={t("kpiShare")}
         value={percent(mw / total)}
         hint={t("kpiShareHint", { date })}
       />
@@ -60,10 +60,9 @@ export function HeadlineKpis({
 /** Provinces with the most capacity under the chosen definition. */
 export function TopProvinces({ provinces }: { provinces: { name: string; byTech: ByTech }[] }) {
   const t = useTranslations("Home");
-  const td = useTranslations("Definition");
   const tc = useTranslations("Common");
   const { int } = numberFormats(useFormatter());
-  const { definition, techs } = useDefinition();
+  const { techs } = useTechSelection();
 
   const rows = provinces
     .map((p) => ({ name: p.name, mw: sumTechs(p.byTech, techs) }))
@@ -72,10 +71,7 @@ export function TopProvinces({ provinces }: { provinces: { name: string; byTech:
     .slice(0, 6);
 
   return (
-    <Section
-      title={t("topProvincesTitle", { kind: td(`kind_${definition}`) })}
-      info={t("topProvincesDescription")}
-    >
+    <Section title={t("topProvincesTitle")} info={t("topProvincesDescription")}>
       <BarList
         rows={rows.map((p) => ({
           label: p.name,
@@ -83,6 +79,26 @@ export function TopProvinces({ provinces }: { provinces: { name: string; byTech:
           display: `${int(p.mw)} ${tc("mw")}`,
           color: "var(--primary)",
         }))}
+      />
+    </Section>
+  );
+}
+
+/** Capacity by technology; technologies outside the selection are drawn faded. */
+export function TechBreakdown({ byTech, date }: { byTech: ByTech; date: string }) {
+  const t = useTranslations("Home");
+  const tc = useTranslations("Common");
+  const { techs } = useTechSelection();
+
+  return (
+    <Section title={t("byTechTitle", { date })} info={t("byTechDescription")}>
+      <TechBars
+        unit={tc("mw")}
+        rows={TECH_KEYS.map((tech) => ({
+          tech,
+          value: byTech[tech],
+          muted: !techs.includes(tech),
+        })).sort((a, b) => b.value - a.value)}
       />
     </Section>
   );

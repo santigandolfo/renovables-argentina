@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useDefinition } from "@/components/definition/definition-provider";
+import { useTechSelection } from "@/components/filters/tech-selection-provider";
 import { Section } from "@/components/ui/section";
 import { TechLegend } from "@/components/ui/tech-legend";
 import { type ProvinceStat, sumTechs } from "@/lib/data/aggregate";
@@ -14,9 +14,8 @@ import { ChartFrame } from "./chart-frame";
 /** Technology mix of the ten provinces with the most capacity under the chosen definition. */
 export function ProvinceMix({ stats }: { stats: ProvinceStat[] }) {
   const t = useTranslations("Provinces");
-  const td = useTranslations("Definition");
-  const { definition, techs } = useDefinition();
-  const title = t("stackedTitle", { kind: td(`kind_${definition}`) });
+  const { techs } = useTechSelection();
+  const title = t("stackedTitle");
   const top10 = [...stats]
     .sort((a, b) => sumTechs(b.byTech, techs) - sumTechs(a.byTech, techs))
     .slice(0, 10);

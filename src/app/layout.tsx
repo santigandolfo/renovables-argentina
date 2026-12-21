@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { DefinitionProvider } from "@/components/definition/definition-provider";
+import { TechSelectionProvider } from "@/components/filters/tech-selection-provider";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SITE_URL } from "@/lib/constants";
@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
-          <DefinitionProvider>
+          <TechSelectionProvider>
             <a
               href="#contenido"
               className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
@@ -63,7 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <Footer />
-          </DefinitionProvider>
+          </TechSelectionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

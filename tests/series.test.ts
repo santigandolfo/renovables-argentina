@@ -7,9 +7,11 @@ import {
   withGap,
 } from "../src/lib/series";
 import {
-  DEFINITION_TECHS,
-  DEFINITIONS,
+  DEFAULT_TECHS,
   emptyByTech,
+  matchesPreset,
+  normalizeTechs,
+  PRESETS,
   RENEWABLE_TECHS,
 } from "../src/lib/technologies";
 
@@ -64,21 +66,20 @@ describe("generationShareSeries", () => {
   });
 });
 
-describe("definitions", () => {
-  it("each definition contains the previous one", () => {
-    for (let i = 1; i < DEFINITIONS.length; i++) {
-      const prev = DEFINITION_TECHS[DEFINITIONS[i - 1]];
-      const next = DEFINITION_TECHS[DEFINITIONS[i]];
-      expect(next.length).toBeGreaterThan(prev.length);
-      for (const tech of prev) expect(next).toContain(tech);
-    }
+describe("tech selection", () => {
+  it("defaults to the international renewable criterion without nuclear or thermal", () => {
+    expect(DEFAULT_TECHS).toContain("hydro_large");
+    expect(DEFAULT_TECHS).not.toContain("nuclear");
+    expect(DEFAULT_TECHS).not.toContain("thermal");
   });
 
-  it("never counts thermal power", () => {
-    for (const d of DEFINITIONS) expect(DEFINITION_TECHS[d]).not.toContain("thermal");
+  it("normalizes selections: canonical order, no duplicates, no thermal", () => {
+    expect(normalizeTechs(["solar", "thermal", "wind", "solar", "x"])).toEqual(["wind", "solar"]);
+    expect(matchesPreset(normalizeTechs([...PRESETS.clean].reverse()), "clean")).toBe(true);
+    expect(matchesPreset(["wind"], "windSolar")).toBe(false);
   });
 
-  it("changes the capacity share when hydro and nuclear are added", () => {
+  it("changes the capacity share with the selected technologies", () => {
     const e: CapacityEntry = {
       year: 2025,
       asOf: "2025-12",
@@ -86,10 +87,10 @@ describe("definitions", () => {
       totalMw: 100,
       byTech: { ...emptyByTech(), wind: 10, hydro_large: 20, nuclear: 5, thermal: 65 },
     };
-    const share = (d: (typeof DEFINITIONS)[number]) =>
-      capacityShareSeries([e], DEFINITION_TECHS[d])[0];
-    expect(share("ley")).toMatchObject({ capacity: 10 });
-    expect(share("renovable")).toMatchObject({ capacity: 30 });
-    expect(share("limpia")).toMatchObject({ capacity: 35 });
+    const share = (techs: Parameters<typeof capacityShareSeries>[1]) =>
+      capacityShareSeries([e], techs)[0];
+    expect(share(PRESETS.windSolar)).toMatchObject({ capacity: 10 });
+    expect(share(PRESETS.renewable)).toMatchObject({ capacity: 30 });
+    expect(share(PRESETS.clean)).toMatchObject({ capacity: 35 });
   });
 });

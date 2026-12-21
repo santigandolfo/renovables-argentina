@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { DefinitionPicker } from "@/components/definition/definition-picker";
-import { HeadlineKpis, TopProvinces } from "@/components/home/headline";
+import { TechFilter } from "@/components/filters/tech-filter";
+import { HeadlineKpis, TechBreakdown, TopProvinces } from "@/components/home/headline";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
-import { Section } from "@/components/ui/section";
-import { TechBars } from "@/components/ui/tech-bars";
 import { API_ENDPOINTS, apiDescription, apiUrl } from "@/lib/api";
 import { SITE_URL } from "@/lib/constants";
 import {
@@ -20,7 +18,6 @@ import {
 } from "@/lib/data";
 import { pipelineByTech, statsByProvince } from "@/lib/data/aggregate";
 import { pageMetadata } from "@/lib/seo";
-import { TECH_KEYS } from "@/lib/technologies";
 
 const { asOf, sourceId, byTech, totalMw: total } = latestOfficialCapacity;
 const totalsSource = officialCapacity.sources.find((s) => s.id === sourceId);
@@ -40,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   const tm = useTranslations("Metadata");
   const t = useTranslations("Home");
-  const tc = useTranslations("Common");
+  const _tc = useTranslations("Common");
   const format = useFormatter();
   const date = format.dateTime(new Date(`${asOf}-01T12:00:00Z`), {
     month: "long",
@@ -98,7 +95,7 @@ export default function Home() {
       <JsonLd data={jsonLd} />
       <PageHeader title={t("title")} description={t("subtitle")} />
 
-      <DefinitionPicker />
+      <TechFilter />
 
       <HeadlineKpis
         byTech={byTech}
@@ -109,14 +106,7 @@ export default function Home() {
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title={t("byTechTitle", { date })} info={t("byTechDescription")}>
-          <TechBars
-            unit={tc("mw")}
-            rows={TECH_KEYS.map((tech) => ({ tech, value: byTech[tech] })).sort(
-              (a, b) => b.value - a.value,
-            )}
-          />
-        </Section>
+        <TechBreakdown byTech={byTech} date={date} />
 
         <TopProvinces provinces={provinceStats} />
       </div>
