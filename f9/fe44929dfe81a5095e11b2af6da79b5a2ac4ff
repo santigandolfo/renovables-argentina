@@ -1,0 +1,23 @@
+src/app/icon.svg
+  s_feb8d396c7baa0::t_0ccfcce05544f6 1
+src/app/manifest.ts
+  s_feb8d396c7baa0::t_11759223d3d12b 15-18
+src/components/layout/header.tsx
+  s_feb8d396c7baa0::t_8f96ef7191ed88 3,13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f9fe44929dfe81a5095e11b2af6da79b5a2ac4ff",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
