@@ -8,13 +8,14 @@ import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
 import { type ByTech, sumTechs } from "@/lib/data/aggregate";
 import { numberFormats } from "@/lib/format";
-import { TECH_KEYS } from "@/lib/technologies";
+import { matchesPreset, PRESETS, type PresetKey, TECH_KEYS } from "@/lib/technologies";
 
 /** The four headline figures; the first two follow the chosen definition of "renewable". */
 export function HeadlineKpis({
   byTech,
   total,
   date,
+  previous,
   pipelineCount,
   pipelineMw,
 }: {
@@ -22,37 +23,61 @@ export function HeadlineKpis({
   total: number;
   /** Month of the CAMMESA report, already formatted. */
   date: string;
+  /** Last year-end report, the reference for the change shown on the figures. */
+  previous: { byTech: ByTech; total: number; year: number };
   pipelineCount: number;
   pipelineMw: number;
 }) {
   const t = useTranslations("Home");
   const tc = useTranslations("Common");
-  const { int, percent } = numberFormats(useFormatter());
+  const format = useFormatter();
+  const { int, percent } = numberFormats(format);
   const { techs } = useTechSelection();
   const mw = sumTechs(byTech, techs);
+  const previousMw = sumTechs(previous.byTech, techs);
+  const deltaMw = Math.round(mw - previousMw);
+  const deltaPoints = Math.round((mw / total - previousMw / previous.total) * 1000) / 10;
+  const signed = (value: number, unit: string) =>
+    `${value > 0 ? "+" : ""}${format.number(value, { maximumFractionDigits: 1 })} ${unit}`;
+  const preset = (Object.keys(PRESETS) as PresetKey[]).find((p) => matchesPreset(techs, p));
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <KpiCard
-        label={t("kpiRenewable")}
-        value={`${int(mw)} ${tc("mw")}`}
-        hint={t("kpiRenewableHint", { date })}
-      />
-      <KpiCard
-        label={t("kpiShare")}
-        value={percent(mw / total)}
-        hint={t("kpiShareHint", { date })}
-      />
-      <KpiCard
-        label={t("kpiTotal")}
-        value={`${int(total)} ${tc("mw")}`}
-        hint={t("kpiTotalHint", { date })}
-      />
-      <KpiCard
-        label={t("kpiPipeline")}
-        value={int(pipelineCount)}
-        hint={t("kpiPipelineHint", { count: int(pipelineCount), mw: int(pipelineMw) })}
-      />
+    <div className="space-y-6">
+      <p className="max-w-3xl text-lg leading-relaxed">
+        {t("headline", {
+          date,
+          share: percent(mw / total),
+          mw: int(mw),
+          kind: t(`headlineKind_${preset ?? "custom"}`),
+          trend: deltaPoints === 0 ? "flat" : deltaPoints > 0 ? "up" : "down",
+          points: format.number(Math.abs(deltaPoints), { maximumFractionDigits: 1 }),
+          year: previous.year,
+        })}
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <KpiCard
+          label={t("kpiRenewable")}
+          value={`${int(mw)} ${tc("mw")}`}
+          trend={t("sinceYearEnd", { change: signed(deltaMw, tc("mw")), year: previous.year })}
+          hint={t("kpiRenewableHint", { date })}
+        />
+        <KpiCard
+          label={t("kpiShare")}
+          value={percent(mw / total)}
+          trend={t("sinceYearEnd", { change: signed(deltaPoints, "pp"), year: previous.year })}
+          hint={t("kpiShareHint", { date })}
+        />
+        <KpiCard
+          label={t("kpiTotal")}
+          value={`${int(total)} ${tc("mw")}`}
+          hint={t("kpiTotalHint", { date })}
+        />
+        <KpiCard
+          label={t("kpiPipeline")}
+          value={int(pipelineCount)}
+          hint={t("kpiPipelineHint", { count: int(pipelineCount), mw: int(pipelineMw) })}
+        />
+      </div>
     </div>
   );
 }

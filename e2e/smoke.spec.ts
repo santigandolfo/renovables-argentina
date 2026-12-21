@@ -86,9 +86,9 @@ test("chart data can be downloaded as CSV", async ({ page }) => {
 
 test("technology filters change the headline and persist across pages", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("17.980 MW")).toBeVisible();
+  await expect(page.getByText("17.980 MW", { exact: true })).toBeVisible();
   await page.getByRole("radio", { name: "Eólica y solar" }).click();
-  await expect(page.getByText("7.618 MW")).toBeVisible();
+  await expect(page.getByText("7.618 MW", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Evolución", exact: true }).first().click();
   await expect(page.getByRole("button", { name: "Eólica", exact: true })).toHaveAttribute(
     "aria-pressed",
@@ -99,4 +99,19 @@ test("technology filters change the headline and persist across pages", async ({
     "false",
   );
   await expect(page).toHaveURL(/fuentes=wind,solar/);
+});
+
+test("theme toggle switches and remembers the theme", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Cambiar a tema/ }).click();
+  const chosen = await page.locator("html").getAttribute("data-theme");
+  expect(["light", "dark"]).toContain(chosen);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", chosen ?? "");
+});
+
+test("home headline states the share and the change since last year-end", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/corresponde a fuentes renovables/)).toBeVisible();
+  await expect(page.getByText(/desde fines de 2025/).first()).toBeVisible();
 });

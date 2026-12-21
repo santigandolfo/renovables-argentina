@@ -20,6 +20,15 @@ import { pipelineByTech, statsByProvince } from "@/lib/data/aggregate";
 import { pageMetadata } from "@/lib/seo";
 
 const { asOf, sourceId, byTech, totalMw: total } = latestOfficialCapacity;
+const previousEntry = [...officialCapacity.entries]
+  .reverse()
+  .find((e) => e.year < latestOfficialCapacity.year);
+if (!previousEntry) throw new Error("No year-end capacity entry before the latest report");
+const previous = {
+  byTech: previousEntry.byTech,
+  total: previousEntry.totalMw,
+  year: previousEntry.year,
+};
 const totalsSource = officialCapacity.sources.find((s) => s.id === sourceId);
 const pipeline = pipelineByTech(projects);
 const pipelineCount = pipeline.reduce((sum, r) => sum + r.count, 0);
@@ -101,6 +110,7 @@ export default function Home() {
         byTech={byTech}
         total={total}
         date={date}
+        previous={previous}
         pipelineCount={pipelineCount}
         pipelineMw={pipelineMw}
       />
