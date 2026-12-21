@@ -62,3 +62,24 @@ test("province metric select changes the ranking", async ({ page }) => {
   await page.getByRole("option", { name: "Participación renovable (%)" }).click();
   await expect(page.getByRole("combobox")).toContainText("Participación renovable");
 });
+
+test("province selection is shareable through the URL", async ({ page }) => {
+  await page.goto("/provincias?provincia=26");
+  await expect(page.getByRole("button", { name: /Chubut/ }).first()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page
+    .getByRole("button", { name: /Santa Cruz/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/provincia=(?!26)\d+/);
+});
+
+test("chart data can be downloaded as CSV", async ({ page }) => {
+  await page.goto("/evolucion");
+  await page.getByText("Ver datos").first().click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Descargar CSV" }).first().click();
+  expect((await download).suggestedFilename()).toMatch(/\.csv$/);
+});

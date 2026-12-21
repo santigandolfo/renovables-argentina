@@ -73,6 +73,16 @@ export function ShareLineChart({ data, series, label, height = 320 }: Props) {
             return typeof v === "number" ? pct(v) : "—";
           }),
         ])}
+        csv={{
+          name: label,
+          rows: data.map((row) => [
+            row.x,
+            ...series.map((s) => {
+              const v = row[s.key];
+              return typeof v === "number" ? v : null;
+            }),
+          ]),
+        }}
       />
     </div>
   );

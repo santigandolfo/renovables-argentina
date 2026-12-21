@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -47,6 +47,25 @@ export function ProvincesExplorer({
   const scheme = useColorScheme();
   const [metric, setMetric] = useState<Metric>("renewableMw");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  // Metric and province live in the URL (?indicador=&provincia=) so views can be shared.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const m = METRICS.find((x) => x === params.get("indicador"));
+    const id = params.get("provincia");
+    if (m) setMetric(m);
+    if (id && stats.some((s) => s.id === id)) setSelectedId(id);
+  }, [stats]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (metric === METRICS[0]) params.delete("indicador");
+    else params.set("indicador", metric);
+    if (selectedId) params.set("provincia", selectedId);
+    else params.delete("provincia");
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+  }, [metric, selectedId]);
 
   const { int, percent: pct } = numberFormats(format);
   const show = (s: ProvinceStat) =>

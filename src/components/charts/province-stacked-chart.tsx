@@ -59,6 +59,10 @@ export function ProvinceStackedChart({ stats, label }: { stats: ProvinceStat[]; 
           s.name,
           ...RENEWABLE_TECHS.map((tech) => `${int(s.byTech[tech])} ${tc("mw")}`),
         ])}
+        csv={{
+          name: label,
+          rows: stats.map((s) => [s.name, ...RENEWABLE_TECHS.map((tech) => s.byTech[tech])]),
+        }}
       />
     </div>
   );

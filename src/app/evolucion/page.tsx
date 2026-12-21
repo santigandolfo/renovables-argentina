@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { ShareLineChart } from "@/components/charts/share-line-chart";
 import { StackedChart } from "@/components/charts/stacked-chart";
+import { BarList } from "@/components/ui/bar-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { TechBars } from "@/components/ui/tech-bars";
@@ -14,6 +15,7 @@ import {
   renewableMix,
 } from "@/lib/data";
 import { pipelineByTech } from "@/lib/data/aggregate";
+import { numberFormats } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import {
   capacityShareSeries,
@@ -22,6 +24,7 @@ import {
   renewableCapacitySeries,
   renewableMixSeries,
 } from "@/lib/series";
+import { LEY_27191_OBSERVED, LEY_27191_TARGETS } from "@/lib/targets";
 import { RENEWABLE_TECHS, TECH_KEYS } from "@/lib/technologies";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,6 +43,8 @@ export default async function EvolutionPage() {
   const t = await getTranslations("Evolution");
   const tc = await getTranslations("Common");
   const label = (title: string) => t("chartLabel", { title });
+  const { points, decimal } = numberFormats(await getFormatter());
+  const finalTarget = LEY_27191_TARGETS[LEY_27191_TARGETS.length - 1];
 
   return (
     <div className="space-y-6">
@@ -62,6 +67,31 @@ export default async function EvolutionPage() {
             series={[{ key: "capacity", label: t("capacityShareTitle"), color: "#15803d" }]}
             label={label(t("capacityShareTitle"))}
           />
+        </Section>
+
+        <Section title={t("targetTitle")} info={t("targetDescription")}>
+          <BarList
+            rows={[
+              {
+                label: t("targetGoal", { year: finalTarget.year }),
+                value: finalTarget.pct,
+                display: points(finalTarget.pct),
+                color: "#94a3b8",
+              },
+              {
+                label: t("targetActual", { year: LEY_27191_OBSERVED.year }),
+                value: LEY_27191_OBSERVED.pct,
+                display: points(LEY_27191_OBSERVED.pct),
+                color: "#16a34a",
+              },
+            ]}
+          />
+          <p className="mt-3 text-xs text-muted-foreground">
+            {t("targetMilestones", {
+              list: LEY_27191_TARGETS.map((x) => `${x.year}: ${points(x.pct)}`).join(" · "),
+              gap: decimal(finalTarget.pct - LEY_27191_OBSERVED.pct),
+            })}
+          </p>
         </Section>
 
         <Section title={t("shareTitle")} info={t("shareDescription")}>

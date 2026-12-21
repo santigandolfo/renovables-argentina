@@ -16,7 +16,8 @@
     "moreInfo": "Más información",
     "viewData": "Ver datos",
     "period": "Período",
-    "province": "Provincia"
+    "province": "Provincia",
+    "downloadCsv": "Descargar CSV"
   },
   "Nav": {
     "label": "Navegación principal",
@@ -41,8 +42,9 @@
   },
   "Footer": {
     "data": "Datos abiertos del Estado argentino: Secretaría de Energía, CAMMESA, Secretaría de Ambiente e IGN.",
-    "updated": "Última actualización de datos: {date}",
-    "repo": "Código en GitHub"
+    "updated": "Listado de centrales y proyectos: descargado el {date}",
+    "repo": "Código en GitHub",
+    "freshness": "Potencia instalada: CAMMESA a {capacity} · Almacenamiento con baterías: al {storage}"
   },
   "Home": {
     "title": "Capacidad eléctrica renovable de Argentina",
@@ -133,7 +135,12 @@
     "capacityShareDescription": "Renovables según la Ley 27.191 sobre el total. Desde 2023 CAMMESA cuenta Yacyretá con su potencia firme argentina (1.550 MW en lugar de 2.745 MW), lo que reduce el total y no es una baja real de capacidad.",
     "shareRenewable": "Renovable (incluye hidro grande)",
     "shareClean": "Limpia (renovable + nuclear)",
-    "shareNuclear": "Nuclear"
+    "shareNuclear": "Nuclear",
+    "targetTitle": "Meta de la Ley 27.191: renovables en la demanda",
+    "targetDescription": "La ley fija que las renovables (eólica, solar, biomasa, biogás e hidro hasta 50 MW) cubran el 20 % de la demanda eléctrica nacional a fines de 2025. El dato de 2025 viene del Informe Anual 2025 de CAMMESA; no cargamos aún los años anteriores.",
+    "targetGoal": "Meta a fines de {year}",
+    "targetActual": "Demanda cubierta en {year}",
+    "targetMilestones": "Metas escalonadas de la ley: {list}. Brecha en 2025: {gap} puntos porcentuales."
   },
   "About": {
     "title": "Acerca de",
