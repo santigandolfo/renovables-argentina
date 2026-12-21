@@ -92,8 +92,10 @@ are typed through `src/global.d.ts`.
 - Heavy widgets that sit below the fold use `LazyMount`; maps are loaded with `next/dynamic`.
 - Lighthouse runs in CI (`lighthouserc.json`): accessibility, best practices and SEO must stay at 95+.
   Check locally with `bunx lighthouse http://localhost:3000/ --only-categories=performance,accessibility,best-practices,seo`.
-- Province polygons come from the IGN and are simplified, so they are not the same lines as the
-  OpenStreetMap basemap; do not draw extra boundary lines over the basemap.
+- Province polygons come from the IGN and are simplified, so they are not the exact lines of the
+  OpenStreetMap basemap. The plants and storage maps draw them as thin, semi-transparent outlines
+  (`ProvinceOutlines`) so points can be placed by province; keep them subtle. The basemap itself
+  shows neighbouring countries (it cannot be limited to Argentina without masking tricks).
 
 ## Conventions
 
