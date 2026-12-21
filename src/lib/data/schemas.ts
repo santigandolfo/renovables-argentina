@@ -155,8 +155,10 @@ export const bessSchema = z.object({
       /** Approximate, locality-level coordinates; null when no location is reported. */
       lat: z.number().nullable(),
       lon: z.number().nullable(),
-      /** Expected commercial operation: "YYYY" or "YYYY-MM". */
+      /** Commercial operation, actual or expected: "YYYY" or "YYYY-MM". */
       expected: z.string(),
+      /** `imminent`: commissioning announced within weeks by an official source. */
+      status: z.enum(["operating", "imminent", "planned"]),
       sourceIds: z.array(z.string()),
     }),
   ),

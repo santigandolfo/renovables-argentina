@@ -10,9 +10,7 @@ import { useColorScheme } from "@/lib/use-color-scheme";
 import { BASEMAP_STYLE } from "./basemap";
 import { ARGENTINA_VIEW } from "./bounds";
 import { MapResetButton } from "./map-reset-button";
-
-const RAMP_LIGHT = ["#dcefe0", "#8fd19e", "#3aa564", "#14663a"];
-const RAMP_DARK = ["#1f3a2b", "#2f6d49", "#4aa46f", "#9be3b4"];
+import { RAMP } from "./ramp";
 
 export default function ProvincesMap({
   geojson,
@@ -29,7 +27,7 @@ export default function ProvincesMap({
   label: string;
 }) {
   const scheme = useColorScheme();
-  const ramp = scheme === "dark" ? RAMP_DARK : RAMP_LIGHT;
+  const ramp = RAMP[scheme];
 
   const data = useMemo(
     () => ({

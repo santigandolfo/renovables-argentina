@@ -16,7 +16,9 @@ import type { ProvinceStat } from "@/lib/data/aggregate";
 import type { ProvinceCollection } from "@/lib/data/schemas";
 import { numberFormats } from "@/lib/format";
 import { TECH_KEYS } from "@/lib/technologies";
+import { useColorScheme } from "@/lib/use-color-scheme";
 import { BasemapPreconnect } from "./basemap-preconnect";
+import { RAMP } from "./ramp";
 
 const ProvincesMap = dynamic(() => import("./provinces-map"), {
   ssr: false,
@@ -42,6 +44,7 @@ export function ProvincesExplorer({
       renewableShare: t("metricRenewableShare"),
       totalMw: t("metricTotalMw"),
     })[m];
+  const scheme = useColorScheme();
   const [metric, setMetric] = useState<Metric>("renewableMw");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -77,14 +80,33 @@ export function ProvincesExplorer({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
-        <div className="h-[60vh] min-h-96 overflow-hidden rounded-xl border border-border">
-          <ProvincesMap
-            geojson={geojson}
-            values={values}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            label={t("mapLabel")}
-          />
+        <div className="space-y-2">
+          <div className="h-[60vh] min-h-96 overflow-hidden rounded-xl border border-border">
+            <ProvincesMap
+              geojson={geojson}
+              values={values}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+              label={t("mapLabel")}
+            />
+          </div>
+          <div
+            className="flex items-center gap-2 text-xs text-muted-foreground"
+            role="img"
+            aria-label={`${t("legend")}: 0 – ${show({ ...ranked[0], [metric]: maxValue })}`}
+          >
+            <span>0</span>
+            <span
+              aria-hidden
+              className="h-2.5 w-40 rounded-full"
+              style={{ background: `linear-gradient(to right, ${RAMP[scheme].join(", ")})` }}
+            />
+            <span>{show({ ...ranked[0], [metric]: maxValue })}</span>
+            <span className="ml-2 flex items-center gap-1.5">
+              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-border" />
+              {t("legendNone")}
+            </span>
+          </div>
         </div>
 
         <aside className="space-y-4">

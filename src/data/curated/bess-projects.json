@@ -1,8 +1,23 @@
 {
-  "asOf": "2026-12-12",
-  "operatingMw": 0,
-  "operatingNote": "CAMMESA Informe Mensual septiembre 2026: la potencia instalada por tecnología (44.662 MW) no incluye almacenamiento.",
+  "asOf": "2026-12-21",
+  "operatingMw": 90,
+  "operatingNote": "Alma Sur (90 MW, YPF Luz) entró en operación comercial el 18/12/2026. El Informe Mensual de CAMMESA de septiembre 2026 (44.662 MW) todavía no incluye almacenamiento.",
   "sources": [
+    {
+      "id": "gob-alma-sur",
+      "name": "Secretaría de Energía, Entró en operación la primera central de almacenamiento en baterías del programa AlmaGBA (18/12/2026)",
+      "url": "https://www.argentina.gob.ar/noticias/entro-en-operacion-la-primera-central-de-almacenamiento-en-baterias-del-programa-almagba"
+    },
+    {
+      "id": "energiaonline-alma-sur",
+      "name": "Energía Online, Entró en servicio Alma Sur: la central de baterías sumó 90 MW al sistema del AMBA (18/12/2026)",
+      "url": "https://energiaonline.com.ar/entro-en-servicio-alma-sur-la-central-de-baterias-sumo-90-mw-al-sistema-del-amba"
+    },
+    {
+      "id": "mase-alma-sur",
+      "name": "Más Energía, Alma Sur: cómo es la nueva central de baterías que comenzó a operar en el AMBA (18/12/2026; 90 MW, 450 MWh, USD 58 millones)",
+      "url": "https://mase.lmneuquen.com/energia/alma-sur-como-es-la-nueva-central-baterias-que-comenzo-operar-el-amba-n1265474"
+    },
     {
       "id": "shale24-almagba",
       "name": "Shale24, AlmaGBA suma 319 MW de baterías con habilitación comercial prevista en diciembre (1/12/2026, cita nota de CAMMESA del 25/11)",
@@ -49,20 +64,56 @@
     }
   ],
   "sadiRegions": [
-    { "region": "buenos_aires", "mw": 185 },
-    { "region": "nea_chaco_formosa", "mw": 161.5 },
-    { "region": "noa", "mw": 150 },
-    { "region": "pampeana", "mw": 68 },
-    { "region": "nea_misiones_corrientes", "mw": 50 },
-    { "region": "entre_rios", "mw": 50 },
-    { "region": "santa_fe", "mw": 36 }
+    {
+      "region": "buenos_aires",
+      "mw": 185
+    },
+    {
+      "region": "nea_chaco_formosa",
+      "mw": 161.5
+    },
+    {
+      "region": "noa",
+      "mw": 150
+    },
+    {
+      "region": "pampeana",
+      "mw": 68
+    },
+    {
+      "region": "nea_misiones_corrientes",
+      "mw": 50
+    },
+    {
+      "region": "entre_rios",
+      "mw": 50
+    },
+    {
+      "region": "santa_fe",
+      "mw": 36
+    }
   ],
   "sadiCompanies": [
-    { "company": "DQD Energy", "projects": 8 },
-    { "company": "Genneia", "projects": 7 },
-    { "company": "360 Energy Solar", "projects": 3 },
-    { "company": "Aluar", "projects": 1 },
-    { "company": "Intermepro", "projects": 1 }
+    {
+      "company": "DQD Energy",
+      "projects": 8
+    },
+    {
+      "company": "Genneia",
+      "projects": 7
+    },
+    {
+      "company": "360 Energy Solar",
+      "projects": 3
+    },
+    {
+      "company": "Aluar",
+      "projects": 1
+    },
+    {
+      "company": "Intermepro",
+      "projects": 1
+    }
   ],
   "projects": [
     {
@@ -77,6 +128,7 @@
       "lat": -34.59,
       "lon": -58.368,
       "expected": "2026-12",
+      "status": "planned",
       "sourceIds": ["shale24-almagba", "dataenergia-nuevo-puerto", "eiys-almagba"]
     },
     {
@@ -91,12 +143,13 @@
       "lat": -34.619,
       "lon": -58.359,
       "expected": "2026-12",
-      "sourceIds": ["shale24-almagba", "eiys-almagba"]
+      "status": "imminent",
+      "sourceIds": ["gob-alma-sur", "energiaonline-alma-sur", "shale24-almagba", "eiys-almagba"]
     },
     {
       "id": "alma-sur",
       "name": "BESS Alma Sur",
-      "company": "Central Dock Sud",
+      "company": "YPF Luz",
       "program": "almagba",
       "mw": 90,
       "mwh": 450,
@@ -105,7 +158,8 @@
       "lat": -34.648,
       "lon": -58.34,
       "expected": "2026-12",
-      "sourceIds": ["shale24-almagba"]
+      "status": "operating",
+      "sourceIds": ["gob-alma-sur", "energiaonline-alma-sur", "mase-alma-sur", "shale24-almagba"]
     },
     {
       "id": "chingolo",
@@ -119,7 +173,8 @@
       "lat": -34.73,
       "lon": -58.365,
       "expected": "2026-12",
-      "sourceIds": ["shale24-almagba", "eiys-almagba"]
+      "status": "imminent",
+      "sourceIds": ["gob-alma-sur", "energiaonline-alma-sur", "shale24-almagba", "eiys-almagba"]
     },
     {
       "id": "san-fernando",
@@ -133,6 +188,7 @@
       "lat": -34.442,
       "lon": -58.558,
       "expected": "2027",
+      "status": "planned",
       "sourceIds": ["shale24-almagba", "dataenergia-nuevo-puerto"]
     },
     {
@@ -147,6 +203,7 @@
       "lat": -34.459,
       "lon": -58.914,
       "expected": "2027",
+      "status": "planned",
       "sourceIds": ["dataenergia-nuevo-puerto"]
     },
     {
@@ -161,6 +218,7 @@
       "lat": -34.385,
       "lon": -58.743,
       "expected": "2027",
+      "status": "planned",
       "sourceIds": ["dataenergia-nuevo-puerto"]
     },
     {
@@ -175,6 +233,7 @@
       "lat": -34.884,
       "lon": -58.383,
       "expected": "2027",
+      "status": "planned",
       "sourceIds": ["dataenergia-nuevo-puerto"]
     },
     {
@@ -189,6 +248,7 @@
       "lat": -34.8,
       "lon": -58.39,
       "expected": "2027",
+      "status": "planned",
       "sourceIds": ["eiys-almagba", "dataenergia-nuevo-puerto"]
     },
     {
@@ -203,6 +263,7 @@
       "lat": null,
       "lon": null,
       "expected": "2027",
+      "status": "planned",
       "sourceIds": ["dataenergia-nuevo-puerto"]
     },
     {
@@ -217,6 +278,7 @@
       "lat": null,
       "lon": null,
       "expected": "2027",
+      "status": "planned",
       "sourceIds": ["dataenergia-nuevo-puerto"]
     }
   ]
