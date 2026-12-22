@@ -1,0 +1,23 @@
+.claude/skills/update-data/SKILL.md
+  s_feb8d396c7baa0::t_567ccbd140cd14 42-44,77-78,82,93
+src/data/curated/cammesa-annual-capacity.json
+  s_feb8d396c7baa0::t_9f0cca3b87e731 8-12,234-249
+src/data/curated/cammesa-annual-generation.json
+  s_feb8d396c7baa0::t_60f6eca45314dd 18-22,75-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "44e635587093d8230880e60307d2c68ba9d3df5a",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.gandolfo@front.com>"
+    }
+  }
+}
