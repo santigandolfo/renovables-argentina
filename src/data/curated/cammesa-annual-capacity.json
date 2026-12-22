@@ -6,6 +6,11 @@
       "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Sintesis%20Mensual/Informe%20Mensual_2022-12.pdf"
     },
     {
+      "id": "annual-2023",
+      "name": "CAMMESA, Informe Anual 2023 (potencia instalada por fuente y tecnología, p. 22) e Informe Mensual diciembre 2023 (potencia instalada por tecnología, pp. 11-12)",
+      "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2024/Informe%20Anual%202023.pdf"
+    },
+    {
       "id": "annual-2025",
       "name": "CAMMESA, Informe Anual 2025 (potencia instalada por tecnología, p. 25)",
       "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2026/Informe%20Anual%202025.pdf"
@@ -223,6 +228,22 @@
         "hydro_large": 10834,
         "nuclear": 1755,
         "thermal": 25275
+      }
+    },
+    {
+      "year": 2023,
+      "asOf": "2023-12",
+      "sourceId": "annual-2023",
+      "totalMw": 43774,
+      "byTech": {
+        "wind": 3705,
+        "solar": 1366,
+        "hydro_small": 524,
+        "biomass": 73,
+        "biogas": 78,
+        "hydro_large": 10834,
+        "nuclear": 1755,
+        "thermal": 25437
       }
     },
     {
