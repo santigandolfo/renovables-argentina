@@ -37,7 +37,7 @@ export default async function EvolutionPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader title={t("title")} />
       <TechFilter />
 
       <div className="grid gap-6 lg:grid-cols-2">

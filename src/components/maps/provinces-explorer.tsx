@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { TechFilter } from "@/components/filters/tech-filter";
 import { useTechSelection } from "@/components/filters/tech-selection-provider";
+import { InfoTip } from "@/components/ui/info-tip";
 import { Segmented } from "@/components/ui/segmented";
 import { TechBars } from "@/components/ui/tech-bars";
 import { type ByTech, type ProvinceStat, sumTechs } from "@/lib/data/aggregate";
@@ -100,14 +101,6 @@ export function ProvincesExplorer({
     <div className="space-y-4">
       <BasemapPreconnect />
       <TechFilter />
-      <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
-        {t("coverage", {
-          listed: int(listedMw),
-          share: pct(officialMw > 0 ? listedMw / officialMw : 0),
-          official: int(officialMw),
-          date: officialDate,
-        })}
-      </p>
       <Segmented
         label={t("metric")}
         value={metric}
@@ -192,7 +185,18 @@ export function ProvincesExplorer({
       </div>
 
       <section className="rounded-xl border border-border bg-card p-4">
-        <h2 className="mb-3 text-sm font-semibold">{t("ranking")}</h2>
+        <h2 className="mb-3 flex items-center gap-1.5 text-sm font-semibold">
+          {t("ranking")}
+          <InfoTip label={tc("moreInfo")}>
+            {t("coverage", {
+              listed: int(listedMw),
+              share: pct(officialMw > 0 ? listedMw / officialMw : 0),
+              official: int(officialMw),
+              date: officialDate,
+            })}{" "}
+            {t("yacyreta")}
+          </InfoTip>
+        </h2>
         <ol className="grid gap-x-8 gap-y-2 md:grid-cols-2">
           {ranked.map((s, i) => (
             <li key={s.id}>

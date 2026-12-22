@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { MappedBess } from "@/components/maps/bess-map";
 import { BessMapLoader } from "@/components/maps/bess-map-loader";
@@ -57,20 +56,7 @@ export default async function StoragePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description")}>
-        <p className="text-sm text-muted-foreground">
-          {t.rich("sourcesLink", {
-            link: (chunks) => (
-              <Link
-                className="underline hover:text-foreground"
-                href="/acerca#fuentes-almacenamiento"
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
-      </PageHeader>
+      <PageHeader title={t("title")} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <KpiCard

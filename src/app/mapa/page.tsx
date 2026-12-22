@@ -53,7 +53,7 @@ export default async function MapPage() {
   const t = await getTranslations("Map");
   return (
     <div className="space-y-4">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader title={t("title")} />
       <PlantsExplorer plants={mapPlants} projects={mapProjects} />
     </div>
   );

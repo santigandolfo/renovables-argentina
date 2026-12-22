@@ -3,7 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { ProvinceMix } from "@/components/charts/province-stacked-chart";
 import { ProvincesExplorer } from "@/components/maps/provinces-explorer";
 import { PageHeader } from "@/components/ui/page-header";
-import { latestOfficialCapacity, meta, plants, provinces } from "@/lib/data";
+import { latestOfficialCapacity, plants, provinces } from "@/lib/data";
 import { statsByProvince } from "@/lib/data/aggregate";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,7 +23,7 @@ export default async function ProvincesPage() {
   });
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader title={t("title")} />
       <ProvincesExplorer
         stats={stats}
         geojson={provinces}
@@ -31,9 +31,6 @@ export default async function ProvincesPage() {
         officialDate={date}
       />
       <ProvinceMix stats={stats} />
-      <p className="text-xs text-muted-foreground">
-        {t("excluded", { missing: meta.plantsWithoutPower })}
-      </p>
     </div>
   );
 }
