@@ -39,8 +39,9 @@ Where to look (in this order):
    `https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Sintesis%20Mensual/Informe%20Mensual_YYYY-MM.pdf`
    (some months need the `cammesaweb.../download/<slug>/?wpdmdl=<id>` link from the page).
 2. Annual report (year-end, 2 columns: previous and current year): `.../Informe%20Anual/<YYYY+1>/Informe%20Anual%20<YYYY>.pdf`,
-   page ~25 "Potencia instalada por tecnología". Reports for 2023 and 2024 are scanned images
-   (no text layer) and the 2022 one was not found.
+   page ~25 "Potencia instalada por tecnología". The 2023 and 2024 reports (and the Dec 2023 monthly) are scanned
+   images (no text layer): render pages with pymupdf and transcribe the tables by eye. Annual 2023 p. 22
+   (2022 vs 2023) and annual 2024 p. 24 (2023 vs 2024) agree on Dec 2023. The 2022 annual one was not found.
 3. Dec 2021/Dec 2022 monthly reports carry the yearly series 2002-2021/22: use
    `uv run .claude/skills/update-data/extract_capacity_series.py <pdf>` to backfill.
 
@@ -73,12 +74,12 @@ Rules:
 - `thermal` = combined cycle + gas turbine + steam turbine + diesel. Renewable (Ley 27.191) =
   wind + solar + hydro ≤ 50 MW + biomass + biogas; `hydro_large` is hydro > 50 MW.
 - Technology values must add up to `totalMw` within 5 MW (rounding); `tests/official-capacity.test.ts` checks it.
-- Since Aug/Sep 2023 CAMMESA counts Yacyretá at its firm Argentine power (1,550 MW instead of
-  2,745 MW), so `hydro_large` and totals are not comparable across 2022→2023+. Keep it
+- From the Dec 2024 figures CAMMESA counts Yacyretá at its firm Argentine power (1,550 MW instead of
+  2,745 MW; Dec 2023 still uses 2,745), so `hydro_large` and totals are not comparable across 2023→2024+. Keep it
   documented in the UI (Evolution page) and do not "correct" it.
 - Cross-check biomass/biogas against the annual report: the Dec 2025 monthly shows 76/119 while
   the annual report and Sep 2026 monthly show 113/82 and 115/85 (labels look swapped in one). Prefer the annual report.
-- 2023 has no readable source and is intentionally left empty in the charts.
+- 2023 comes from the scanned Informe Anual 2023 (p. 22), checked against the Dec 2023 monthly (pp. 11-12).
 
 ### Annual generation by technology — `src/data/curated/cammesa-annual-generation.json`
 
@@ -89,7 +90,7 @@ The open CAMMESA generation CSV ends in 2019; later years are curated (GWh). Che
   `uv run .claude/skills/update-data/extract_generation_year.py <pdf>` (works for 2020-2022;
   the 2023 and 2024 editions are scanned images, Dec 2025 has another layout).
 - Informe Anual (pp. ~30-36): totals by group for the year (thermal split, hydro > 50 MW, Ley
-  27.191 renewables, nuclear). It has no wind/solar split, so those are _estimated_: Ley total ×
+  27.191 renewables, nuclear). Annual 2023 pp. 26-27 list thermal, hydro > 50 MW, Ley 26.190 renewables and nuclear (local supply, no imports). There is no wind/solar split, so those are _estimated_: Ley total ×
   the technology shares of the Ambiente table (`renewable-mix.json`); list them in
   `estimatedTechs` and keep the explanation in `Evolution.generationDescription`.
 - Sanity checks (enforced by `tests/curated-generation.test.ts`): the sum per year must match the

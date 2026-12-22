@@ -23,6 +23,11 @@ describe("curated annual generation", () => {
     expect(e?.byTech.thermal).toBe(75225);
   });
 
+  it("matches the 2023 groups published by CAMMESA", () => {
+    const e = entries.find((x) => x.year === 2023);
+    expect(e?.byTech).toMatchObject({ nuclear: 8963, thermal: 73020, hydro_large: 39332 });
+  });
+
   it("flags only derived renewable technologies as estimated", () => {
     for (const e of entries) {
       for (const tech of e.estimatedTechs) {
