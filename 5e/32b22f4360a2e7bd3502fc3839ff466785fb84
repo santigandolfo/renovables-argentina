@@ -1,0 +1,33 @@
+AGENTS.md
+  s_feb8d396c7baa0::t_dda24819fd0ffa 113-114
+src/app/globals.css
+  s_feb8d396c7baa0::t_83f1ac02361786 104-105,112-116,118-120,123-136
+src/app/icon.svg
+  s_feb8d396c7baa0::t_1d7ffae7a15a50 1
+src/app/manifest.ts
+  s_feb8d396c7baa0::t_d7726e7538c2d5 14-18
+src/app/opengraph-image.tsx
+  s_feb8d396c7baa0::t_96fe157daacc4c 2,8-9,17,21,25-39,43,46-52
+src/components/brand/logo-mark.tsx
+  s_feb8d396c7baa0::t_f04f6e979f49a6 1-21
+src/components/layout/header.tsx
+  s_feb8d396c7baa0::t_ae900b45444624 3,13-14
+tests/logo.test.ts
+  s_feb8d396c7baa0::t_f866f6fc3ff06e 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e32b22f4360a2e7bd3502fc3839ff466785fb84",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
