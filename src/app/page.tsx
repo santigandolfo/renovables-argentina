@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { TechFilter } from "@/components/filters/tech-filter";
@@ -19,7 +18,7 @@ import {
 import { pipelineByTech, statsByProvince } from "@/lib/data/aggregate";
 import { pageMetadata } from "@/lib/seo";
 
-const { asOf, sourceId, byTech, totalMw: total } = latestOfficialCapacity;
+const { asOf, byTech, totalMw: total } = latestOfficialCapacity;
 const previousEntry = [...officialCapacity.entries]
   .reverse()
   .find((e) => e.year < latestOfficialCapacity.year);
@@ -29,7 +28,6 @@ const previous = {
   total: previousEntry.totalMw,
   year: previousEntry.year,
 };
-const totalsSource = officialCapacity.sources.find((s) => s.id === sourceId);
 const pipeline = pipelineByTech(projects);
 const pipelineCount = pipeline.reduce((sum, r) => sum + r.count, 0);
 const pipelineMw = pipeline.reduce((sum, r) => sum + r.mw, 0);
@@ -53,12 +51,6 @@ export default function Home() {
     year: "numeric",
     timeZone: "UTC",
   });
-
-  const explore = [
-    { href: "/mapa", title: t("exploreMap"), text: t("exploreMapText") },
-    { href: "/provincias", title: t("exploreProvinces"), text: t("exploreProvincesText") },
-    { href: "/evolucion", title: t("exploreEvolution"), text: t("exploreEvolutionText") },
-  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -102,7 +94,7 @@ export default function Home() {
   return (
     <div className="space-y-8">
       <JsonLd data={jsonLd} />
-      <PageHeader title={t("title")} description={t("subtitle")} />
+      <PageHeader title={t("title")} />
 
       <TechFilter />
 
@@ -120,31 +112,6 @@ export default function Home() {
 
         <TopProvinces provinces={provinceStats} />
       </div>
-
-      <section aria-labelledby="explore">
-        <h2 id="explore" className="mb-3 text-lg font-semibold">
-          {t("exploreTitle")}
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {explore.map((card) => (
-            <Link
-              key={card.href}
-              href={card.href}
-              className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"
-            >
-              <h3 className="font-medium">{card.title} →</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{card.text}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <p className="text-xs text-muted-foreground">
-        {t("dataNote", { count: meta.plantsWithoutPower })}{" "}
-        <a className="underline hover:text-foreground" href={totalsSource?.url}>
-          {totalsSource?.name}
-        </a>
-      </p>
     </div>
   );
 }

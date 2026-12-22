@@ -91,7 +91,6 @@ export default function BessMap({ projects }: { projects: MappedBess[] }) {
         <Popup
           longitude={selected.lon}
           latitude={selected.lat}
-          anchor="bottom"
           closeOnClick={false}
           onClose={() => setSelected(null)}
           maxWidth="260px"

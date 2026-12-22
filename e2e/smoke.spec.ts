@@ -110,8 +110,7 @@ test("theme toggle switches and remembers the theme", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", chosen ?? "");
 });
 
-test("home headline states the share and the change since last year-end", async ({ page }) => {
+test("home KPIs show the change since last year-end", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText(/corresponde a fuentes renovables/)).toBeVisible();
   await expect(page.getByText(/desde fines de 2025/).first()).toBeVisible();
 });

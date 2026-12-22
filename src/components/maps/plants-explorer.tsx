@@ -158,7 +158,6 @@ export function PlantsExplorer({
         <div className="h-[65vh] min-h-96 overflow-hidden rounded-xl border border-border">
           <PlantsMap plants={visiblePlants} projects={visibleProjects} />
         </div>
-        <p className="text-xs text-muted-foreground">{t("basemap")}</p>
       </div>
     </div>
   );
