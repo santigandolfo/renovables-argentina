@@ -110,6 +110,8 @@ are typed through `src/global.d.ts`.
   (tooltip), visible body text in `description`. Use `numberFormats()` and `BarList` instead of
   re-implementing number formatting or bars; chart data prep belongs in `src/lib/series.ts`.
 - Keep maps on the shared `BASEMAP_STYLE` and put a recenter button (`MapResetButton`) on each.
+- The brand mark lives in `src/lib/logo.ts` (header, social image and app icon read it); after
+  changing it, regenerate `src/app/icon.svg` from `logoSvg()` (a test checks they match).
 - Charts and maps must expose an accessible name (`aria-label`) and respect dark mode.
 - Comments are short and describe what the code _is_, not what changed.
 

@@ -142,7 +142,6 @@ export default function PlantsMap({
         <Popup
           longitude={selected.item.lon}
           latitude={selected.item.lat}
-          anchor="bottom"
           closeOnClick={false}
           onClose={() => setSelected(null)}
           maxWidth="280px"
