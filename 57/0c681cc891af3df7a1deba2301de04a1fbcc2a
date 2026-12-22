@@ -1,0 +1,49 @@
+e2e/smoke.spec.ts
+  s_feb8d396c7baa0::t_1b7ae6575fb451 113
+messages/es.json
+  s_feb8d396c7baa0::t_e963fd0d851ce8 47,55,57,59,61,106-107,132,134,136-138,142,150-151,167,171
+src/app/almacenamiento/page.tsx
+  s_feb8d396c7baa0::t_405ee088eed67a 59
+src/app/apple-icon.tsx
+  s_feb8d396c7baa0::t_08587c724268cc 2,9-18,21-22
+src/app/evolucion/page.tsx
+  s_feb8d396c7baa0::t_6c4eaf8f29c474 40
+src/app/icon.svg
+  s_feb8d396c7baa0::t_8fa7703ae973f6 1
+src/app/manifest.ts
+  s_feb8d396c7baa0::t_4e746f29ab60cf 14
+src/app/mapa/page.tsx
+  s_feb8d396c7baa0::t_2a7c1b4fc0ad8d 56
+src/app/opengraph-image.tsx
+  s_feb8d396c7baa0::t_bafb15c5252725 18,31,35
+src/app/page.tsx
+  s_feb8d396c7baa0::t_c9701ca859c56c 21,97
+src/app/provincias/page.tsx
+  s_feb8d396c7baa0::t_42059612664e78 6,26
+src/components/home/headline.tsx
+  s_feb8d396c7baa0::t_4cb5fc599f39f0 11,43-63
+src/components/layout/footer.tsx
+  s_feb8d396c7baa0::t_49f686e78d100b 3
+src/components/maps/provinces-explorer.tsx
+  s_feb8d396c7baa0::t_a1547c6fcb43a1 8,188-199
+src/components/ui/kpi-card.tsx
+  s_feb8d396c7baa0::t_eaf0e9dc6dde23 9,18
+src/lib/logo.ts
+  s_feb8d396c7baa0::t_873835ecfb89b0 9-10,13-14,16-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "570c681cc891af3df7a1deba2301de04a1fbcc2a",
+  "prompts": {},
+  "sessions": {
+    "s_feb8d396c7baa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c16742d8-f8a4-4e1f-8dc1-d265d2cfe3a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Santi Gandolfo <santiago.v.gandolfo@gmail.com>"
+    }
+  }
+}
