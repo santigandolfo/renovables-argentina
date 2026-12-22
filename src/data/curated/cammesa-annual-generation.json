@@ -16,6 +16,11 @@
       "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Sintesis%20Mensual/Informe%20Mensual_2022-12.pdf"
     },
     {
+      "id": "annual-2023",
+      "name": "CAMMESA, Informe Anual 2023 (oferta total y oferta local por fuente, pp. 26-27) y Secretaría de Ambiente (participación por tecnología renovable)",
+      "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2024/Informe%20Anual%202023.pdf"
+    },
+    {
       "id": "annual-2025",
       "name": "CAMMESA, Informe Anual 2025 (generación por fuente, pp. 30-36) y Secretaría de Ambiente (participación por tecnología renovable)",
       "url": "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/Informe%20Anual/2026/Informe%20Anual%202025.pdf"
@@ -65,6 +70,21 @@
         "hydro_large": 30187,
         "nuclear": 7469,
         "thermal": 81749
+      }
+    },
+    {
+      "year": 2023,
+      "sourceId": "annual-2023",
+      "estimatedTechs": ["wind", "solar", "hydro_small", "biomass", "biogas"],
+      "byTech": {
+        "wind": 14474,
+        "solar": 3258,
+        "hydro_small": 1181,
+        "biomass": 731,
+        "biogas": 436,
+        "hydro_large": 39332,
+        "nuclear": 8963,
+        "thermal": 73020
       }
     },
     {
